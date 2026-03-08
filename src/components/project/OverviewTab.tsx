@@ -125,8 +125,13 @@ export function OverviewTab({
             )}
           </div>
 
+          {/* Quota warning */}
+          {pipelineState === "idle" && quota && (
+            <QuotaWarning quota={quota} onProceed={onStartPipeline} />
+          )}
+
           {/* Run Full Pipeline button — only when idle */}
-          {pipelineState === "idle" && (
+          {pipelineState === "idle" && (!quota || quota.allowed) && (
             <div>
               <button
                 onClick={onStartPipeline}
