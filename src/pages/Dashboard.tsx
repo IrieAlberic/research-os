@@ -3,9 +3,17 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
-import { Plus, Compass, GitMerge, FlaskConical, PenTool, ClipboardCheck } from "lucide-react";
+import { Plus, Compass, GitMerge, FlaskConical, PenTool, ClipboardCheck, MoreHorizontal, Copy, Archive, Trash2, Play, RotateCcw } from "lucide-react";
 import { GlobalChatFAB } from "@/components/chat/GlobalChatFAB";
 import { formatDistanceToNow } from "date-fns";
+import { useToast } from "@/hooks/use-toast";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const agentIcons: Record<string, any> = {
   scout: Compass,
@@ -19,6 +27,7 @@ const statusColors: Record<string, string> = {
   active: "text-teal bg-teal-muted",
   paused: "text-warning bg-warning/10",
   complete: "text-success bg-success/10",
+  archived: "text-text-muted bg-bg-overlay",
 };
 
 const pipelineLabels: Record<string, { text: string; cls: string }> = {
@@ -39,6 +48,7 @@ const AGENT_LABELS: Record<string, string> = {
 export default function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const [projects, setProjects] = useState<any[]>([]);
   const [agentActivity, setAgentActivity] = useState<any[]>([]);
@@ -92,6 +102,50 @@ export default function Dashboard() {
     }
   };
 
+  const duplicateProject = async (project: any) => {
+    if (!user) return;
+    const { data } = await supabase
+      .from("projects")
+      .insert({
+        name: `${project.name} (copy)`,
+        domain: project.domain,
+        research_question: project.research_question,
+        notes: project.notes,
+        user_id: user.id,
+      })
+      .select()
+      .single();
+    if (data) {
+      toast({ title: "Project duplicated", description: `"${data.name}" created.` });
+      loadData();
+    }
+  };
+
+  const archiveProject = async (project: any) => {
+    const newStatus = project.status === "archived" ? "active" : "archived";
+    await supabase.from("projects").update({ status: newStatus }).eq("id", project.id);
+    toast({ title: newStatus === "archived" ? "Project archived" : "Project restored" });
+    loadData();
+  };
+
+  const resetPipeline = async (projectId: string) => {
+    await supabase.from("projects").update({
+      pipeline_status: "idle",
+      pipeline_current_agent: null,
+      pipeline_started_at: null,
+      pipeline_completed_at: null,
+      pipeline_error: null,
+    }).eq("id", projectId);
+    toast({ title: "Pipeline reset" });
+    loadData();
+  };
+
+  const deleteProject = async (project: any) => {
+    await supabase.from("projects").delete().eq("id", project.id);
+    toast({ title: "Project deleted", description: `"${project.name}" has been permanently deleted.` });
+    loadData();
+  };
+
   const getPipelineStatus = (project: any) => {
     const status = project.pipeline_status || "idle";
     if (status.startsWith("running_")) {
@@ -109,6 +163,9 @@ export default function Dashboard() {
     const label = pipelineLabels[status] || pipelineLabels.idle;
     return { ...label, dot: false };
   };
+
+  const activeProjects = projects.filter((p) => p.status !== "archived");
+  const archivedProjects = projects.filter((p) => p.status === "archived");
 
   return (
     <AppShell>
@@ -157,7 +214,7 @@ export default function Dashboard() {
         )}
 
         {/* Empty state */}
-        {projects.length === 0 && !showNewProject && (
+        {activeProjects.length === 0 && !showNewProject && (
           <p className="text-body text-text-muted mb-10">
             No projects yet.{" "}
             <button onClick={() => setShowNewProject(true)} className="text-accent hover:text-accent-hover transition-base">
@@ -168,12 +225,12 @@ export default function Dashboard() {
         )}
 
         {/* Projects table */}
-        {projects.length > 0 && (
+        {activeProjects.length > 0 && (
           <section className="mb-12">
             <div className="flex items-center gap-3 mb-4">
               <h2 className="text-body-lg font-medium text-text-primary">Active projects</h2>
               <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
-                {projects.length}
+                {activeProjects.length}
               </span>
             </div>
             <div className="overflow-x-auto">
@@ -182,14 +239,13 @@ export default function Dashboard() {
                   <tr className="border-b border-border-subtle">
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Name</th>
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Domain</th>
-                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Status</th>
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Pipeline</th>
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Last updated</th>
                     <th className="text-right text-micro uppercase tracking-label text-text-muted font-medium pb-3">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {projects.map((project, i) => {
+                  {activeProjects.map((project, i) => {
                     const ps = getPipelineStatus(project);
                     return (
                       <tr key={project.id} className={i % 2 === 0 ? "bg-bg-surface/50" : ""}>
@@ -206,11 +262,6 @@ export default function Dashboard() {
                           )}
                         </td>
                         <td className="py-3 pr-4">
-                          <span className={`text-micro uppercase tracking-label px-2 py-0.5 rounded ${statusColors[project.status] || "text-text-muted"}`}>
-                            {project.status}
-                          </span>
-                        </td>
-                        <td className="py-3 pr-4">
                           <div className="flex items-center gap-1.5">
                             {ps.dot && <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-dot" />}
                             <span className={`text-body-sm ${ps.cls}`}>{ps.text}</span>
@@ -220,15 +271,92 @@ export default function Dashboard() {
                           {project.updated_at ? formatDistanceToNow(new Date(project.updated_at), { addSuffix: true }) : "—"}
                         </td>
                         <td className="py-3 text-right">
-                          <Link to={`/project/${project.id}`} className="text-body-sm text-text-secondary hover:text-text-primary transition-base">
-                            Open
-                          </Link>
+                          <div className="flex items-center justify-end gap-1">
+                            <Link to={`/project/${project.id}`} className="text-body-sm text-text-secondary hover:text-text-primary transition-base mr-2">
+                              Open
+                            </Link>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <button className="h-7 w-7 flex items-center justify-center rounded hover:bg-bg-overlay transition-base text-text-muted hover:text-text-primary">
+                                  <MoreHorizontal className="w-4 h-4" />
+                                </button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end" className="w-48">
+                                <DropdownMenuItem onClick={() => navigate(`/project/${project.id}`)}>
+                                  <Play className="w-3.5 h-3.5 mr-2" />
+                                  Open project
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => duplicateProject(project)}>
+                                  <Copy className="w-3.5 h-3.5 mr-2" />
+                                  Duplicate
+                                </DropdownMenuItem>
+                                {project.pipeline_status === "error" && (
+                                  <DropdownMenuItem onClick={() => resetPipeline(project.id)}>
+                                    <RotateCcw className="w-3.5 h-3.5 mr-2" />
+                                    Reset pipeline
+                                  </DropdownMenuItem>
+                                )}
+                                <DropdownMenuItem onClick={() => archiveProject(project)}>
+                                  <Archive className="w-3.5 h-3.5 mr-2" />
+                                  Archive
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  onClick={() => deleteProject(project)}
+                                  className="text-danger focus:text-danger"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5 mr-2" />
+                                  Delete
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+            </div>
+          </section>
+        )}
+
+        {/* Archived projects */}
+        {archivedProjects.length > 0 && (
+          <section className="mb-12">
+            <div className="flex items-center gap-3 mb-4">
+              <h2 className="text-body-lg font-medium text-text-muted">Archived</h2>
+              <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
+                {archivedProjects.length}
+              </span>
+            </div>
+            <div className="space-y-0">
+              {archivedProjects.map((project) => (
+                <div key={project.id} className="flex items-center justify-between py-3 border-b border-border-subtle">
+                  <div className="flex items-center gap-3">
+                    <span className="text-body-sm text-text-muted">{project.name}</span>
+                    {project.domain && (
+                      <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
+                        {project.domain}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => archiveProject(project)}
+                      className="text-micro text-text-muted hover:text-text-primary transition-base"
+                    >
+                      Restore
+                    </button>
+                    <button
+                      onClick={() => deleteProject(project)}
+                      className="text-micro text-danger hover:text-danger/80 transition-base"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
         )}
