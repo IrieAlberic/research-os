@@ -67,6 +67,41 @@ export type Database = {
           },
         ]
       }
+      conversations: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_global: boolean | null
+          project_id: string | null
+          title: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_global?: boolean | null
+          project_id?: string | null
+          title?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_global?: boolean | null
+          project_id?: string | null
+          title?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       daily_usage: {
         Row: {
           agent_calls: number | null
@@ -101,6 +136,60 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          agent_type: string | null
+          content: string
+          conversation_id: string
+          created_at: string | null
+          id: string
+          mentioned_agents: string[] | null
+          metadata: Json | null
+          parent_message_id: string | null
+          role: string
+          user_id: string | null
+        }
+        Insert: {
+          agent_type?: string | null
+          content: string
+          conversation_id: string
+          created_at?: string | null
+          id?: string
+          mentioned_agents?: string[] | null
+          metadata?: Json | null
+          parent_message_id?: string | null
+          role: string
+          user_id?: string | null
+        }
+        Update: {
+          agent_type?: string | null
+          content?: string
+          conversation_id?: string
+          created_at?: string | null
+          id?: string
+          mentioned_agents?: string[] | null
+          metadata?: Json | null
+          parent_message_id?: string | null
+          role?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_parent_message_id_fkey"
+            columns: ["parent_message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
             referencedColumns: ["id"]
           },
         ]
@@ -279,6 +368,38 @@ export type Database = {
           },
         ]
       }
+      presence: {
+        Row: {
+          current_tab: string | null
+          id: string
+          last_seen: string | null
+          project_id: string | null
+          user_id: string
+        }
+        Insert: {
+          current_tab?: string | null
+          id?: string
+          last_seen?: string | null
+          project_id?: string | null
+          user_id: string
+        }
+        Update: {
+          current_tab?: string | null
+          id?: string
+          last_seen?: string | null
+          project_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presence_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string | null
@@ -317,6 +438,41 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      project_collaborators: {
+        Row: {
+          id: string
+          invited_by: string | null
+          joined_at: string | null
+          project_id: string | null
+          role: string | null
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          invited_by?: string | null
+          joined_at?: string | null
+          project_id?: string | null
+          role?: string | null
+          user_id: string
+        }
+        Update: {
+          id?: string
+          invited_by?: string | null
+          joined_at?: string | null
+          project_id?: string | null
+          role?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_collaborators_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       projects: {
         Row: {
