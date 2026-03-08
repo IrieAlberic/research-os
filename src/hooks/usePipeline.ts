@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { streamAgent } from "@/lib/agents";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
 
 export type PipelineState =
   | "idle"
