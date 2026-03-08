@@ -265,6 +265,8 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
             clearInterval(agentTimer);
             if (stallTimerRef.current) clearTimeout(stallTimerRef.current);
 
+            const durationSec = Math.round((Date.now() - startTime) / 1000);
+
             // Save to DB
             await supabase.from("agent_results").insert({
               project_id: projectId,
@@ -272,9 +274,19 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
               agent_type: agentName,
               input_params: body,
               output_data: data,
-              duration_seconds: Math.round((Date.now() - startTime) / 1000),
+              duration_seconds: durationSec,
               status: "success",
             });
+
+            // Record usage
+            await recordUsage(
+              projectId,
+              agentName,
+              JSON.stringify(body),
+              JSON.stringify(data),
+              durationSec,
+              "success"
+            );
 
             // Save papers for scout
             if (agentName === "scout" && data.papers) {
