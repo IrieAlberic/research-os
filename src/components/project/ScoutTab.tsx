@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAgentStream } from "@/hooks/useAgentStream";
@@ -53,6 +53,21 @@ export function ScoutTab({ projectId }: ScoutTabProps) {
       }
     },
   });
+
+  // Load last results on mount
+  useEffect(() => {
+    supabase
+      .from("agent_results")
+      .select("output_data")
+      .eq("project_id", projectId)
+      .eq("agent_type", "scout")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .single()
+      .then(({ data }) => {
+        if (data?.output_data) setResults(data.output_data as any);
+      });
+  }, [projectId]);
 
   const toggleSource = (s: string) => {
     setSources((prev) => prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]);

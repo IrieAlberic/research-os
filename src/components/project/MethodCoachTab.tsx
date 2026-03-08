@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAgentStream } from "@/hooks/useAgentStream";
@@ -37,6 +37,26 @@ export function MethodCoachTab({ projectId }: MethodCoachTabProps) {
       }
     },
   });
+
+  // Load last results on mount
+  useEffect(() => {
+    supabase
+      .from("agent_results")
+      .select("output_data")
+      .eq("project_id", projectId)
+      .eq("agent_type", "methodcoach")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .single()
+      .then(({ data }) => {
+        if (data?.output_data) {
+          setResults(data.output_data as any);
+          if ((data.output_data as any).validation_checklist) {
+            setChecklist(new Array((data.output_data as any).validation_checklist.length).fill(false));
+          }
+        }
+      });
+  }, [projectId]);
 
   const toggleTool = (t: string) => setTools((prev) => prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]);
 
