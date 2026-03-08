@@ -157,6 +157,8 @@ export function OverviewTab({
                 { label: "Syntheses generated", value: stats.gaps },
                 { label: "Sections written", value: stats.sections },
                 { label: "Days active", value: stats.days },
+                { label: "Project tokens", value: stats.projectTokens >= 1000 ? `${(stats.projectTokens / 1000).toFixed(1)}K` : stats.projectTokens },
+                { label: "Est. project cost", value: `$${stats.projectCost.toFixed(2)}` },
               ].map((m) => (
                 <div key={m.label} className="flex items-center justify-between">
                   <span className="text-body-sm text-text-secondary">{m.label}</span>
