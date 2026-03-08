@@ -6,7 +6,6 @@ import { AppShell } from "@/components/AppShell";
 import { useToast } from "@/hooks/use-toast";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
-import { useToast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
   const { user, signOut } = useAuth();
