@@ -39,8 +39,9 @@ export function OverviewTab({
   const [editingNotes, setEditingNotes] = useState(false);
   const [question, setQuestion] = useState(project.research_question || "");
   const [notes, setNotes] = useState(project.notes || "");
-  const [stats, setStats] = useState({ papers: 0, gaps: 0, sections: 0, days: 0 });
-
+  const [stats, setStats] = useState({ papers: 0, gaps: 0, sections: 0, days: 0, projectTokens: 0, projectCost: 0 });
+  const { checkQuota } = useUsageTracking();
+  const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const { user } = useAuth();
 
   useEffect(() => {
