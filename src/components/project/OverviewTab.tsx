@@ -50,15 +50,21 @@ export function OverviewTab({
       supabase.from("papers").select("id", { count: "exact", head: true }).eq("project_id", project.id),
       supabase.from("agent_results").select("id", { count: "exact", head: true }).eq("project_id", project.id).eq("agent_type", "synthesizer"),
       supabase.from("agent_results").select("id", { count: "exact", head: true }).eq("project_id", project.id).eq("agent_type", "writer"),
-    ]).then(([papersRes, gapsRes, sectionsRes]) => {
+      supabase.from("usage_logs").select("total_tokens, estimated_cost_usd").eq("project_id", project.id),
+    ]).then(([papersRes, gapsRes, sectionsRes, usageRes]) => {
+      const projectTokens = (usageRes.data || []).reduce((s: number, r: any) => s + (r.total_tokens || 0), 0);
+      const projectCost = (usageRes.data || []).reduce((s: number, r: any) => s + Number(r.estimated_cost_usd || 0), 0);
       setStats({
         papers: papersRes.count || 0,
         gaps: gapsRes.count || 0,
         sections: sectionsRes.count || 0,
         days: Math.max(1, Math.floor((Date.now() - new Date(project.created_at).getTime()) / 86400000)),
+        projectTokens,
+        projectCost,
       });
     });
-  }, [project.id, user]);
+    checkQuota().then(setQuota);
+  }, [project.id, user, checkQuota]);
 
   const saveQuestion = async () => {
     await onUpdate({ research_question: question });
