@@ -154,6 +154,7 @@ export default function ProjectWorkspace() {
         />
       )}
 
+      <div className={`flex-1 transition-all duration-300 ${chatOpen ? "lg:mr-[380px]" : ""}`}>
       <div className="p-6 lg:p-10 max-w-7xl">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -183,6 +184,41 @@ export default function ProjectWorkspace() {
             <span className={`text-micro uppercase tracking-label px-2 py-0.5 rounded ${statusColors[project.status] || "text-text-muted"}`}>
               {project.status}
             </span>
+          </div>
+          <div className="flex items-center gap-2">
+            {/* Presence avatars */}
+            {onlineUsers.length > 0 && (
+              <div className="flex -space-x-1.5 mr-2">
+                {onlineUsers.slice(0, 3).map((u) => (
+                  <div
+                    key={u.user_id}
+                    className="w-7 h-7 rounded-full bg-bg-overlay border-2 border-bg-surface flex items-center justify-center text-[9px] font-medium text-text-primary relative"
+                    title={`${u.name} — viewing ${u.current_tab}`}
+                  >
+                    {u.name.slice(0, 2).toUpperCase()}
+                    <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-success border border-bg-surface" />
+                  </div>
+                ))}
+              </div>
+            )}
+            <button
+              onClick={() => { setCollabOpen(!collabOpen); setChatOpen(false); }}
+              className="inline-flex items-center gap-1.5 h-8 px-3 text-body-sm text-text-secondary hover:text-text-primary border border-border-subtle rounded-md hover:bg-bg-overlay transition-fast"
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Collaborate</span>
+            </button>
+            <button
+              onClick={() => { setChatOpen(!chatOpen); setCollabOpen(false); }}
+              className={`inline-flex items-center gap-1.5 h-8 px-3 text-body-sm rounded-md transition-fast ${
+                chatOpen
+                  ? "bg-accent text-text-inverse"
+                  : "text-text-secondary hover:text-text-primary border border-border-subtle hover:bg-bg-overlay"
+              }`}
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Chat</span>
+            </button>
           </div>
         </div>
 
