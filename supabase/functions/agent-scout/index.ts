@@ -62,7 +62,8 @@ serve(async (req) => {
         const text = data.choices?.[0]?.message?.content || "{}";
         // Extract JSON from potential markdown fences
         const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/) || [null, text];
-        controller.enqueue(encoder.encode(`RESULT: ${jsonMatch[1].trim()}\n`));
+        const singleLine = jsonMatch[1].trim().replace(/\n/g, " ");
+        controller.enqueue(encoder.encode(`RESULT: ${singleLine}\n`));
         controller.close();
       },
     });
