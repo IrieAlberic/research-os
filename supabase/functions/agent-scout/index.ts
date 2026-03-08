@@ -60,10 +60,16 @@ serve(async (req) => {
 
         const data = await response.json();
         const text = data.choices?.[0]?.message?.content || "{}";
-        // Extract JSON from potential markdown fences
         const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/) || [null, text];
-        const singleLine = jsonMatch[1].trim().replace(/\n/g, " ");
-        controller.enqueue(encoder.encode(`RESULT: ${singleLine}\n`));
+        let parsed;
+        try {
+          parsed = JSON.parse(jsonMatch[1].trim());
+        } catch {
+          // Try cleaning common LLM artifacts
+          const cleaned = jsonMatch[1].trim().replace(/[\x00-\x1F]+/g, " ");
+          parsed = JSON.parse(cleaned);
+        }
+        controller.enqueue(encoder.encode(`RESULT: ${JSON.stringify(parsed)}\n`));
         controller.close();
       },
     });
