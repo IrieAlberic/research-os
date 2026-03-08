@@ -324,16 +324,29 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
             else if (err.includes("connection") || err.includes("fetch")) errorType = "network";
             else if (err.includes("parse")) errorType = "invalid_output";
 
+            const durationSec = Math.round((Date.now() - startTime) / 1000);
+
             await supabase.from("agent_results").insert({
               project_id: projectId,
               user_id: userId,
               agent_type: agentName,
               input_params: body,
-              duration_seconds: Math.round((Date.now() - startTime) / 1000),
+              duration_seconds: durationSec,
               status: "error",
               error_type: errorType,
               error_message: err,
             });
+
+            // Record usage even on error
+            await recordUsage(
+              projectId,
+              agentName,
+              JSON.stringify(body),
+              "",
+              durationSec,
+              "error",
+              errorType
+            );
 
             resolve({ success: false, error: err, errorType });
           },

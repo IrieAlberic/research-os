@@ -1,16 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { LayoutDashboard, FolderOpen, BookOpen, Bot, Settings, LogOut, Menu, X } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { LayoutDashboard, FolderOpen, BookOpen, Bot, Settings, LogOut, Menu, X, BarChart2, Building2 } from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
-
-const navItems = [
-  { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-  { label: "Projects", path: "/dashboard", icon: FolderOpen },
-  { label: "Library", path: "/library", icon: BookOpen },
-  { label: "Agents", path: "/agents", icon: Bot },
-  { label: "Settings", path: "/settings", icon: Settings },
-];
+import { SidebarUsageWidget } from "@/components/SidebarUsageWidget";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, signOut } = useAuth();
@@ -18,6 +12,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [isOrgMember, setIsOrgMember] = useState(false);
+  const [isOrgAdmin, setIsOrgAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase
+      .from("org_members")
+      .select("role")
+      .eq("user_id", user.id)
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          setIsOrgMember(true);
+          setIsOrgAdmin(data.role === "admin");
+        }
+      });
+  }, [user]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -29,6 +41,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
+
+  const navItems = [
+    { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+    { label: "Projects", path: "/dashboard", icon: FolderOpen },
+    { label: "Library", path: "/library", icon: BookOpen },
+    { label: "Agents", path: "/agents", icon: Bot },
+    { label: "Usage", path: "/usage", icon: BarChart2 },
+    ...(isOrgMember ? [{ label: "Organization", path: "/org", icon: Building2 }] : []),
+    { label: "Settings", path: "/settings", icon: Settings },
+  ];
 
   const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + "/");
   const initials = user?.email?.slice(0, 2).toUpperCase() || "U";
@@ -59,6 +81,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
+
+        {/* Usage widget */}
+        <div className="px-3 pb-1">
+          <SidebarUsageWidget />
+        </div>
 
         <div className="p-3 border-t border-border-subtle">
           <div className="flex items-center gap-3 px-3 py-2">
