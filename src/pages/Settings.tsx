@@ -11,8 +11,11 @@ import { useToast } from "@/hooks/use-toast";
 export default function SettingsPage() {
   const { user, signOut } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { checkQuota } = useUsageTracking();
   const [profile, setProfile] = useState<any>(null);
   const [saving, setSaving] = useState(false);
+  const [quota, setQuota] = useState<QuotaInfo | null>(null);
 
   // Pipeline defaults (stored in localStorage for now)
   const [pipelineDefaults, setPipelineDefaults] = useState(() => {
