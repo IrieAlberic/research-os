@@ -263,6 +263,28 @@ export default function ProjectWorkspace() {
         {activeTab === "Writer" && <WriterTab projectId={project.id} />}
         {activeTab === "Tracker" && <TrackerTab projectId={project.id} />}
       </div>
+      </div>
+
+      {/* Chat Panel */}
+      <ChatPanel
+        projectId={project.id}
+        isOpen={chatOpen}
+        onClose={() => setChatOpen(false)}
+        projectContext={{
+          title: project.name,
+          researchQuestion: project.research_question || "",
+          domain: project.domain || "",
+        }}
+        onlineUsers={onlineUsers}
+      />
+
+      {/* Collaborate Panel */}
+      <CollaboratePanel
+        projectId={project.id}
+        isOpen={collabOpen}
+        onClose={() => setCollabOpen(false)}
+        onlineUsers={onlineUsers}
+      />
     </AppShell>
   );
 }
