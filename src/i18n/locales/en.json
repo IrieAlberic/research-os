@@ -1,0 +1,222 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "chat": "Chat",
+    "library": "Library",
+    "agents": "Agents",
+    "usage": "Usage",
+    "organization": "Organization",
+    "settings": "Settings"
+  },
+  "agents": {
+    "alberic": {
+      "name": "Alberic",
+      "role": "Literature Discovery",
+      "description": "Searches ArXiv, Semantic Scholar, PubMed, and CrossRef. Returns ranked papers with relevance scores.",
+      "thinking": {
+        "step1": "Parsing research topic...",
+        "step2": "Identifying core concepts and synonyms...",
+        "step3": "Querying ArXiv database...",
+        "step4": "Querying Semantic Scholar database...",
+        "step5": "Querying PubMed index...",
+        "step6": "Retrieved {{count}} candidate papers. Applying relevance filter...",
+        "step7": "Ranking papers by citation count and semantic similarity...",
+        "step8": "Extracting author metadata and institutional affiliations...",
+        "step9": "Identifying citation networks between top papers...",
+        "step10": "Detecting emerging subtopics from abstract clustering...",
+        "step11": "Compiling key author leaderboard...",
+        "step12": "Mapping trending research directions...",
+        "step13": "Finalizing top 10 results..."
+      }
+    },
+    "irie": {
+      "name": "Irie",
+      "role": "Synthesis & Gap Analysis",
+      "description": "Reads your paper set and generates a structured literature review with identified research gaps.",
+      "thinking": {
+        "step1": "Loading {{count}} selected papers into context...",
+        "step2": "Identifying thematic clusters across papers...",
+        "step3": "Mapping chronological evolution of methods...",
+        "step4": "Extracting consensus findings from majority of papers...",
+        "step5": "Identifying points of active disagreement between authors...",
+        "step6": "Detecting underexplored areas and methodological gaps...",
+        "step7": "Evaluating gap impact and research feasibility...",
+        "step8": "Drafting literature review structure...",
+        "step9": "Writing Section 1: Foundational approaches...",
+        "step10": "Writing Section 2: Recent advances...",
+        "step11": "Writing Section 3: Limitations and open problems...",
+        "step12": "Formulating recommended research angle...",
+        "step13": "Finalizing synthesis..."
+      }
+    },
+    "foster": {
+      "name": "Foster",
+      "role": "Methodology & Code",
+      "description": "Recommends experimental design, validates statistical approaches, generates Python analysis code.",
+      "thinking": {
+        "step1": "Parsing research question and hypothesis...",
+        "step2": "Identifying research type and epistemological approach...",
+        "step3": "Evaluating available tools and constraints...",
+        "step4": "Selecting optimal methodology from knowledge base...",
+        "step5": "Comparing against 3 alternative methodologies...",
+        "step6": "Designing experimental phases and timeline...",
+        "step7": "Computing recommended sample size...",
+        "step8": "Identifying internal and external validity threats...",
+        "step9": "Selecting appropriate statistical tests...",
+        "step10": "Generating Python analysis script...",
+        "step11": "Building validation checklist...",
+        "step12": "Flagging common methodological errors...",
+        "step13": "Finalizing methodology recommendation..."
+      }
+    },
+    "bi": {
+      "name": "Bi",
+      "role": "Academic Writing",
+      "description": "Drafts publication-ready sections formatted for your target journal. Understands venue-specific style.",
+      "thinking": {
+        "step1": "Loading section context and research notes...",
+        "step2": "Analyzing target venue style and formatting requirements...",
+        "step3": "Reviewing accepted papers from {{journal}} for register and tone...",
+        "step4": "Structuring section outline...",
+        "step5": "Drafting opening paragraph...",
+        "step6": "Building argumentation arc...",
+        "step7": "Integrating citation markers at relevant claims...",
+        "step8": "Expanding body paragraphs to meet word count target...",
+        "step9": "Checking logical transitions between paragraphs...",
+        "step10": "Refining vocabulary for target venue register...",
+        "step11": "Verifying section meets venue's typical structure...",
+        "step12": "Generating suggested citation list...",
+        "step13": "Finalizing section..."
+      }
+    },
+    "tra": {
+      "name": "Tra",
+      "role": "Submission Tracking",
+      "description": "Manages submission pipelines, deadlines, and drafts diplomatic responses to peer reviewers.",
+      "thinking": {
+        "step1": "Parsing reviewer comments...",
+        "step2": "Identifying {{count}} distinct concerns across {{reviewers}} reviewers...",
+        "step3": "Classifying concerns by type...",
+        "step4": "Assessing severity and required effort per concern...",
+        "step5": "Drafting diplomatic framing strategy...",
+        "step6": "Writing response to Reviewer 1, Comment 1...",
+        "step7": "Writing response to Reviewer 1, Comment 2...",
+        "step8": "Writing response to Reviewer 2, Comment 1...",
+        "step9": "Crafting cover letter to editor...",
+        "step10": "Compiling revision summary...",
+        "step11": "Verifying tone consistency across all responses...",
+        "step12": "Finalizing reviewer response package..."
+      }
+    }
+  },
+  "chat": {
+    "newConversation": "New conversation",
+    "globalTab": "Global",
+    "projectsTab": "Projects",
+    "placeholder": "Message the agents, or @mention a specific one...",
+    "emptyHeading": "Your research team is ready.",
+    "emptySubheading": "Ask anything, or @mention an agent for a specific task.",
+    "projectContextBanner": "Project context active — Alberic, Irie, Foster, Bi, and Tra have access to your project's papers, gaps, and drafts.",
+    "clickToMention": "Click to @mention",
+    "quickActions": "QUICK ACTIONS",
+    "runPipeline": "Run full pipeline",
+    "uploadPaper": "Upload a paper",
+    "viewProject": "View project",
+    "export": "Export",
+    "clear": "Clear",
+    "agentsLabel": "AGENTS",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This week",
+    "noConversations": "No conversations yet. Start one above.",
+    "copy": "Copy",
+    "regenerate": "Regenerate",
+    "saveToNotes": "Save to notes",
+    "suggestedPrompts": [
+      "@Alberic find papers on transformer architectures published after 2022",
+      "@Irie what are the key research gaps in federated learning?",
+      "@Foster design an experiment to test differential privacy in FL",
+      "@Bi draft an abstract for Nature Machine Intelligence, 200 words"
+    ],
+    "globalSubtitle": "Global assistant · Alberic, Irie, Foster, Bi, Tra available",
+    "projectSubtitle": "{{name}} · Project context active"
+  },
+  "pipeline": {
+    "running": "Pipeline running",
+    "complete": "Pipeline complete",
+    "paused": "Pipeline paused",
+    "runFull": "Run Full Pipeline",
+    "pause": "Pause Pipeline",
+    "resume": "Resume Pipeline",
+    "startedBy": "triggered by {{name}}",
+    "pipelineDesc": "Alberic → Irie → Foster → Bi → Tra will run automatically in sequence."
+  },
+  "quota": {
+    "todayUsage": "TODAY'S USAGE",
+    "dailyLimit": "Daily limit reached",
+    "limitMessage": "You've used all {{quota}} tokens available today. Your quota resets at midnight UTC.",
+    "upgradePlan": "Upgrade Plan",
+    "remaining": "{{count}} tokens remaining today ({{percent}}% of your daily quota).",
+    "agentTypical": "This agent typically uses {{min}}–{{max}} tokens.",
+    "runAnyway": "Run anyway"
+  },
+  "errors": {
+    "apiLimit": "The API rate limit was reached. This is temporary. Your progress has been saved.",
+    "incomplete": "The agent couldn't generate a complete result.",
+    "network": "Could not reach the server. Check your connection and the pipeline has been paused.",
+    "stalled": "The agent has been running for 90 seconds. This sometimes happens with complex research questions.",
+    "retry": "Retry {{agent}}",
+    "skip": "Skip agent",
+    "keepWaiting": "Keep waiting",
+    "continueWithout": "Continue without {{agent}}"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "export": "Export",
+    "copy": "Copy",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading...",
+    "noResults": "No results found.",
+    "newProject": "New Project",
+    "open": "Open",
+    "duplicate": "Duplicate",
+    "archive": "Archive",
+    "restore": "Restore",
+    "resetPipeline": "Reset pipeline",
+    "openProject": "Open project",
+    "create": "Create",
+    "projectName": "Project name"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "activeProjects": "Active projects",
+    "archived": "Archived",
+    "agentActivity": "Agent activity",
+    "quickStats": "Quick stats",
+    "noProjects": "No projects yet.",
+    "createFirst": "Create your first project",
+    "toGetStarted": "to get started.",
+    "papersIndexed": "PAPERS INDEXED",
+    "reviewsGenerated": "REVIEWS GENERATED",
+    "sectionsDrafted": "SECTIONS DRAFTED",
+    "activeSubmissions": "ACTIVE SUBMISSIONS",
+    "name": "Name",
+    "domain": "Domain",
+    "pipeline": "Pipeline",
+    "lastUpdated": "Last updated",
+    "actions": "Actions"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Interface language",
+    "account": "Account",
+    "researchPreferences": "Research preferences",
+    "pipelineDefaults": "Pipeline defaults",
+    "usageBilling": "Usage & Billing"
+  }
+}

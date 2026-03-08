@@ -1,0 +1,222 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "chat": "Chat",
+    "library": "Bibliothèque",
+    "agents": "Agents",
+    "usage": "Utilisation",
+    "organization": "Organisation",
+    "settings": "Paramètres"
+  },
+  "agents": {
+    "alberic": {
+      "name": "Alberic",
+      "role": "Découverte bibliographique",
+      "description": "Recherche sur ArXiv, Semantic Scholar, PubMed et CrossRef. Retourne des articles classés par pertinence.",
+      "thinking": {
+        "step1": "Analyse du sujet de recherche...",
+        "step2": "Identification des concepts clés et synonymes...",
+        "step3": "Interrogation de la base ArXiv...",
+        "step4": "Interrogation de Semantic Scholar...",
+        "step5": "Interrogation de l'index PubMed...",
+        "step6": "{{count}} articles candidats trouvés. Application du filtre de pertinence...",
+        "step7": "Classement par nombre de citations et similarité sémantique...",
+        "step8": "Extraction des métadonnées auteurs et affiliations...",
+        "step9": "Identification des réseaux de citations entre articles...",
+        "step10": "Détection des sous-thèmes émergents par clustering...",
+        "step11": "Compilation du classement des auteurs clés...",
+        "step12": "Cartographie des directions de recherche émergentes...",
+        "step13": "Finalisation des 10 meilleurs résultats..."
+      }
+    },
+    "irie": {
+      "name": "Irie",
+      "role": "Synthèse & Analyse des gaps",
+      "description": "Analyse vos articles et génère une revue de littérature structurée avec les gaps identifiés.",
+      "thinking": {
+        "step1": "Chargement de {{count}} articles dans le contexte...",
+        "step2": "Identification des clusters thématiques...",
+        "step3": "Cartographie de l'évolution chronologique des méthodes...",
+        "step4": "Extraction des consensus entre articles...",
+        "step5": "Identification des points de désaccord entre auteurs...",
+        "step6": "Détection des zones peu explorées et gaps méthodologiques...",
+        "step7": "Évaluation de l'impact et faisabilité des gaps...",
+        "step8": "Structuration de la revue de littérature...",
+        "step9": "Rédaction Section 1 : Approches fondatrices...",
+        "step10": "Rédaction Section 2 : Avancées récentes...",
+        "step11": "Rédaction Section 3 : Limites et problèmes ouverts...",
+        "step12": "Formulation de l'angle de recherche recommandé...",
+        "step13": "Finalisation de la synthèse..."
+      }
+    },
+    "foster": {
+      "name": "Foster",
+      "role": "Méthodologie & Code",
+      "description": "Recommande un design expérimental, valide les approches statistiques, génère du code Python.",
+      "thinking": {
+        "step1": "Analyse de la question de recherche et hypothèse...",
+        "step2": "Identification du type de recherche et approche épistémologique...",
+        "step3": "Évaluation des outils disponibles et contraintes...",
+        "step4": "Sélection de la méthodologie optimale...",
+        "step5": "Comparaison avec 3 méthodologies alternatives...",
+        "step6": "Conception des phases expérimentales et calendrier...",
+        "step7": "Calcul de la taille d'échantillon recommandée...",
+        "step8": "Identification des menaces à la validité interne et externe...",
+        "step9": "Sélection des tests statistiques appropriés...",
+        "step10": "Génération du script d'analyse Python...",
+        "step11": "Construction de la checklist de validation...",
+        "step12": "Identification des erreurs méthodologiques fréquentes...",
+        "step13": "Finalisation de la recommandation méthodologique..."
+      }
+    },
+    "bi": {
+      "name": "Bi",
+      "role": "Rédaction académique",
+      "description": "Rédige des sections prêtes à publier, formatées pour votre revue cible.",
+      "thinking": {
+        "step1": "Chargement du contexte de section et notes de recherche...",
+        "step2": "Analyse du style et des exigences de formatage de la revue cible...",
+        "step3": "Étude des articles acceptés dans {{journal}} pour le registre et le ton...",
+        "step4": "Structuration du plan de section...",
+        "step5": "Rédaction du paragraphe d'ouverture...",
+        "step6": "Construction de l'arc argumentatif...",
+        "step7": "Intégration des marqueurs de citation aux affirmations clés...",
+        "step8": "Développement des paragraphes pour atteindre le nombre de mots cible...",
+        "step9": "Vérification des transitions logiques entre paragraphes...",
+        "step10": "Affinement du vocabulaire pour le registre de la revue...",
+        "step11": "Vérification de la conformité à la structure typique de la revue...",
+        "step12": "Génération de la liste de citations suggérées...",
+        "step13": "Finalisation de la section..."
+      }
+    },
+    "tra": {
+      "name": "Tra",
+      "role": "Suivi des soumissions",
+      "description": "Gère les pipelines de soumission, les délais et rédige des réponses aux évaluateurs.",
+      "thinking": {
+        "step1": "Analyse des commentaires des évaluateurs...",
+        "step2": "Identification de {{count}} points distincts chez {{reviewers}} évaluateurs...",
+        "step3": "Classification des points par type...",
+        "step4": "Évaluation de la sévérité et de l'effort requis par point...",
+        "step5": "Rédaction de la stratégie diplomatique...",
+        "step6": "Rédaction de la réponse à l'Évaluateur 1, Commentaire 1...",
+        "step7": "Rédaction de la réponse à l'Évaluateur 1, Commentaire 2...",
+        "step8": "Rédaction de la réponse à l'Évaluateur 2, Commentaire 1...",
+        "step9": "Rédaction de la lettre d'accompagnement à l'éditeur...",
+        "step10": "Compilation du résumé des révisions...",
+        "step11": "Vérification de la cohérence du ton dans toutes les réponses...",
+        "step12": "Finalisation du dossier de réponse aux évaluateurs..."
+      }
+    }
+  },
+  "chat": {
+    "newConversation": "Nouvelle conversation",
+    "globalTab": "Global",
+    "projectsTab": "Projets",
+    "placeholder": "Envoyez un message aux agents, ou @mentionnez-en un...",
+    "emptyHeading": "Votre équipe de recherche est prête.",
+    "emptySubheading": "Posez une question, ou @mentionnez un agent pour une tâche précise.",
+    "projectContextBanner": "Contexte de projet actif — Alberic, Irie, Foster, Bi et Tra ont accès aux articles, gaps et brouillons de votre projet.",
+    "clickToMention": "Cliquer pour @mentionner",
+    "quickActions": "ACTIONS RAPIDES",
+    "runPipeline": "Lancer le pipeline complet",
+    "uploadPaper": "Importer un article",
+    "viewProject": "Voir le projet",
+    "export": "Exporter",
+    "clear": "Effacer",
+    "agentsLabel": "AGENTS",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "thisWeek": "Cette semaine",
+    "noConversations": "Aucune conversation. Commencez ci-dessus.",
+    "copy": "Copier",
+    "regenerate": "Régénérer",
+    "saveToNotes": "Sauvegarder dans les notes",
+    "suggestedPrompts": [
+      "@Alberic trouve des articles sur les architectures transformer publiés après 2022",
+      "@Irie quels sont les principaux gaps de recherche en apprentissage fédéré ?",
+      "@Foster conçois une expérience pour tester la confidentialité différentielle",
+      "@Bi rédige un résumé pour Nature Machine Intelligence, 200 mots"
+    ],
+    "globalSubtitle": "Assistant global · Alberic, Irie, Foster, Bi, Tra disponibles",
+    "projectSubtitle": "{{name}} · Contexte de projet actif"
+  },
+  "pipeline": {
+    "running": "Pipeline en cours",
+    "complete": "Pipeline terminé",
+    "paused": "Pipeline en pause",
+    "runFull": "Lancer le pipeline complet",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "startedBy": "lancé par {{name}}",
+    "pipelineDesc": "Alberic → Irie → Foster → Bi → Tra seront lancés automatiquement en séquence."
+  },
+  "quota": {
+    "todayUsage": "UTILISATION DU JOUR",
+    "dailyLimit": "Quota journalier atteint",
+    "limitMessage": "Vous avez utilisé l'intégralité de vos {{quota}} tokens aujourd'hui. Votre quota se réinitialise à minuit UTC.",
+    "upgradePlan": "Améliorer le plan",
+    "remaining": "{{count}} tokens restants aujourd'hui ({{percent}}% de votre quota journalier).",
+    "agentTypical": "Cet agent utilise typiquement {{min}}–{{max}} tokens.",
+    "runAnyway": "Lancer quand même"
+  },
+  "errors": {
+    "apiLimit": "La limite de l'API a été atteinte. C'est temporaire. Votre progression a été sauvegardée.",
+    "incomplete": "L'agent n'a pas pu générer un résultat complet.",
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion. Le pipeline a été mis en pause.",
+    "stalled": "L'agent tourne depuis 90 secondes. Cela arrive parfois avec des questions complexes.",
+    "retry": "Relancer {{agent}}",
+    "skip": "Ignorer l'agent",
+    "keepWaiting": "Continuer d'attendre",
+    "continueWithout": "Continuer sans {{agent}}"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "export": "Exporter",
+    "copy": "Copier",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "loading": "Chargement...",
+    "noResults": "Aucun résultat trouvé.",
+    "newProject": "Nouveau projet",
+    "open": "Ouvrir",
+    "duplicate": "Dupliquer",
+    "archive": "Archiver",
+    "restore": "Restaurer",
+    "resetPipeline": "Réinitialiser le pipeline",
+    "openProject": "Ouvrir le projet",
+    "create": "Créer",
+    "projectName": "Nom du projet"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "activeProjects": "Projets actifs",
+    "archived": "Archivés",
+    "agentActivity": "Activité des agents",
+    "quickStats": "Statistiques rapides",
+    "noProjects": "Aucun projet.",
+    "createFirst": "Créez votre premier projet",
+    "toGetStarted": "pour commencer.",
+    "papersIndexed": "ARTICLES INDEXÉS",
+    "reviewsGenerated": "REVUES GÉNÉRÉES",
+    "sectionsDrafted": "SECTIONS RÉDIGÉES",
+    "activeSubmissions": "SOUMISSIONS ACTIVES",
+    "name": "Nom",
+    "domain": "Domaine",
+    "pipeline": "Pipeline",
+    "lastUpdated": "Dernière mise à jour",
+    "actions": "Actions"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": "Langue de l'interface",
+    "account": "Compte",
+    "researchPreferences": "Préférences de recherche",
+    "pipelineDefaults": "Paramètres du pipeline",
+    "usageBilling": "Utilisation & Facturation"
+  }
+}
