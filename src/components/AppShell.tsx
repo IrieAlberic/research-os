@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { LayoutDashboard, FolderOpen, BookOpen, Bot, Settings, LogOut, Menu, X, BarChart2, Building2 } from "lucide-react";
+import { LayoutDashboard, BookOpen, Bot, Settings, LogOut, Menu, X, BarChart2, Building2 } from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
 import { SidebarUsageWidget } from "@/components/SidebarUsageWidget";
 
