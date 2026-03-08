@@ -9,13 +9,26 @@ import { SynthesizerTab } from "@/components/project/SynthesizerTab";
 import { MethodCoachTab } from "@/components/project/MethodCoachTab";
 import { WriterTab } from "@/components/project/WriterTab";
 import { TrackerTab } from "@/components/project/TrackerTab";
+import { PipelineStatusBar } from "@/components/pipeline/PipelineStatusBar";
+import { usePipeline } from "@/hooks/usePipeline";
+import { useToast } from "@/hooks/use-toast";
 
 const tabs = ["Overview", "Scout", "Synthesizer", "MethodCoach", "Writer", "Tracker"];
+
+const agentTabMap: Record<string, string> = {
+  scout: "Scout",
+  synthesizer: "Synthesizer",
+  methodcoach: "MethodCoach",
+  writer: "Writer",
+  tracker: "Tracker",
+};
 
 export default function ProjectWorkspace() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
+  const { toast } = useToast();
   const [project, setProject] = useState<any>(null);
+  const [profile, setProfile] = useState<any>(null);
   const [activeTab, setActiveTab] = useState(() => {
     const saved = localStorage.getItem(`project-tab-${id}`);
     return saved && tabs.includes(saved) ? saved : "Overview";
@@ -37,6 +50,13 @@ export default function ProjectWorkspace() {
     });
   }, [id]);
 
+  useEffect(() => {
+    if (!user) return;
+    supabase.from("profiles").select("*").eq("user_id", user.id).single().then(({ data }) => {
+      if (data) setProfile(data);
+    });
+  }, [user]);
+
   const updateProject = useCallback(async (updates: Record<string, any>) => {
     if (!id) return;
     await supabase.from("projects").update(updates).eq("id", id);
@@ -49,6 +69,34 @@ export default function ProjectWorkspace() {
     }
     setEditingName(false);
   };
+
+  const pipeline = usePipeline({
+    projectId: id || "",
+    userId: user?.id || "",
+    project,
+    profile,
+    onComplete: () => {
+      toast({
+        title: "Pipeline complete",
+        description: `All 5 agents finished for ${project?.name || "project"}.`,
+        duration: 0, // persistent
+      });
+    },
+  });
+
+  const handleInterceptReview = () => {
+    pipeline.pause();
+    if (pipeline.interceptAgent) {
+      // Navigate to the previous agent's tab to review
+      const agentNames = ["scout", "synthesizer", "methodcoach", "writer", "tracker"];
+      const idx = agentNames.indexOf(pipeline.interceptAgent);
+      if (idx > 0) {
+        setActiveTab(agentTabMap[agentNames[idx - 1]]);
+      }
+    }
+  };
+
+  const showStatusBar = pipeline.isRunning || pipeline.pipelineState === "paused" || pipeline.pipelineState === "error" || pipeline.pipelineState === "complete";
 
   if (!project) {
     return (
@@ -68,8 +116,33 @@ export default function ProjectWorkspace() {
     complete: "text-success bg-success/10",
   };
 
+  // Tab indicators
+  const getTabIndicator = (tab: string) => {
+    const agentName = tab.toLowerCase();
+    const agent = pipeline.agents.find((a) => a.name === agentName);
+    if (!agent || pipeline.pipelineState === "idle") return null;
+    if (agent.status === "running") return <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-dot ml-1.5" />;
+    if (agent.status === "complete") return <div className="w-1.5 h-1.5 rounded-full bg-success ml-1.5" />;
+    if (agent.status === "error") return <div className="w-1.5 h-1.5 rounded-full bg-danger ml-1.5" />;
+    return null;
+  };
+
   return (
     <AppShell>
+      {/* Pipeline Status Bar */}
+      {showStatusBar && (
+        <PipelineStatusBar
+          agents={pipeline.agents}
+          totalElapsed={pipeline.totalElapsed}
+          pipelineState={pipeline.pipelineState}
+          interceptAgent={pipeline.interceptAgent}
+          interceptCountdown={pipeline.interceptCountdown}
+          onPause={pipeline.pause}
+          onResume={pipeline.resume}
+          onInterceptReview={handleInterceptReview}
+        />
+      )}
+
       <div className="p-6 lg:p-10 max-w-7xl">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -108,13 +181,14 @@ export default function ProjectWorkspace() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-3 text-body-sm font-medium transition-base whitespace-nowrap relative ${
+              className={`px-4 py-3 text-body-sm font-medium transition-base whitespace-nowrap relative flex items-center ${
                 activeTab === tab
                   ? "text-text-primary"
                   : "text-text-muted hover:text-text-primary"
               }`}
             >
               {tab}
+              {getTabIndicator(tab)}
               {activeTab === tab && (
                 <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />
               )}
@@ -123,7 +197,19 @@ export default function ProjectWorkspace() {
         </div>
 
         {/* Tab content */}
-        {activeTab === "Overview" && <OverviewTab project={project} onUpdate={updateProject} />}
+        {activeTab === "Overview" && (
+          <OverviewTab
+            project={project}
+            onUpdate={updateProject}
+            pipelineState={pipeline.pipelineState}
+            agents={pipeline.agents}
+            currentAgent={pipeline.currentAgent}
+            onStartPipeline={pipeline.start}
+            onRetryAgent={pipeline.retryAgent}
+            onSkipAgent={pipeline.skipAgent}
+            onNavigateToTab={setActiveTab}
+          />
+        )}
         {activeTab === "Scout" && <ScoutTab projectId={project.id} />}
         {activeTab === "Synthesizer" && <SynthesizerTab projectId={project.id} />}
         {activeTab === "MethodCoach" && <MethodCoachTab projectId={project.id} />}

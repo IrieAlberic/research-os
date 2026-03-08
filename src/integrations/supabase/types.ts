@@ -19,30 +19,42 @@ export type Database = {
           agent_type: string
           created_at: string | null
           duration_seconds: number | null
+          error_message: string | null
+          error_type: string | null
           id: string
           input_params: Json | null
           output_data: Json | null
           project_id: string | null
+          retry_count: number | null
+          status: string | null
           user_id: string
         }
         Insert: {
           agent_type: string
           created_at?: string | null
           duration_seconds?: number | null
+          error_message?: string | null
+          error_type?: string | null
           id?: string
           input_params?: Json | null
           output_data?: Json | null
           project_id?: string | null
+          retry_count?: number | null
+          status?: string | null
           user_id: string
         }
         Update: {
           agent_type?: string
           created_at?: string | null
           duration_seconds?: number | null
+          error_message?: string | null
+          error_type?: string | null
           id?: string
           input_params?: Json | null
           output_data?: Json | null
           project_id?: string | null
+          retry_count?: number | null
+          status?: string | null
           user_id?: string
         }
         Relationships: [
@@ -164,6 +176,11 @@ export type Database = {
           id: string
           name: string
           notes: string | null
+          pipeline_completed_at: string | null
+          pipeline_current_agent: string | null
+          pipeline_error: Json | null
+          pipeline_started_at: string | null
+          pipeline_status: string | null
           research_question: string | null
           status: string | null
           updated_at: string | null
@@ -176,6 +193,11 @@ export type Database = {
           id?: string
           name: string
           notes?: string | null
+          pipeline_completed_at?: string | null
+          pipeline_current_agent?: string | null
+          pipeline_error?: Json | null
+          pipeline_started_at?: string | null
+          pipeline_status?: string | null
           research_question?: string | null
           status?: string | null
           updated_at?: string | null
@@ -188,6 +210,11 @@ export type Database = {
           id?: string
           name?: string
           notes?: string | null
+          pipeline_completed_at?: string | null
+          pipeline_current_agent?: string | null
+          pipeline_error?: Json | null
+          pipeline_started_at?: string | null
+          pipeline_status?: string | null
           research_question?: string | null
           status?: string | null
           updated_at?: string | null

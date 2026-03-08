@@ -10,6 +10,21 @@ export default function SettingsPage() {
   const [profile, setProfile] = useState<any>(null);
   const [saving, setSaving] = useState(false);
 
+  // Pipeline defaults (stored in localStorage for now)
+  const [pipelineDefaults, setPipelineDefaults] = useState(() => {
+    const saved = localStorage.getItem("pipeline-defaults");
+    return saved
+      ? JSON.parse(saved)
+      : {
+          autoStartNext: true,
+          pauseOnError: true,
+          followActiveTab: false,
+          reviewWindow: 2,
+          defaultSynthesisMode: "Gap Analysis",
+          defaultWriterSection: "Introduction",
+        };
+  });
+
   useEffect(() => {
     if (!user) return;
     supabase.from("profiles").select("*").eq("user_id", user.id).single().then(({ data }) => {
@@ -28,6 +43,9 @@ export default function SettingsPage() {
       default_journal_style: profile.default_journal_style,
       default_citation_format: profile.default_citation_format,
     }).eq("user_id", user.id);
+
+    localStorage.setItem("pipeline-defaults", JSON.stringify(pipelineDefaults));
+
     setSaving(false);
     if (!error) {
       toast({ title: "Settings saved", description: "Your preferences have been updated." });
@@ -36,6 +54,10 @@ export default function SettingsPage() {
 
   const update = (field: string, value: string) => {
     setProfile((prev: any) => prev ? { ...prev, [field]: value } : prev);
+  };
+
+  const updatePipeline = (field: string, value: any) => {
+    setPipelineDefaults((prev: any) => ({ ...prev, [field]: value }));
   };
 
   if (!profile) return <AppShell><div className="p-10" /></AppShell>;
@@ -123,6 +145,81 @@ export default function SettingsPage() {
               <select value={profile.default_citation_format || ""} onChange={(e) => update("default_citation_format", e.target.value)} className={selectClass}>
                 {["APA", "IEEE", "Vancouver", "Chicago", "MLA"].map(f => (
                   <option key={f} value={f}>{f}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <hr className="border-border-subtle mb-10" />
+
+        {/* Pipeline defaults */}
+        <section className="mb-10">
+          <h2 className="text-body-lg font-medium text-text-primary mb-1">Pipeline defaults</h2>
+          <p className="text-micro text-text-muted mb-6">Control how the automated pipeline behaves across all projects.</p>
+          <div className="space-y-5">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-body-sm text-text-primary">Auto-start next agent</p>
+                <p className="text-micro text-text-muted">Automatically run the next agent when the current one finishes.</p>
+              </div>
+              <button
+                onClick={() => updatePipeline("autoStartNext", !pipelineDefaults.autoStartNext)}
+                className={`w-10 h-5 rounded-full transition-base relative ${pipelineDefaults.autoStartNext ? "bg-accent" : "bg-bg-overlay border border-border-default"}`}
+              >
+                <div className={`w-4 h-4 rounded-full bg-text-primary absolute top-0.5 transition-base ${pipelineDefaults.autoStartNext ? "left-5" : "left-0.5"}`} />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-body-sm text-text-primary">Pause on error</p>
+                <p className="text-micro text-text-muted">Pause the pipeline when an agent encounters an error.</p>
+              </div>
+              <button
+                onClick={() => updatePipeline("pauseOnError", !pipelineDefaults.pauseOnError)}
+                className={`w-10 h-5 rounded-full transition-base relative ${pipelineDefaults.pauseOnError ? "bg-accent" : "bg-bg-overlay border border-border-default"}`}
+              >
+                <div className={`w-4 h-4 rounded-full bg-text-primary absolute top-0.5 transition-base ${pipelineDefaults.pauseOnError ? "left-5" : "left-0.5"}`} />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-body-sm text-text-primary">Follow active agent tab</p>
+                <p className="text-micro text-text-muted">Automatically switch to the active agent's tab during pipeline runs.</p>
+              </div>
+              <button
+                onClick={() => updatePipeline("followActiveTab", !pipelineDefaults.followActiveTab)}
+                className={`w-10 h-5 rounded-full transition-base relative ${pipelineDefaults.followActiveTab ? "bg-accent" : "bg-bg-overlay border border-border-default"}`}
+              >
+                <div className={`w-4 h-4 rounded-full bg-text-primary absolute top-0.5 transition-base ${pipelineDefaults.followActiveTab ? "left-5" : "left-0.5"}`} />
+              </button>
+            </div>
+
+            <div>
+              <label className={labelClass}>Human review window duration</label>
+              <select value={pipelineDefaults.reviewWindow} onChange={(e) => updatePipeline("reviewWindow", parseInt(e.target.value))} className={selectClass}>
+                {[{ v: 0, l: "None" }, { v: 2, l: "2 seconds" }, { v: 5, l: "5 seconds" }, { v: 10, l: "10 seconds" }].map(o => (
+                  <option key={o.v} value={o.v}>{o.l}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={labelClass}>Default synthesis mode</label>
+              <select value={pipelineDefaults.defaultSynthesisMode} onChange={(e) => updatePipeline("defaultSynthesisMode", e.target.value)} className={selectClass}>
+                {["Gap Analysis", "Literature Review", "Methodology Comparison", "Chronological"].map(m => (
+                  <option key={m} value={m}>{m}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={labelClass}>Default writer section</label>
+              <select value={pipelineDefaults.defaultWriterSection} onChange={(e) => updatePipeline("defaultWriterSection", e.target.value)} className={selectClass}>
+                {["Introduction", "Abstract", "Related Work", "Methodology", "Results & Discussion", "Conclusion"].map(s => (
+                  <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </div>
