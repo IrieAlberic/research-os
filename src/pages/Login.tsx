@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
@@ -42,8 +42,10 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left brand panel */}
+    <div className="min-h-screen flex relative">
+      <Link to="/" className="absolute top-5 left-6 z-10 text-body-sm text-text-muted hover:text-text-primary transition-base">
+        &larr; Accueil
+      </Link>
       <div className="hidden lg:flex flex-col justify-between w-[40%] bg-bg-elevated p-12">
         <div>
           <span className="text-body font-medium text-text-primary tracking-[-0.02em]">ResearchOS</span>
