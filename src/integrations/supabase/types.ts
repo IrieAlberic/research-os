@@ -14,7 +14,240 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      agent_results: {
+        Row: {
+          agent_type: string
+          created_at: string | null
+          duration_seconds: number | null
+          id: string
+          input_params: Json | null
+          output_data: Json | null
+          project_id: string | null
+          user_id: string
+        }
+        Insert: {
+          agent_type: string
+          created_at?: string | null
+          duration_seconds?: number | null
+          id?: string
+          input_params?: Json | null
+          output_data?: Json | null
+          project_id?: string | null
+          user_id: string
+        }
+        Update: {
+          agent_type?: string
+          created_at?: string | null
+          duration_seconds?: number | null
+          id?: string
+          input_params?: Json | null
+          output_data?: Json | null
+          project_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_results_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      papers: {
+        Row: {
+          abstract: string | null
+          authors: string[] | null
+          citations: number | null
+          created_at: string | null
+          id: string
+          key_contributions: string[] | null
+          project_id: string | null
+          relevance_reason: string | null
+          relevance_score: number | null
+          tags: string[] | null
+          title: string
+          url: string | null
+          user_id: string
+          venue: string | null
+          year: number | null
+        }
+        Insert: {
+          abstract?: string | null
+          authors?: string[] | null
+          citations?: number | null
+          created_at?: string | null
+          id?: string
+          key_contributions?: string[] | null
+          project_id?: string | null
+          relevance_reason?: string | null
+          relevance_score?: number | null
+          tags?: string[] | null
+          title: string
+          url?: string | null
+          user_id: string
+          venue?: string | null
+          year?: number | null
+        }
+        Update: {
+          abstract?: string | null
+          authors?: string[] | null
+          citations?: number | null
+          created_at?: string | null
+          id?: string
+          key_contributions?: string[] | null
+          project_id?: string | null
+          relevance_reason?: string | null
+          relevance_score?: number | null
+          tags?: string[] | null
+          title?: string
+          url?: string | null
+          user_id?: string
+          venue?: string | null
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "papers_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          default_citation_format: string | null
+          default_domain: string | null
+          default_journal_style: string | null
+          display_name: string | null
+          id: string
+          institution: string | null
+          preferred_language: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          default_citation_format?: string | null
+          default_domain?: string | null
+          default_journal_style?: string | null
+          display_name?: string | null
+          id?: string
+          institution?: string | null
+          preferred_language?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          default_citation_format?: string | null
+          default_domain?: string | null
+          default_journal_style?: string | null
+          display_name?: string | null
+          id?: string
+          institution?: string | null
+          preferred_language?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      projects: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          domain: string | null
+          id: string
+          name: string
+          notes: string | null
+          research_question: string | null
+          status: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          domain?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          research_question?: string | null
+          status?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          domain?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          research_question?: string | null
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      submissions: {
+        Row: {
+          created_at: string | null
+          deadline: string | null
+          id: string
+          impact_factor: number | null
+          journal_name: string | null
+          notes: string | null
+          paper_context: string | null
+          project_id: string | null
+          reviewer_comments: string | null
+          status: string | null
+          submitted_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          deadline?: string | null
+          id?: string
+          impact_factor?: number | null
+          journal_name?: string | null
+          notes?: string | null
+          paper_context?: string | null
+          project_id?: string | null
+          reviewer_comments?: string | null
+          status?: string | null
+          submitted_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          deadline?: string | null
+          id?: string
+          impact_factor?: number | null
+          journal_name?: string | null
+          notes?: string | null
+          paper_context?: string | null
+          project_id?: string | null
+          reviewer_comments?: string | null
+          status?: string | null
+          submitted_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "submissions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
