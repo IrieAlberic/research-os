@@ -20,6 +20,21 @@ const statusColors: Record<string, string> = {
   complete: "text-success bg-success/10",
 };
 
+const pipelineLabels: Record<string, { text: string; cls: string }> = {
+  idle: { text: "Not started", cls: "text-text-muted" },
+  complete: { text: "All agents complete", cls: "text-success" },
+  error: { text: "Pipeline error", cls: "text-danger" },
+  paused: { text: "Pipeline paused", cls: "text-warning" },
+};
+
+const AGENT_LABELS: Record<string, string> = {
+  scout: "Scout",
+  synthesizer: "Synthesizer",
+  methodcoach: "MethodCoach",
+  writer: "Writer",
+  tracker: "Tracker",
+};
+
 export default function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -64,7 +79,7 @@ export default function Dashboard() {
 
   const createProject = async () => {
     if (!newName.trim() || !user) return;
-    const { data, error } = await supabase
+    const { data } = await supabase
       .from("projects")
       .insert({ name: newName, domain: newDomain, user_id: user.id })
       .select()
@@ -74,6 +89,24 @@ export default function Dashboard() {
       setNewName("");
       navigate(`/project/${data.id}`);
     }
+  };
+
+  const getPipelineStatus = (project: any) => {
+    const status = project.pipeline_status || "idle";
+    if (status.startsWith("running_")) {
+      const agent = project.pipeline_current_agent;
+      return {
+        text: `${AGENT_LABELS[agent] || agent} running...`,
+        cls: "text-text-primary",
+        dot: true,
+      };
+    }
+    if (status === "error" && project.pipeline_error) {
+      const agent = project.pipeline_error.agent;
+      return { text: `Stopped at ${AGENT_LABELS[agent] || agent}`, cls: "text-danger", dot: false };
+    }
+    const label = pipelineLabels[status] || pipelineLabels.idle;
+    return { ...label, dot: false };
   };
 
   return (
@@ -149,40 +182,50 @@ export default function Dashboard() {
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Name</th>
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Domain</th>
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Status</th>
+                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Pipeline</th>
                     <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Last updated</th>
                     <th className="text-right text-micro uppercase tracking-label text-text-muted font-medium pb-3">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {projects.map((project, i) => (
-                    <tr key={project.id} className={i % 2 === 0 ? "bg-bg-surface/50" : ""}>
-                      <td className="py-3 pr-4">
-                        <Link to={`/project/${project.id}`} className="text-body-sm font-medium text-text-primary hover:text-accent transition-base">
-                          {project.name}
-                        </Link>
-                      </td>
-                      <td className="py-3 pr-4">
-                        {project.domain && (
-                          <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
-                            {project.domain}
+                  {projects.map((project, i) => {
+                    const ps = getPipelineStatus(project);
+                    return (
+                      <tr key={project.id} className={i % 2 === 0 ? "bg-bg-surface/50" : ""}>
+                        <td className="py-3 pr-4">
+                          <Link to={`/project/${project.id}`} className="text-body-sm font-medium text-text-primary hover:text-accent transition-base">
+                            {project.name}
+                          </Link>
+                        </td>
+                        <td className="py-3 pr-4">
+                          {project.domain && (
+                            <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
+                              {project.domain}
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 pr-4">
+                          <span className={`text-micro uppercase tracking-label px-2 py-0.5 rounded ${statusColors[project.status] || "text-text-muted"}`}>
+                            {project.status}
                           </span>
-                        )}
-                      </td>
-                      <td className="py-3 pr-4">
-                        <span className={`text-micro uppercase tracking-label px-2 py-0.5 rounded ${statusColors[project.status] || "text-text-muted"}`}>
-                          {project.status}
-                        </span>
-                      </td>
-                      <td className="py-3 pr-4 text-body-sm text-text-muted">
-                        {project.updated_at ? formatDistanceToNow(new Date(project.updated_at), { addSuffix: true }) : "—"}
-                      </td>
-                      <td className="py-3 text-right">
-                        <Link to={`/project/${project.id}`} className="text-body-sm text-text-secondary hover:text-text-primary transition-base">
-                          Open
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="py-3 pr-4">
+                          <div className="flex items-center gap-1.5">
+                            {ps.dot && <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-dot" />}
+                            <span className={`text-body-sm ${ps.cls}`}>{ps.text}</span>
+                          </div>
+                        </td>
+                        <td className="py-3 pr-4 text-body-sm text-text-muted">
+                          {project.updated_at ? formatDistanceToNow(new Date(project.updated_at), { addSuffix: true }) : "—"}
+                        </td>
+                        <td className="py-3 text-right">
+                          <Link to={`/project/${project.id}`} className="text-body-sm text-text-secondary hover:text-text-primary transition-base">
+                            Open
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -202,8 +245,11 @@ export default function Dashboard() {
                       <Icon className="w-4 h-4 text-text-muted" />
                       <span className="text-body-sm font-medium text-text-muted capitalize">{activity.agent_type}</span>
                       <span className="text-body-sm text-text-secondary">
-                        Completed task for project
+                        {activity.status === "error" ? "Failed" : "Completed task"}
                       </span>
+                      {activity.status === "error" && (
+                        <span className="text-micro text-danger bg-danger-muted px-1.5 py-0.5 rounded">Error</span>
+                      )}
                     </div>
                     <span className="text-micro text-text-muted">
                       {activity.created_at ? formatDistanceToNow(new Date(activity.created_at), { addSuffix: true }) : "—"}
