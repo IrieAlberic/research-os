@@ -280,6 +280,7 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
+      <GlobalChatFAB />
     </AppShell>
   );
 }
