@@ -62,6 +62,7 @@ function inferResearchType(domain: string): string {
 }
 
 export function usePipeline({ projectId, userId, project, profile, onComplete }: UsePipelineOptions) {
+  const { recordUsage, checkQuota } = useUsageTracking();
   const [pipelineState, setPipelineState] = useState<PipelineState>("idle");
   const [agents, setAgents] = useState<AgentState[]>(
     AGENT_NAMES.map((name) => ({
