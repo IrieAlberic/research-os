@@ -39,8 +39,6 @@ export default function SettingsPage() {
     });
     checkQuota().then(setQuota);
   }, [user, checkQuota]);
-    });
-  }, [user]);
 
   const save = async () => {
     if (!profile || !user) return;
