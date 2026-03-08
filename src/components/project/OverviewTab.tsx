@@ -141,7 +141,7 @@ export function OverviewTab({
                 Run Full Pipeline
               </button>
               <p className="text-micro text-text-muted mt-2 text-center">
-                Scout → Synthesizer → MethodCoach → Writer → Tracker will run automatically in sequence.
+                Alberic → Irie → Foster → Bi → Tra will run automatically in sequence.
               </p>
             </div>
           )}
