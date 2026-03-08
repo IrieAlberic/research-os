@@ -44,7 +44,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { label: "Projects", path: "/dashboard", icon: FolderOpen },
     { label: "Library", path: "/library", icon: BookOpen },
     { label: "Agents", path: "/agents", icon: Bot },
     { label: "Usage", path: "/usage", icon: BarChart2 },
@@ -52,7 +51,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { label: "Settings", path: "/settings", icon: Settings },
   ];
 
-  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + "/");
+  const isActive = (path: string) => {
+    if (path === "/dashboard") {
+      return location.pathname === "/dashboard";
+    }
+    return location.pathname === path || location.pathname.startsWith(path + "/");
+  };
   const initials = user?.email?.slice(0, 2).toUpperCase() || "U";
 
   return (
