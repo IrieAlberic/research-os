@@ -67,6 +67,156 @@ export type Database = {
           },
         ]
       }
+      daily_usage: {
+        Row: {
+          agent_calls: number | null
+          date: string
+          id: string
+          org_id: string | null
+          total_cost_usd: number | null
+          total_tokens: number | null
+          user_id: string
+        }
+        Insert: {
+          agent_calls?: number | null
+          date?: string
+          id?: string
+          org_id?: string | null
+          total_cost_usd?: number | null
+          total_tokens?: number | null
+          user_id: string
+        }
+        Update: {
+          agent_calls?: number | null
+          date?: string
+          id?: string
+          org_id?: string | null
+          total_cost_usd?: number | null
+          total_tokens?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "daily_usage_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_invites: {
+        Row: {
+          accepted_at: string | null
+          created_at: string | null
+          email: string
+          id: string
+          invited_by: string
+          org_id: string
+          token: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string | null
+          email: string
+          id?: string
+          invited_by: string
+          org_id: string
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string | null
+          email?: string
+          id?: string
+          invited_by?: string
+          org_id?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_invites_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_members: {
+        Row: {
+          custom_daily_quota: number | null
+          id: string
+          joined_at: string | null
+          org_id: string
+          role: string | null
+          user_id: string
+        }
+        Insert: {
+          custom_daily_quota?: number | null
+          id?: string
+          joined_at?: string | null
+          org_id: string
+          role?: string | null
+          user_id: string
+        }
+        Update: {
+          custom_daily_quota?: number | null
+          id?: string
+          joined_at?: string | null
+          org_id?: string
+          role?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_members_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          created_at: string | null
+          daily_token_quota: number | null
+          id: string
+          max_members: number | null
+          name: string
+          per_user_daily_quota: number | null
+          plan: string | null
+          slug: string
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          daily_token_quota?: number | null
+          id?: string
+          max_members?: number | null
+          name: string
+          per_user_daily_quota?: number | null
+          plan?: string | null
+          slug: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          daily_token_quota?: number | null
+          id?: string
+          max_members?: number | null
+          name?: string
+          per_user_daily_quota?: number | null
+          plan?: string | null
+          slug?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+        }
+        Relationships: []
+      }
       papers: {
         Row: {
           abstract: string | null
@@ -275,12 +425,123 @@ export type Database = {
           },
         ]
       }
+      usage_logs: {
+        Row: {
+          agent_type: string
+          created_at: string | null
+          duration_seconds: number | null
+          error_type: string | null
+          estimated_cost_usd: number | null
+          id: string
+          input_tokens: number
+          org_id: string | null
+          output_tokens: number
+          project_id: string | null
+          status: string | null
+          total_tokens: number
+          user_id: string
+        }
+        Insert: {
+          agent_type: string
+          created_at?: string | null
+          duration_seconds?: number | null
+          error_type?: string | null
+          estimated_cost_usd?: number | null
+          id?: string
+          input_tokens?: number
+          org_id?: string | null
+          output_tokens?: number
+          project_id?: string | null
+          status?: string | null
+          total_tokens?: number
+          user_id: string
+        }
+        Update: {
+          agent_type?: string
+          created_at?: string | null
+          duration_seconds?: number | null
+          error_type?: string | null
+          estimated_cost_usd?: number | null
+          id?: string
+          input_tokens?: number
+          org_id?: string | null
+          output_tokens?: number
+          project_id?: string | null
+          status?: string | null
+          total_tokens?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "usage_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "usage_logs_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_plans: {
+        Row: {
+          created_at: string | null
+          daily_token_quota: number | null
+          id: string
+          plan: string | null
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          daily_token_quota?: number | null
+          id?: string
+          plan?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          daily_token_quota?: number | null
+          id?: string
+          plan?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_user_quota: {
+        Args: { p_user_id: string }
+        Returns: {
+          daily_quota: number
+          org_id: string
+          org_name: string
+          plan_name: string
+          used_today: number
+        }[]
+      }
+      upsert_daily_usage: {
+        Args: {
+          p_cost: number
+          p_org_id: string
+          p_tokens: number
+          p_user_id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

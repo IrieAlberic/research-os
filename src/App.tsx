@@ -12,6 +12,9 @@ import ProjectWorkspace from "./pages/ProjectWorkspace";
 import Library from "./pages/Library";
 import Agents from "./pages/Agents";
 import SettingsPage from "./pages/Settings";
+import UsagePage from "./pages/Usage";
+import OrganizationPage from "./pages/Organization";
+import OnboardingPage from "./pages/Onboarding";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,10 +29,13 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/onboarding" element={<ProtectedRoute><OnboardingPage /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/project/:id" element={<ProtectedRoute><ProjectWorkspace /></ProtectedRoute>} />
             <Route path="/library" element={<ProtectedRoute><Library /></ProtectedRoute>} />
             <Route path="/agents" element={<ProtectedRoute><Agents /></ProtectedRoute>} />
+            <Route path="/usage" element={<ProtectedRoute><UsagePage /></ProtectedRoute>} />
+            <Route path="/org" element={<ProtectedRoute><OrganizationPage /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>

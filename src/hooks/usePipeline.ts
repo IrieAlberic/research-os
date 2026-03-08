@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { streamAgent } from "@/lib/agents";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
 
 export type PipelineState =
   | "idle"
@@ -61,6 +62,7 @@ function inferResearchType(domain: string): string {
 }
 
 export function usePipeline({ projectId, userId, project, profile, onComplete }: UsePipelineOptions) {
+  const { recordUsage, checkQuota } = useUsageTracking();
   const [pipelineState, setPipelineState] = useState<PipelineState>("idle");
   const [agents, setAgents] = useState<AgentState[]>(
     AGENT_NAMES.map((name) => ({
@@ -263,6 +265,8 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
             clearInterval(agentTimer);
             if (stallTimerRef.current) clearTimeout(stallTimerRef.current);
 
+            const durationSec = Math.round((Date.now() - startTime) / 1000);
+
             // Save to DB
             await supabase.from("agent_results").insert({
               project_id: projectId,
@@ -270,9 +274,19 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
               agent_type: agentName,
               input_params: body,
               output_data: data,
-              duration_seconds: Math.round((Date.now() - startTime) / 1000),
+              duration_seconds: durationSec,
               status: "success",
             });
+
+            // Record usage
+            await recordUsage(
+              projectId,
+              agentName,
+              JSON.stringify(body),
+              JSON.stringify(data),
+              durationSec,
+              "success"
+            );
 
             // Save papers for scout
             if (agentName === "scout" && data.papers) {
@@ -310,16 +324,29 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
             else if (err.includes("connection") || err.includes("fetch")) errorType = "network";
             else if (err.includes("parse")) errorType = "invalid_output";
 
+            const durationSec = Math.round((Date.now() - startTime) / 1000);
+
             await supabase.from("agent_results").insert({
               project_id: projectId,
               user_id: userId,
               agent_type: agentName,
               input_params: body,
-              duration_seconds: Math.round((Date.now() - startTime) / 1000),
+              duration_seconds: durationSec,
               status: "error",
               error_type: errorType,
               error_message: err,
             });
+
+            // Record usage even on error
+            await recordUsage(
+              projectId,
+              agentName,
+              JSON.stringify(body),
+              "",
+              durationSec,
+              "error",
+              errorType
+            );
 
             resolve({ success: false, error: err, errorType });
           },

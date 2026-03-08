@@ -1,14 +1,20 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
 import { useToast } from "@/hooks/use-toast";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
+import type { QuotaInfo } from "@/hooks/useUsageTracking";
 
 export default function SettingsPage() {
   const { user, signOut } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { checkQuota } = useUsageTracking();
   const [profile, setProfile] = useState<any>(null);
   const [saving, setSaving] = useState(false);
+  const [quota, setQuota] = useState<QuotaInfo | null>(null);
 
   // Pipeline defaults (stored in localStorage for now)
   const [pipelineDefaults, setPipelineDefaults] = useState(() => {
@@ -30,7 +36,8 @@ export default function SettingsPage() {
     supabase.from("profiles").select("*").eq("user_id", user.id).single().then(({ data }) => {
       if (data) setProfile(data);
     });
-  }, [user]);
+    checkQuota().then(setQuota);
+  }, [user, checkQuota]);
 
   const save = async () => {
     if (!profile || !user) return;
@@ -223,6 +230,34 @@ export default function SettingsPage() {
                 ))}
               </select>
             </div>
+          </div>
+        </section>
+
+        <hr className="border-border-subtle mb-10" />
+
+        {/* Usage & Billing */}
+        <section className="mb-10">
+          <h2 className="text-body-lg font-medium text-text-primary mb-1">Usage & Billing</h2>
+          <p className="text-micro text-text-muted mb-6">Monitor your token consumption and manage your plan.</p>
+          <div className="bg-bg-elevated border border-border-subtle rounded-lg p-5 max-w-sm mb-4">
+            <p className="text-micro uppercase tracking-label text-text-muted mb-2">Current plan</p>
+            <p className="text-body font-medium text-text-primary capitalize">{quota?.planName || "Free"}</p>
+            <p className="text-body-sm text-text-secondary">
+              {quota ? `${(quota.dailyQuota / 1000).toFixed(0)}K tokens / day` : "20K tokens / day"}
+            </p>
+            {quota?.orgName && (
+              <p className="text-micro text-text-muted mt-1">Via {quota.orgName}</p>
+            )}
+          </div>
+          <div className="flex gap-3">
+            <button onClick={() => navigate("/usage")} className="px-4 py-2 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
+              View full usage
+            </button>
+            {!quota?.orgId && (
+              <button onClick={() => navigate("/usage")} className="px-4 py-2 bg-accent text-text-inverse rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base">
+                Manage Billing
+              </button>
+            )}
           </div>
         </section>
 

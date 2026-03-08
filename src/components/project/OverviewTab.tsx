@@ -6,6 +6,9 @@ import { AgentProgressRail } from "@/components/pipeline/AgentProgressRail";
 import { AgentErrorCard } from "@/components/pipeline/AgentErrorCard";
 import { PipelineResultsAccordion } from "@/components/pipeline/PipelineResultsAccordion";
 import { LiveThinkingPanel } from "@/components/LiveThinkingPanel";
+import { QuotaWarning } from "@/components/QuotaWarning";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
+import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import type { AgentState, PipelineState } from "@/hooks/usePipeline";
 
 interface OverviewTabProps {
@@ -36,8 +39,9 @@ export function OverviewTab({
   const [editingNotes, setEditingNotes] = useState(false);
   const [question, setQuestion] = useState(project.research_question || "");
   const [notes, setNotes] = useState(project.notes || "");
-  const [stats, setStats] = useState({ papers: 0, gaps: 0, sections: 0, days: 0 });
-
+  const [stats, setStats] = useState({ papers: 0, gaps: 0, sections: 0, days: 0, projectTokens: 0, projectCost: 0 });
+  const { checkQuota } = useUsageTracking();
+  const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const { user } = useAuth();
 
   useEffect(() => {
@@ -46,15 +50,21 @@ export function OverviewTab({
       supabase.from("papers").select("id", { count: "exact", head: true }).eq("project_id", project.id),
       supabase.from("agent_results").select("id", { count: "exact", head: true }).eq("project_id", project.id).eq("agent_type", "synthesizer"),
       supabase.from("agent_results").select("id", { count: "exact", head: true }).eq("project_id", project.id).eq("agent_type", "writer"),
-    ]).then(([papersRes, gapsRes, sectionsRes]) => {
+      supabase.from("usage_logs").select("total_tokens, estimated_cost_usd").eq("project_id", project.id),
+    ]).then(([papersRes, gapsRes, sectionsRes, usageRes]) => {
+      const projectTokens = (usageRes.data || []).reduce((s: number, r: any) => s + (r.total_tokens || 0), 0);
+      const projectCost = (usageRes.data || []).reduce((s: number, r: any) => s + Number(r.estimated_cost_usd || 0), 0);
       setStats({
         papers: papersRes.count || 0,
         gaps: gapsRes.count || 0,
         sections: sectionsRes.count || 0,
         days: Math.max(1, Math.floor((Date.now() - new Date(project.created_at).getTime()) / 86400000)),
+        projectTokens,
+        projectCost,
       });
     });
-  }, [project.id, user]);
+    checkQuota().then(setQuota);
+  }, [project.id, user, checkQuota]);
 
   const saveQuestion = async () => {
     await onUpdate({ research_question: question });
@@ -115,8 +125,13 @@ export function OverviewTab({
             )}
           </div>
 
+          {/* Quota warning */}
+          {pipelineState === "idle" && quota && (
+            <QuotaWarning quota={quota} onProceed={onStartPipeline} />
+          )}
+
           {/* Run Full Pipeline button — only when idle */}
-          {pipelineState === "idle" && (
+          {pipelineState === "idle" && (!quota || quota.allowed) && (
             <div>
               <button
                 onClick={onStartPipeline}
@@ -142,6 +157,8 @@ export function OverviewTab({
                 { label: "Syntheses generated", value: stats.gaps },
                 { label: "Sections written", value: stats.sections },
                 { label: "Days active", value: stats.days },
+                { label: "Project tokens", value: stats.projectTokens >= 1000 ? `${(stats.projectTokens / 1000).toFixed(1)}K` : stats.projectTokens },
+                { label: "Est. project cost", value: `$${stats.projectCost.toFixed(2)}` },
               ].map((m) => (
                 <div key={m.label} className="flex items-center justify-between">
                   <span className="text-body-sm text-text-secondary">{m.label}</span>
