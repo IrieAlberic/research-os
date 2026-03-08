@@ -1,0 +1,16 @@
+project_id = "jotmqxyuwelbhvtoxbdd"
+
+[functions.agent-scout]
+verify_jwt = false
+
+[functions.agent-synthesizer]
+verify_jwt = false
+
+[functions.agent-methodcoach]
+verify_jwt = false
+
+[functions.agent-writer]
+verify_jwt = false
+
+[functions.agent-tracker]
+verify_jwt = false

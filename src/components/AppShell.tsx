@@ -1,0 +1,118 @@
+import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { LayoutDashboard, FolderOpen, BookOpen, Bot, Settings, LogOut, Menu, X } from "lucide-react";
+import { CommandPalette } from "@/components/CommandPalette";
+
+const navItems = [
+  { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+  { label: "Projects", path: "/dashboard", icon: FolderOpen },
+  { label: "Library", path: "/library", icon: BookOpen },
+  { label: "Agents", path: "/agents", icon: Bot },
+  { label: "Settings", path: "/settings", icon: Settings },
+];
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const { user, signOut } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setCmdOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
+  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + "/");
+  const initials = user?.email?.slice(0, 2).toUpperCase() || "U";
+
+  return (
+    <div className="flex min-h-screen bg-background">
+      {/* Sidebar - desktop */}
+      <aside className="hidden lg:flex flex-col w-[220px] border-r border-border-subtle bg-bg-surface fixed inset-y-0 left-0 z-30">
+        <div className="h-12 flex items-center px-5">
+          <Link to="/dashboard" className="text-body font-medium text-text-primary tracking-[-0.02em]">
+            ResearchOS
+          </Link>
+        </div>
+
+        <nav className="flex-1 px-3 py-2 space-y-0.5">
+          {navItems.map((item) => (
+            <Link
+              key={item.path + item.label}
+              to={item.path}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md text-body-sm transition-base ${
+                isActive(item.path)
+                  ? "text-text-primary bg-bg-overlay border-l-2 border-accent -ml-px"
+                  : "text-text-muted hover:text-text-primary hover:bg-bg-overlay"
+              }`}
+            >
+              <item.icon className="w-4 h-4" />
+              <span>{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="p-3 border-t border-border-subtle">
+          <div className="flex items-center gap-3 px-3 py-2">
+            <div className="w-7 h-7 rounded bg-bg-overlay border border-border-default flex items-center justify-center text-micro text-text-secondary font-medium">
+              {initials}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-body-sm text-text-primary truncate">{user?.email}</p>
+            </div>
+            <button onClick={signOut} className="text-text-muted hover:text-text-primary transition-base">
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile header */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-30 h-12 bg-bg-surface border-b border-border-subtle flex items-center justify-between px-4">
+        <Link to="/dashboard" className="text-body font-medium text-text-primary">ResearchOS</Link>
+        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-text-secondary">
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-0 z-20 bg-bg-base/95 pt-12">
+          <nav className="p-4 space-y-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.path + item.label}
+                to={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-3 px-4 py-3 rounded-md text-body ${
+                  isActive(item.path) ? "text-text-primary bg-bg-overlay" : "text-text-muted"
+                }`}
+              >
+                <item.icon className="w-5 h-5" />
+                <span>{item.label}</span>
+              </Link>
+            ))}
+            <button onClick={signOut} className="flex items-center gap-3 px-4 py-3 text-body text-text-muted w-full">
+              <LogOut className="w-5 h-5" />
+              <span>Log out</span>
+            </button>
+          </nav>
+        </div>
+      )}
+
+      {/* Main content */}
+      <main className="flex-1 lg:ml-[220px] pt-12 lg:pt-0">
+        {children}
+      </main>
+
+      <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
+    </div>
+  );
+}
