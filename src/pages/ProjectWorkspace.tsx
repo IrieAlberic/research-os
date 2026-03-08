@@ -48,6 +48,10 @@ export default function ProjectWorkspace() {
   }, [activeTab, id]);
 
   useEffect(() => {
+    localStorage.setItem(`chat-open-${id}`, String(chatOpen));
+  }, [chatOpen, id]);
+
+  useEffect(() => {
     if (!id) return;
     supabase.from("projects").select("*").eq("id", id).single().then(({ data }) => {
       if (data) {
