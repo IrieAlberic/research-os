@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { AGENTS } from "@/lib/agentConfig";
 
 export interface ChatMessage {
   id: string;
@@ -27,7 +28,14 @@ interface UseChatOptions {
   };
 }
 
-const AGENT_NAMES = ["scout", "synthesizer", "methodcoach", "writer", "tracker"];
+// Build name->dbType map for mention extraction
+const NAME_TO_DB: Record<string, string> = {};
+AGENTS.forEach((a) => {
+  NAME_TO_DB[a.name.toLowerCase()] = a.dbType;
+  NAME_TO_DB[a.dbType] = a.dbType;
+});
+
+const ALL_AGENT_DB_TYPES = AGENTS.map((a) => a.dbType);
 
 export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions) {
   const { user } = useAuth();
@@ -37,13 +45,11 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
   const [isStreaming, setIsStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
-  // Load or create conversation
   useEffect(() => {
     if (!user) return;
     loadConversation();
   }, [user, projectId, isGlobal]);
 
-  // Subscribe to new messages via realtime
   useEffect(() => {
     if (!conversationId) return;
     const channel = supabase
@@ -55,7 +61,6 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
         filter: `conversation_id=eq.${conversationId}`,
       }, (payload) => {
         const newMsg = payload.new as any;
-        // Only add if not from current user (we add optimistically)
         if (newMsg.user_id !== user?.id || newMsg.role !== "user") {
           setMessages((prev) => {
             if (prev.find((m) => m.id === newMsg.id)) return prev;
@@ -71,11 +76,7 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
     if (!user) return;
     setIsLoading(true);
 
-    let query = supabase
-      .from("conversations")
-      .select("*")
-      .eq("user_id", user.id);
-
+    let query = supabase.from("conversations").select("*").eq("user_id", user.id);
     if (isGlobal) {
       query = query.eq("is_global", true).is("project_id", null);
     } else if (projectId) {
@@ -83,16 +84,11 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
     }
 
     const { data } = await query.order("created_at", { ascending: false }).limit(1).maybeSingle();
-
     if (data) {
       setConversationId(data.id);
-      // Load messages
       const { data: msgs } = await supabase
-        .from("messages")
-        .select("*")
-        .eq("conversation_id", data.id)
-        .order("created_at", { ascending: true })
-        .limit(50);
+        .from("messages").select("*").eq("conversation_id", data.id)
+        .order("created_at", { ascending: true }).limit(50);
       setMessages((msgs || []) as ChatMessage[]);
     }
     setIsLoading(false);
@@ -101,7 +97,6 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
   const ensureConversation = async (): Promise<string> => {
     if (conversationId) return conversationId;
     if (!user) throw new Error("Not authenticated");
-
     const { data, error } = await supabase
       .from("conversations")
       .insert({
@@ -110,9 +105,7 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
         is_global: isGlobal || false,
         title: isGlobal ? "Global Chat" : "Project Chat",
       })
-      .select()
-      .single();
-
+      .select().single();
     if (error) throw error;
     setConversationId(data.id);
     return data.id;
@@ -120,14 +113,16 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
 
   const extractMentions = (text: string): string[] => {
     const mentions: string[] = [];
-    const regex = /@(scout|synthesizer|methodcoach|writer|tracker|all)/gi;
+    // Match both new names (Alberic, Irie, etc.) and old DB names
+    const allNames = AGENTS.map((a) => a.name).join("|");
+    const allDbTypes = AGENTS.map((a) => a.dbType).join("|");
+    const regex = new RegExp(`@(${allNames}|${allDbTypes}|all)`, "gi");
     let match;
     while ((match = regex.exec(text)) !== null) {
-      const name = match[1].toLowerCase();
-      if (name === "all") {
-        return AGENT_NAMES;
-      }
-      if (!mentions.includes(name)) mentions.push(name);
+      const raw = match[1].toLowerCase();
+      if (raw === "all") return ALL_AGENT_DB_TYPES;
+      const dbType = NAME_TO_DB[raw] || raw;
+      if (!mentions.includes(dbType)) mentions.push(dbType);
     }
     return mentions;
   };
@@ -141,7 +136,6 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
       const mentionedAgents = extractMentions(content);
       const respondingAgent = mentionedAgents.length === 1 ? mentionedAgents[0] : "orchestrator";
 
-      // Save user message
       const { data: userMsg } = await supabase
         .from("messages")
         .insert({
@@ -151,36 +145,24 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
           content,
           mentioned_agents: mentionedAgents.length > 0 ? mentionedAgents : null,
         })
-        .select()
-        .single();
+        .select().single();
 
-      if (userMsg) {
-        setMessages((prev) => [...prev, userMsg as ChatMessage]);
-      }
+      if (userMsg) setMessages((prev) => [...prev, userMsg as ChatMessage]);
 
-      // Build conversation history for API
       const historyMsgs = messages.slice(-20).map((m) => ({
         role: m.role === "user" ? "user" as const : "assistant" as const,
         content: m.content,
       }));
       historyMsgs.push({ role: "user", content });
 
-      // Create a placeholder agent message
       const placeholderId = `temp-${Date.now()}`;
       const agentMessage: ChatMessage = {
-        id: placeholderId,
-        conversation_id: convId,
-        user_id: null,
-        role: "agent",
-        agent_type: respondingAgent,
-        content: "",
-        metadata: null,
-        mentioned_agents: null,
-        created_at: new Date().toISOString(),
+        id: placeholderId, conversation_id: convId, user_id: null,
+        role: "agent", agent_type: respondingAgent, content: "",
+        metadata: null, mentioned_agents: null, created_at: new Date().toISOString(),
       };
       setMessages((prev) => [...prev, agentMessage]);
 
-      // Stream from edge function
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/agent-chat`;
       const session = (await supabase.auth.getSession()).data.session;
 
@@ -191,17 +173,11 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
           "Content-Type": "application/json",
           Authorization: `Bearer ${session?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         },
-        body: JSON.stringify({
-          messages: historyMsgs,
-          agentType: respondingAgent,
-          projectContext,
-        }),
+        body: JSON.stringify({ messages: historyMsgs, agentType: respondingAgent, projectContext }),
         signal: abortRef.current.signal,
       });
 
-      if (!resp.ok || !resp.body) {
-        throw new Error("Failed to start stream");
-      }
+      if (!resp.ok || !resp.body) throw new Error("Failed to start stream");
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
@@ -217,69 +193,45 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
         while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
           let line = textBuffer.slice(0, newlineIndex);
           textBuffer = textBuffer.slice(newlineIndex + 1);
-
           if (line.endsWith("\r")) line = line.slice(0, -1);
           if (line.startsWith(":") || line.trim() === "") continue;
           if (!line.startsWith("data: ")) continue;
-
           const jsonStr = line.slice(6).trim();
           if (jsonStr === "[DONE]") break;
-
           try {
             const parsed = JSON.parse(jsonStr);
             const delta = parsed.choices?.[0]?.delta?.content;
             if (delta) {
               fullContent += delta;
               setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === placeholderId ? { ...m, content: fullContent } : m
-                )
+                prev.map((m) => m.id === placeholderId ? { ...m, content: fullContent } : m)
               );
             }
-          } catch {
-            // partial JSON, wait for more
-          }
+          } catch { /* partial JSON */ }
         }
       }
 
-      // Save final agent message to DB
       const { data: savedAgent } = await supabase
         .from("messages")
         .insert({
-          conversation_id: convId,
-          user_id: null,
-          role: "agent",
-          agent_type: respondingAgent,
-          content: fullContent,
+          conversation_id: convId, user_id: null, role: "agent",
+          agent_type: respondingAgent, content: fullContent,
           mentioned_agents: mentionedAgents.length > 0 ? mentionedAgents : null,
         })
-        .select()
-        .single();
+        .select().single();
 
-      // Replace placeholder with real message
       if (savedAgent) {
-        setMessages((prev) =>
-          prev.map((m) => (m.id === placeholderId ? (savedAgent as ChatMessage) : m))
-        );
+        setMessages((prev) => prev.map((m) => (m.id === placeholderId ? (savedAgent as ChatMessage) : m)));
       }
     } catch (e: any) {
       if (e.name !== "AbortError") {
         console.error("Chat error:", e);
-        // Add error system message
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `error-${Date.now()}`,
-            conversation_id: conversationId || "",
-            user_id: null,
-            role: "system",
-            agent_type: null,
-            content: "Failed to get a response. Please try again.",
-            metadata: null,
-            mentioned_agents: null,
-            created_at: new Date().toISOString(),
-          },
-        ]);
+        setMessages((prev) => [...prev, {
+          id: `error-${Date.now()}`, conversation_id: conversationId || "",
+          user_id: null, role: "system", agent_type: null,
+          content: "Failed to get a response. Please try again.",
+          metadata: null, mentioned_agents: null, created_at: new Date().toISOString(),
+        }]);
       }
     } finally {
       setIsStreaming(false);
@@ -287,16 +239,7 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
     }
   }, [user, conversationId, messages, projectContext]);
 
-  const cancelStream = useCallback(() => {
-    abortRef.current?.abort();
-  }, []);
+  const cancelStream = useCallback(() => { abortRef.current?.abort(); }, []);
 
-  return {
-    messages,
-    isLoading,
-    isStreaming,
-    sendMessage,
-    cancelStream,
-    conversationId,
-  };
+  return { messages, isLoading, isStreaming, sendMessage, cancelStream, conversationId };
 }

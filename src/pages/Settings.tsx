@@ -160,6 +160,28 @@ export default function SettingsPage() {
 
         <hr className="border-border-subtle mb-10" />
 
+        {/* Language */}
+        <section className="mb-10">
+          <h2 className="text-body-lg font-medium text-text-primary mb-4">Interface language</h2>
+          <div className="flex gap-2">
+            {[{ code: "en", label: "English" }, { code: "fr", label: "Français" }].map((lang) => (
+              <button
+                key={lang.code}
+                onClick={() => {
+                  const i18n = (window as any).__i18n;
+                  if (i18n) i18n.changeLanguage(lang.code);
+                  else import("@/i18n").then((m) => m.default.changeLanguage(lang.code));
+                }}
+                className="px-4 py-2 rounded-md text-body-sm transition-base bg-bg-surface border border-border-default text-text-secondary hover:bg-bg-overlay"
+              >
+                {lang.label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <hr className="border-border-subtle mb-10" />
+
         {/* Pipeline defaults */}
         <section className="mb-10">
           <h2 className="text-body-lg font-medium text-text-primary mb-1">Pipeline defaults</h2>

@@ -141,7 +141,7 @@ export function OverviewTab({
                 Run Full Pipeline
               </button>
               <p className="text-micro text-text-muted mt-2 text-center">
-                Scout → Synthesizer → MethodCoach → Writer → Tracker will run automatically in sequence.
+                Alberic → Irie → Foster → Bi → Tra will run automatically in sequence.
               </p>
             </div>
           )}
@@ -207,20 +207,20 @@ export function OverviewTab({
 
       {/* Static agent progress when idle (no pipeline active) */}
       {pipelineState === "idle" && (
-        <div>
-          <label className="text-micro uppercase tracking-label text-text-muted block mb-3">Agent progress</label>
-          <div className="space-y-0">
-            {["Scout", "Synthesizer", "MethodCoach", "Writer", "Tracker"].map((name) => (
-              <div key={name} className="flex items-center justify-between py-3 border-b border-border-subtle">
-                <div className="flex items-center gap-3">
-                  <Circle className="w-4 h-4 text-text-muted" />
-                  <span className="text-body-sm text-text-primary">{name}</span>
+          <div>
+            <label className="text-micro uppercase tracking-label text-text-muted block mb-3">Agent progress</label>
+            <div className="space-y-0">
+              {["Alberic", "Irie", "Foster", "Bi", "Tra"].map((name) => (
+                <div key={name} className="flex items-center justify-between py-3 border-b border-border-subtle">
+                  <div className="flex items-center gap-3">
+                    <Circle className="w-4 h-4 text-text-muted" />
+                    <span className="text-body-sm text-text-primary">{name}</span>
+                  </div>
+                  <span className="text-micro text-text-muted">Not started</span>
                 </div>
-                <span className="text-micro text-text-muted">Not started</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
       )}
     </div>
   );
