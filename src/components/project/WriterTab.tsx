@@ -58,6 +58,26 @@ export function WriterTab({ projectId }: WriterTabProps) {
     },
   });
 
+  // Load last results on mount
+  useEffect(() => {
+    supabase
+      .from("agent_results")
+      .select("output_data")
+      .eq("project_id", projectId)
+      .eq("agent_type", "writer")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .single()
+      .then(({ data }) => {
+        if (data?.output_data) {
+          const d = data.output_data as any;
+          setResults(d);
+          setDisplayedText(d.content || "");
+          if (d.section) setSections((prev) => ({ ...prev, [d.section]: d }));
+        }
+      });
+  }, [projectId]);
+
   const skipTypewriter = () => {
     if (typeRef.current) clearInterval(typeRef.current);
     if (results?.content) setDisplayedText(results.content);

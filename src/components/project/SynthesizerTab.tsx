@@ -34,6 +34,21 @@ export function SynthesizerTab({ projectId }: SynthesizerTabProps) {
     },
   });
 
+  // Load last results on mount
+  useEffect(() => {
+    supabase
+      .from("agent_results")
+      .select("output_data")
+      .eq("project_id", projectId)
+      .eq("agent_type", "synthesizer")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .single()
+      .then(({ data }) => {
+        if (data?.output_data) setResults(data.output_data as any);
+      });
+  }, [projectId]);
+
   useEffect(() => {
     supabase.from("papers").select("*").eq("project_id", projectId).then(({ data }) => {
       if (data) setPapers(data);
