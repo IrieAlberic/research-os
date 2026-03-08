@@ -39,6 +39,9 @@ export default function ProjectWorkspace() {
   });
   const [editingName, setEditingName] = useState(false);
   const [nameValue, setNameValue] = useState("");
+  const [chatOpen, setChatOpen] = useState(() => localStorage.getItem(`chat-open-${id}`) === "true");
+  const [collabOpen, setCollabOpen] = useState(false);
+  const { onlineUsers } = usePresence(id, activeTab);
 
   useEffect(() => {
     localStorage.setItem(`project-tab-${id}`, activeTab);
