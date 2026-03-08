@@ -37,6 +37,9 @@ export default function SettingsPage() {
     supabase.from("profiles").select("*").eq("user_id", user.id).single().then(({ data }) => {
       if (data) setProfile(data);
     });
+    checkQuota().then(setQuota);
+  }, [user, checkQuota]);
+    });
   }, [user]);
 
   const save = async () => {
