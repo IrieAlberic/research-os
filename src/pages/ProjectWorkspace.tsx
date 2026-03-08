@@ -10,8 +10,12 @@ import { MethodCoachTab } from "@/components/project/MethodCoachTab";
 import { WriterTab } from "@/components/project/WriterTab";
 import { TrackerTab } from "@/components/project/TrackerTab";
 import { PipelineStatusBar } from "@/components/pipeline/PipelineStatusBar";
+import { ChatPanel } from "@/components/chat/ChatPanel";
+import { CollaboratePanel } from "@/components/chat/CollaboratePanel";
 import { usePipeline } from "@/hooks/usePipeline";
+import { usePresence } from "@/hooks/usePresence";
 import { useToast } from "@/hooks/use-toast";
+import { MessageSquare, UserPlus } from "lucide-react";
 
 const tabs = ["Overview", "Scout", "Synthesizer", "MethodCoach", "Writer", "Tracker"];
 
