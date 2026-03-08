@@ -6,6 +6,9 @@ import { AgentProgressRail } from "@/components/pipeline/AgentProgressRail";
 import { AgentErrorCard } from "@/components/pipeline/AgentErrorCard";
 import { PipelineResultsAccordion } from "@/components/pipeline/PipelineResultsAccordion";
 import { LiveThinkingPanel } from "@/components/LiveThinkingPanel";
+import { QuotaWarning } from "@/components/QuotaWarning";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
+import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import type { AgentState, PipelineState } from "@/hooks/usePipeline";
 
 interface OverviewTabProps {
