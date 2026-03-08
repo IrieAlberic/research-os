@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
-import { Plus, Compass, GitMerge, FlaskConical, PenTool, ClipboardCheck, MoreHorizontal, Copy, Archive, Trash2, Play, RotateCcw } from "lucide-react";
-import { GlobalChatFAB } from "@/components/chat/GlobalChatFAB";
+import { Plus, MoreHorizontal, Copy, Archive, Trash2, Play, RotateCcw } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
+import { AGENTS, DB_TYPE_TO_DISPLAY } from "@/lib/agentConfig";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,14 +16,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const agentIcons: Record<string, any> = {
-  scout: Compass,
-  synthesizer: GitMerge,
-  methodcoach: FlaskConical,
-  writer: PenTool,
-  tracker: ClipboardCheck,
-};
-
 const statusColors: Record<string, string> = {
   active: "text-teal bg-teal-muted",
   paused: "text-warning bg-warning/10",
@@ -30,25 +23,11 @@ const statusColors: Record<string, string> = {
   archived: "text-text-muted bg-bg-overlay",
 };
 
-const pipelineLabels: Record<string, { text: string; cls: string }> = {
-  idle: { text: "Not started", cls: "text-text-muted" },
-  complete: { text: "All agents complete", cls: "text-success" },
-  error: { text: "Pipeline error", cls: "text-danger" },
-  paused: { text: "Pipeline paused", cls: "text-warning" },
-};
-
-const AGENT_LABELS: Record<string, string> = {
-  scout: "Scout",
-  synthesizer: "Synthesizer",
-  methodcoach: "MethodCoach",
-  writer: "Writer",
-  tracker: "Tracker",
-};
-
 export default function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const [projects, setProjects] = useState<any[]>([]);
   const [agentActivity, setAgentActivity] = useState<any[]>([]);
@@ -116,7 +95,7 @@ export default function Dashboard() {
       .select()
       .single();
     if (data) {
-      toast({ title: "Project duplicated", description: `"${data.name}" created.` });
+      toast({ title: t("common.duplicate"), description: `"${data.name}" created.` });
       loadData();
     }
   };
@@ -124,7 +103,7 @@ export default function Dashboard() {
   const archiveProject = async (project: any) => {
     const newStatus = project.status === "archived" ? "active" : "archived";
     await supabase.from("projects").update({ status: newStatus }).eq("id", project.id);
-    toast({ title: newStatus === "archived" ? "Project archived" : "Project restored" });
+    toast({ title: newStatus === "archived" ? t("common.archive") : t("common.restore") });
     loadData();
   };
 
@@ -136,13 +115,13 @@ export default function Dashboard() {
       pipeline_completed_at: null,
       pipeline_error: null,
     }).eq("id", projectId);
-    toast({ title: "Pipeline reset" });
+    toast({ title: t("common.resetPipeline") });
     loadData();
   };
 
   const deleteProject = async (project: any) => {
     await supabase.from("projects").delete().eq("id", project.id);
-    toast({ title: "Project deleted", description: `"${project.name}" has been permanently deleted.` });
+    toast({ title: t("common.delete"), description: `"${project.name}" has been permanently deleted.` });
     loadData();
   };
 
@@ -150,17 +129,21 @@ export default function Dashboard() {
     const status = project.pipeline_status || "idle";
     if (status.startsWith("running_")) {
       const agent = project.pipeline_current_agent;
-      return {
-        text: `${AGENT_LABELS[agent] || agent} running...`,
-        cls: "text-text-primary",
-        dot: true,
-      };
+      const displayName = DB_TYPE_TO_DISPLAY[agent] || agent;
+      return { text: `${displayName} running...`, cls: "text-text-primary", dot: true };
     }
     if (status === "error" && project.pipeline_error) {
       const agent = project.pipeline_error.agent;
-      return { text: `Stopped at ${AGENT_LABELS[agent] || agent}`, cls: "text-danger", dot: false };
+      const displayName = DB_TYPE_TO_DISPLAY[agent] || agent;
+      return { text: `Stopped at ${displayName}`, cls: "text-danger", dot: false };
     }
-    const label = pipelineLabels[status] || pipelineLabels.idle;
+    const labels: Record<string, { text: string; cls: string }> = {
+      idle: { text: "Not started", cls: "text-text-muted" },
+      complete: { text: t("pipeline.complete"), cls: "text-success" },
+      error: { text: "Pipeline error", cls: "text-danger" },
+      paused: { text: t("pipeline.paused"), cls: "text-warning" },
+    };
+    const label = labels[status] || labels.idle;
     return { ...label, dot: false };
   };
 
@@ -170,19 +153,17 @@ export default function Dashboard() {
   return (
     <AppShell>
       <div className="p-6 lg:p-10 max-w-6xl">
-        {/* Top bar */}
         <div className="flex items-center justify-between mb-10">
-          <h1 className="text-h3 font-medium text-text-primary">Dashboard</h1>
+          <h1 className="text-h3 font-medium text-text-primary">{t("dashboard.title")}</h1>
           <button
             onClick={() => setShowNewProject(true)}
             className="inline-flex items-center gap-2 bg-accent text-text-inverse px-4 py-2 rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base"
           >
             <Plus className="w-4 h-4" />
-            New Project
+            {t("common.newProject")}
           </button>
         </div>
 
-        {/* New project inline form */}
         {showNewProject && (
           <div className="mb-8 bg-bg-elevated border border-border-subtle rounded-lg p-5">
             <div className="flex flex-col sm:flex-row gap-3">
@@ -190,7 +171,7 @@ export default function Dashboard() {
                 autoFocus
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="Project name"
+                placeholder={t("common.projectName")}
                 className="flex-1 h-10 px-3 bg-bg-surface border border-border-default rounded-md text-body-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none transition-base"
                 onKeyDown={(e) => e.key === "Enter" && createProject()}
               />
@@ -204,31 +185,29 @@ export default function Dashboard() {
                 ))}
               </select>
               <button onClick={createProject} className="h-10 px-4 bg-accent text-text-inverse rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base">
-                Create
+                {t("common.create")}
               </button>
               <button onClick={() => setShowNewProject(false)} className="h-10 px-4 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
-                Cancel
+                {t("common.cancel")}
               </button>
             </div>
           </div>
         )}
 
-        {/* Empty state */}
         {activeProjects.length === 0 && !showNewProject && (
           <p className="text-body text-text-muted mb-10">
-            No projects yet.{" "}
+            {t("dashboard.noProjects")}{" "}
             <button onClick={() => setShowNewProject(true)} className="text-accent hover:text-accent-hover transition-base">
-              Create your first project
+              {t("dashboard.createFirst")}
             </button>{" "}
-            to get started.
+            {t("dashboard.toGetStarted")}
           </p>
         )}
 
-        {/* Projects table */}
         {activeProjects.length > 0 && (
           <section className="mb-12">
             <div className="flex items-center gap-3 mb-4">
-              <h2 className="text-body-lg font-medium text-text-primary">Active projects</h2>
+              <h2 className="text-body-lg font-medium text-text-primary">{t("dashboard.activeProjects")}</h2>
               <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
                 {activeProjects.length}
               </span>
@@ -237,11 +216,11 @@ export default function Dashboard() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border-subtle">
-                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Name</th>
-                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Domain</th>
-                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Pipeline</th>
-                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Last updated</th>
-                    <th className="text-right text-micro uppercase tracking-label text-text-muted font-medium pb-3">Actions</th>
+                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("dashboard.name")}</th>
+                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("dashboard.domain")}</th>
+                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("dashboard.pipeline")}</th>
+                    <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("dashboard.lastUpdated")}</th>
+                    <th className="text-right text-micro uppercase tracking-label text-text-muted font-medium pb-3">{t("dashboard.actions")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -273,7 +252,7 @@ export default function Dashboard() {
                         <td className="py-3 text-right">
                           <div className="flex items-center justify-end gap-1">
                             <Link to={`/project/${project.id}`} className="text-body-sm text-text-secondary hover:text-text-primary transition-base mr-2">
-                              Open
+                              {t("common.open")}
                             </Link>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
@@ -284,21 +263,21 @@ export default function Dashboard() {
                               <DropdownMenuContent align="end" className="w-48">
                                 <DropdownMenuItem onClick={() => navigate(`/project/${project.id}`)}>
                                   <Play className="w-3.5 h-3.5 mr-2" />
-                                  Open project
+                                  {t("common.openProject")}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => duplicateProject(project)}>
                                   <Copy className="w-3.5 h-3.5 mr-2" />
-                                  Duplicate
+                                  {t("common.duplicate")}
                                 </DropdownMenuItem>
                                 {project.pipeline_status === "error" && (
                                   <DropdownMenuItem onClick={() => resetPipeline(project.id)}>
                                     <RotateCcw className="w-3.5 h-3.5 mr-2" />
-                                    Reset pipeline
+                                    {t("common.resetPipeline")}
                                   </DropdownMenuItem>
                                 )}
                                 <DropdownMenuItem onClick={() => archiveProject(project)}>
                                   <Archive className="w-3.5 h-3.5 mr-2" />
-                                  Archive
+                                  {t("common.archive")}
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
@@ -306,7 +285,7 @@ export default function Dashboard() {
                                   className="text-danger focus:text-danger"
                                 >
                                   <Trash2 className="w-3.5 h-3.5 mr-2" />
-                                  Delete
+                                  {t("common.delete")}
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -321,11 +300,10 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Archived projects */}
         {archivedProjects.length > 0 && (
           <section className="mb-12">
             <div className="flex items-center gap-3 mb-4">
-              <h2 className="text-body-lg font-medium text-text-muted">Archived</h2>
+              <h2 className="text-body-lg font-medium text-text-muted">{t("dashboard.archived")}</h2>
               <span className="text-micro bg-bg-overlay text-text-muted border border-border-subtle px-2 py-0.5 rounded">
                 {archivedProjects.length}
               </span>
@@ -342,17 +320,11 @@ export default function Dashboard() {
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => archiveProject(project)}
-                      className="text-micro text-text-muted hover:text-text-primary transition-base"
-                    >
-                      Restore
+                    <button onClick={() => archiveProject(project)} className="text-micro text-text-muted hover:text-text-primary transition-base">
+                      {t("common.restore")}
                     </button>
-                    <button
-                      onClick={() => deleteProject(project)}
-                      className="text-micro text-danger hover:text-danger/80 transition-base"
-                    >
-                      Delete
+                    <button onClick={() => deleteProject(project)} className="text-micro text-danger hover:text-danger/80 transition-base">
+                      {t("common.delete")}
                     </button>
                   </div>
                 </div>
@@ -361,18 +333,19 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Agent Activity */}
         {agentActivity.length > 0 && (
           <section className="mb-12">
-            <h2 className="text-body-lg font-medium text-text-primary mb-4">Agent activity</h2>
+            <h2 className="text-body-lg font-medium text-text-primary mb-4">{t("dashboard.agentActivity")}</h2>
             <div className="space-y-0">
               {agentActivity.map((activity) => {
-                const Icon = agentIcons[activity.agent_type] || Compass;
+                const agentInfo = AGENTS.find((a) => a.dbType === activity.agent_type);
+                const Icon = agentInfo?.icon;
+                const displayName = agentInfo?.name || activity.agent_type;
                 return (
                   <div key={activity.id} className="flex items-center justify-between py-3 border-b border-border-subtle">
                     <div className="flex items-center gap-3">
-                      <Icon className="w-4 h-4 text-text-muted" />
-                      <span className="text-body-sm font-medium text-text-muted capitalize">{activity.agent_type}</span>
+                      {Icon && <Icon className="w-4 h-4 text-text-muted" />}
+                      <span className="text-body-sm font-medium text-text-muted">{displayName}</span>
                       <span className="text-body-sm text-text-secondary">
                         {activity.status === "error" ? "Failed" : "Completed task"}
                       </span>
@@ -390,15 +363,14 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Quick Stats */}
         <section>
-          <h2 className="text-body-lg font-medium text-text-primary mb-4">Quick stats</h2>
+          <h2 className="text-body-lg font-medium text-text-primary mb-4">{t("dashboard.quickStats")}</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: "PAPERS INDEXED", value: stats.papers },
-              { label: "REVIEWS GENERATED", value: stats.reviews },
-              { label: "SECTIONS DRAFTED", value: stats.sections },
-              { label: "ACTIVE SUBMISSIONS", value: stats.submissions },
+              { label: t("dashboard.papersIndexed"), value: stats.papers },
+              { label: t("dashboard.reviewsGenerated"), value: stats.reviews },
+              { label: t("dashboard.sectionsDrafted"), value: stats.sections },
+              { label: t("dashboard.activeSubmissions"), value: stats.submissions },
             ].map((stat) => (
               <div key={stat.label} className="bg-bg-elevated border border-border-subtle rounded-lg p-4">
                 <p className="text-[28px] font-medium text-text-primary">{stat.value}</p>
@@ -408,7 +380,6 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-      <GlobalChatFAB />
     </AppShell>
   );
 }
