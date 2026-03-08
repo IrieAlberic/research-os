@@ -1,23 +1,24 @@
 import { useState, useRef, useCallback, KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { ArrowUp } from "lucide-react";
 import { AgentMentionMenu, AgentMentionToolbar } from "./AgentMentionMenu";
+import { AGENTS } from "@/lib/agentConfig";
 
 interface ChatComposerProps {
   onSend: (message: string) => void;
   disabled?: boolean;
 }
 
-const AGENT_NAMES = ["scout", "synthesizer", "methodcoach", "writer", "tracker", "all"];
-const AGENT_LABELS: Record<string, string> = {
-  scout: "Scout",
-  synthesizer: "Synthesizer",
-  methodcoach: "MethodCoach",
-  writer: "Writer",
-  tracker: "Tracker",
-  all: "All",
-};
+// Build mention lookup: name -> display name
+const MENTION_NAMES = [
+  ...AGENTS.map((a) => ({ key: a.dbType, label: a.name })),
+  { key: "all", label: "All" },
+];
+const MENTION_KEYS = MENTION_NAMES.map((m) => m.key);
+const KEY_TO_LABEL: Record<string, string> = Object.fromEntries(MENTION_NAMES.map((m) => [m.key, m.label]));
 
 export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
+  const { t } = useTranslation();
   const [value, setValue] = useState("");
   const [showMentions, setShowMentions] = useState(false);
   const [mentionFilter, setMentionFilter] = useState("");
@@ -26,7 +27,9 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
 
   const getMentioned = (text: string): string[] => {
     const mentions: string[] = [];
-    const regex = /@(scout|synthesizer|methodcoach|writer|tracker|all)/gi;
+    // Match both old names and new names
+    const allNames = AGENTS.map((a) => a.name).join("|");
+    const regex = new RegExp(`@(${allNames}|All|scout|synthesizer|methodcoach|writer|tracker|all)`, "gi");
     let match;
     while ((match = regex.exec(text)) !== null) {
       const name = match[1].toLowerCase();
@@ -39,7 +42,6 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
     const text = e.target.value;
     setValue(text);
 
-    // Check for @ trigger
     const cursorPos = e.target.selectionStart;
     const textBeforeCursor = text.slice(0, cursorPos);
     const atMatch = textBeforeCursor.match(/@(\w*)$/);
@@ -52,7 +54,6 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
       setShowMentions(false);
     }
 
-    // Auto-resize
     const ta = textareaRef.current;
     if (ta) {
       ta.style.height = "auto";
@@ -60,14 +61,14 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
     }
   };
 
-  const insertMention = useCallback((agentName: string) => {
+  const insertMention = useCallback((mentionKey: string) => {
     const ta = textareaRef.current;
     if (!ta) return;
 
     const cursorPos = ta.selectionStart;
     const textBeforeCursor = value.slice(0, cursorPos);
     const atIdx = textBeforeCursor.lastIndexOf("@");
-    const label = AGENT_LABELS[agentName] || agentName;
+    const label = KEY_TO_LABEL[mentionKey] || mentionKey;
 
     const newValue = value.slice(0, atIdx) + `@${label} ` + value.slice(cursorPos);
     setValue(newValue);
@@ -80,8 +81,8 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
     }, 0);
   }, [value]);
 
-  const toggleMention = useCallback((agentName: string) => {
-    const label = AGENT_LABELS[agentName];
+  const toggleMention = useCallback((mentionKey: string) => {
+    const label = KEY_TO_LABEL[mentionKey] || mentionKey;
     const mention = `@${label}`;
     if (value.includes(mention)) {
       setValue(value.replace(new RegExp(`@${label}\\s?`, "g"), ""));
@@ -93,8 +94,8 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (showMentions) {
-      const filtered = AGENT_NAMES.filter((a) =>
-        (AGENT_LABELS[a] || a).toLowerCase().startsWith(mentionFilter.toLowerCase())
+      const filtered = MENTION_NAMES.filter((m) =>
+        m.label.toLowerCase().startsWith(mentionFilter.toLowerCase())
       );
 
       if (e.key === "ArrowDown") {
@@ -110,7 +111,7 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
       if (e.key === "Enter" || e.key === "Tab") {
         e.preventDefault();
         if (filtered[mentionIndex]) {
-          insertMention(filtered[mentionIndex]);
+          insertMention(filtered[mentionIndex].key);
         }
         return;
       }
@@ -150,7 +151,7 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
           value={value}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          placeholder="Ask anything or @mention an agent..."
+          placeholder={t("chat.placeholder")}
           disabled={disabled}
           rows={1}
           className="w-full bg-bg-elevated border border-border-default rounded-lg px-3 py-2.5 pr-10 text-body-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none transition-fast resize-none"

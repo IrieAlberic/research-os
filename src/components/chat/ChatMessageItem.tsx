@@ -1,14 +1,21 @@
+import { useTranslation } from "react-i18next";
 import { Search, GitMerge, FlaskConical, FileText, ClipboardList, Bot } from "lucide-react";
+import { AGENTS, ORCHESTRATOR, agentByDbType, DB_TYPE_TO_DISPLAY } from "@/lib/agentConfig";
 import type { ChatMessage } from "@/hooks/useChat";
 
-const AGENT_META: Record<string, { icon: any; color: string; label: string }> = {
-  scout: { icon: Search, color: "#5B5BD6", label: "Scout" },
-  synthesizer: { icon: GitMerge, color: "#00B4A0", label: "Synthesizer" },
-  methodcoach: { icon: FlaskConical, color: "#F59E0B", label: "MethodCoach" },
-  writer: { icon: FileText, color: "#22C55E", label: "Writer" },
-  tracker: { icon: ClipboardList, color: "#8888A8", label: "Tracker" },
-  orchestrator: { icon: Bot, color: "hsl(240, 60%, 60%)", label: "ResearchOS" },
+const ICON_MAP: Record<string, any> = {
+  scout: Search,
+  synthesizer: GitMerge,
+  methodcoach: FlaskConical,
+  writer: FileText,
+  tracker: ClipboardList,
+  orchestrator: Bot,
 };
+
+const COLOR_MAP: Record<string, string> = Object.fromEntries(
+  AGENTS.map((a) => [a.dbType, a.color])
+);
+COLOR_MAP.orchestrator = ORCHESTRATOR.color;
 
 function formatTime(dateStr: string) {
   const d = new Date(dateStr);
@@ -16,7 +23,6 @@ function formatTime(dateStr: string) {
 }
 
 function renderContent(content: string) {
-  // Simple markdown-ish rendering: bold, italic, code, mentions
   let html = content
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -24,13 +30,15 @@ function renderContent(content: string) {
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(/`([^`]+)`/g, '<code class="bg-bg-base px-1 py-0.5 rounded text-micro font-mono">$1</code>')
-    .replace(/@(Scout|Synthesizer|MethodCoach|Writer|Tracker|All)/gi,
+    .replace(/@(Alberic|Irie|Foster|Bi|Tra|Scout|Synthesizer|MethodCoach|Writer|Tracker|All)/gi,
       '<span class="inline-flex items-center bg-accent-muted text-accent text-micro font-medium px-1.5 py-0.5 rounded">@$1</span>')
     .replace(/\n/g, "<br />");
   return html;
 }
 
 export function ChatMessageItem({ message }: { message: ChatMessage }) {
+  const { t } = useTranslation();
+
   if (message.role === "system") {
     return (
       <div className="flex justify-center py-2">
@@ -56,17 +64,28 @@ export function ChatMessageItem({ message }: { message: ChatMessage }) {
   }
 
   // Agent message
-  const meta = AGENT_META[message.agent_type || "orchestrator"] || AGENT_META.orchestrator;
-  const Icon = meta.icon;
+  const dbType = message.agent_type || "orchestrator";
+  const agentInfo = agentByDbType(dbType);
+  const displayName = agentInfo?.name || DB_TYPE_TO_DISPLAY[dbType] || dbType;
+  const Icon = ICON_MAP[dbType] || Bot;
+  const color = COLOR_MAP[dbType] || ORCHESTRATOR.color;
+  const roleKey = agentInfo ? `${agentInfo.i18nKey}.role` : null;
 
   return (
     <div className="flex justify-start mb-3">
       <div className="max-w-[90%]">
         <div className="bg-bg-elevated border border-border-default rounded-xl rounded-tl-sm px-3.5 py-2.5">
-          <div className="flex items-center gap-2 mb-1.5">
-            <Icon className="w-3.5 h-3.5" style={{ color: meta.color }} />
-            <span className="text-body-sm font-medium text-text-primary">{meta.label}</span>
-            <span className="text-[10px] text-text-muted">{formatTime(message.created_at)}</span>
+          <div className="flex items-start gap-2 mb-1.5">
+            <Icon className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color }} />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-body-sm font-medium text-text-primary">{displayName}</span>
+                <span className="text-[10px] text-text-muted">{formatTime(message.created_at)}</span>
+              </div>
+              {roleKey && (
+                <p className="text-[11px] text-text-muted">{t(roleKey)}</p>
+              )}
+            </div>
           </div>
           <div
             className="text-body-sm text-text-secondary leading-relaxed"
@@ -79,16 +98,27 @@ export function ChatMessageItem({ message }: { message: ChatMessage }) {
 }
 
 export function TypingIndicator({ agentType }: { agentType: string }) {
-  const meta = AGENT_META[agentType] || AGENT_META.orchestrator;
-  const Icon = meta.icon;
+  const { t } = useTranslation();
+  const agentInfo = agentByDbType(agentType);
+  const displayName = agentInfo?.name || DB_TYPE_TO_DISPLAY[agentType] || agentType;
+  const Icon = ICON_MAP[agentType] || Bot;
+  const color = COLOR_MAP[agentType] || ORCHESTRATOR.color;
+  const roleKey = agentInfo ? `${agentInfo.i18nKey}.role` : null;
 
   return (
     <div className="flex justify-start mb-3">
       <div className="bg-bg-elevated border border-border-default rounded-xl rounded-tl-sm px-3.5 py-2.5">
-        <div className="flex items-center gap-2 mb-1">
-          <Icon className="w-3.5 h-3.5" style={{ color: meta.color }} />
-          <span className="text-body-sm font-medium text-text-primary">{meta.label}</span>
-          <span className="text-[10px] text-text-muted">thinking...</span>
+        <div className="flex items-start gap-2 mb-1">
+          <Icon className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color }} />
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-body-sm font-medium text-text-primary">{displayName}</span>
+              <span className="text-[10px] text-text-muted">thinking...</span>
+            </div>
+            {roleKey && (
+              <p className="text-[11px] text-text-muted">{t(roleKey)}</p>
+            )}
+          </div>
         </div>
         <div className="flex gap-1">
           {[0, 1, 2].map((i) => (

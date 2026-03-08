@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { LayoutDashboard, BookOpen, Bot, Settings, LogOut, Menu, X, BarChart2, Building2 } from "lucide-react";
+import { LayoutDashboard, BookOpen, Bot, Settings, LogOut, Menu, X, BarChart2, Building2, MessageSquare } from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
 import { SidebarUsageWidget } from "@/components/SidebarUsageWidget";
 
@@ -10,6 +11,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [isOrgMember, setIsOrgMember] = useState(false);
@@ -43,21 +45,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const navItems = [
-    { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { label: "Library", path: "/library", icon: BookOpen },
-    { label: "Agents", path: "/agents", icon: Bot },
-    { label: "Usage", path: "/usage", icon: BarChart2 },
-    ...(isOrgMember ? [{ label: "Organization", path: "/org", icon: Building2 }] : []),
-    { label: "Settings", path: "/settings", icon: Settings },
+    { label: t("nav.dashboard"), path: "/dashboard", icon: LayoutDashboard },
+    { label: t("nav.chat"), path: "/chat", icon: MessageSquare },
+    { label: t("nav.library"), path: "/library", icon: BookOpen },
+    { label: t("nav.agents"), path: "/agents", icon: Bot },
+    { label: t("nav.usage"), path: "/usage", icon: BarChart2 },
+    ...(isOrgMember ? [{ label: t("nav.organization"), path: "/org", icon: Building2 }] : []),
+    { label: t("nav.settings"), path: "/settings", icon: Settings },
   ];
 
   const isActive = (path: string) => {
-    if (path === "/dashboard") {
-      return location.pathname === "/dashboard";
-    }
+    if (path === "/dashboard") return location.pathname === "/dashboard";
+    if (path === "/chat") return location.pathname === "/chat" || location.pathname.includes("/chat");
     return location.pathname === path || location.pathname.startsWith(path + "/");
   };
+
   const initials = user?.email?.slice(0, 2).toUpperCase() || "U";
+  const currentLang = i18n.language?.startsWith("fr") ? "fr" : "en";
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -89,6 +93,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Usage widget */}
         <div className="px-3 pb-1">
           <SidebarUsageWidget />
+        </div>
+
+        {/* Language switcher */}
+        <div className="px-3 pb-2">
+          <div className="flex bg-bg-overlay rounded-md p-0.5">
+            <button
+              onClick={() => i18n.changeLanguage("en")}
+              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "en" ? "bg-bg-overlay text-text-primary border border-border-subtle" : "text-text-muted"}`}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => i18n.changeLanguage("fr")}
+              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "fr" ? "bg-bg-overlay text-text-primary border border-border-subtle" : "text-text-muted"}`}
+            >
+              FR
+            </button>
+          </div>
         </div>
 
         <div className="p-3 border-t border-border-subtle">
