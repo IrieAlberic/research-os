@@ -42,7 +42,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex relative">
       {/* Left brand panel */}
       <div className="hidden lg:flex flex-col justify-between w-[40%] bg-bg-elevated p-12">
         <div>
