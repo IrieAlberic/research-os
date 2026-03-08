@@ -43,7 +43,9 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex relative">
-      {/* Left brand panel */}
+      <Link to="/" className="absolute top-5 left-6 z-10 text-body-sm text-text-muted hover:text-text-primary transition-base">
+        &larr; Accueil
+      </Link>
       <div className="hidden lg:flex flex-col justify-between w-[40%] bg-bg-elevated p-12">
         <div>
           <span className="text-body font-medium text-text-primary tracking-[-0.02em]">ResearchOS</span>
