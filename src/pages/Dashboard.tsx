@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
 import { Plus, Compass, GitMerge, FlaskConical, PenTool, ClipboardCheck } from "lucide-react";
+import { GlobalChatFAB } from "@/components/chat/GlobalChatFAB";
 import { formatDistanceToNow } from "date-fns";
 
 const agentIcons: Record<string, any> = {
