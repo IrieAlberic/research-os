@@ -6,14 +6,20 @@ import { useUsageTracking, USER_PLAN_QUOTAS } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, ReferenceLine } from "recharts";
 import { useNavigate } from "react-router-dom";
+import { AGENTS, ORCHESTRATOR, agentByDbType } from "@/lib/agentConfig";
 
-const AGENT_COLORS: Record<string, string> = {
-  scout: "#5B5BD6",
-  synthesizer: "#00B4A0",
-  methodcoach: "#F59E0B",
-  writer: "#22C55E",
-  tracker: "#8888A8",
-};
+// Build color + label maps from central config
+const AGENT_COLORS: Record<string, string> = Object.fromEntries(
+  AGENTS.map((a) => [a.dbType, a.color])
+);
+AGENT_COLORS.orchestrator = ORCHESTRATOR.color;
+AGENT_COLORS.chat = "hsl(240, 60%, 60%)";
+
+const AGENT_DISPLAY: Record<string, string> = Object.fromEntries(
+  AGENTS.map((a) => [a.dbType, a.name])
+);
+AGENT_DISPLAY.orchestrator = ORCHESTRATOR.name;
+AGENT_DISPLAY.chat = "Chat";
 
 export default function UsagePage() {
   const { user } = useAuth();
