@@ -357,8 +357,8 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal className="text-center mb-16">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">THE PIPELINE</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">One click. Five agents. Complete output.</h2>
-            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Run the full pipeline automatically, or take control at any step.</p>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">One click. Six agents. Complete output.</h2>
+            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Run the full pipeline automatically, or take control at any step. Nova assembles everything into a final submission-ready package.</p>
           </SectionReveal>
 
           {/* Pipeline flow */}
