@@ -135,6 +135,7 @@ const pipelineSteps = [
   { name: "Foster", role: "Methodology & Code", icon: FlaskConical, stat: "Python pipeline" },
   { name: "Bi", role: "Academic Writing", icon: FileText, stat: "847 words" },
   { name: "Tra", role: "Submission Tracking", icon: ClipboardList, stat: "Submission tracked" },
+  { name: "Nova", role: "Publication Assembly", icon: Rocket, stat: "Package ready" },
 ];
 
 const individualPlans = [
