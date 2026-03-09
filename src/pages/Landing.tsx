@@ -601,17 +601,19 @@ export default function Landing() {
             <div>
               <p className="text-[12px] text-text-muted uppercase tracking-[0.08em] mb-3">Resources</p>
               <div className="space-y-2">
-                {["Documentation", "API Reference", "Usage Guide", "Status"].map((l) => (
-                  <a key={l} href="#" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">{l}</a>
-                ))}
+                <Link to="/docs" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">Documentation</Link>
+                <Link to="/api/docs" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">API Reference</Link>
+                <Link to="/guide" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">Usage Guide</Link>
+                <Link to="/status" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">Status</Link>
               </div>
             </div>
             <div>
               <p className="text-[12px] text-text-muted uppercase tracking-[0.08em] mb-3">Company</p>
               <div className="space-y-2">
-                {["About", "Privacy Policy", "Terms of Service", "Contact"].map((l) => (
-                  <a key={l} href="#" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">{l}</a>
-                ))}
+                <Link to="/about" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">About</Link>
+                <Link to="/privacy" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">Privacy Policy</Link>
+                <Link to="/terms" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">Terms of Service</Link>
+                <Link to="/contact" className="block text-[13px] text-text-muted hover:text-text-secondary transition-colors">Contact</Link>
               </div>
             </div>
           </div>
