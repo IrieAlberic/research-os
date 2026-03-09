@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
+import { SEOHead } from "@/components/SEOHead";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { AGENTS, DB_TYPE_TO_DISPLAY, DB_TYPE_TO_ROLE_KEY } from "@/lib/agentConfig";
 import { formatDistanceToNow } from "date-fns";
