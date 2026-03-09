@@ -56,8 +56,8 @@ const agentGuides = [
       "Organizes papers into thematic clusters automatically",
     ],
     tips: [
-      "Irie works best with 8–25 papers. Fewer than 5 limits gap detection",
-      "Review the thematic sections — they often reveal connections you missed",
+      "Irie works best with 8-25 papers. Fewer than 5 limits gap detection",
+      "Review the thematic sections - they often reveal connections you missed",
       "The recommended research angle is based on the most promising gap",
     ],
   },
