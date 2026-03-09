@@ -245,6 +245,17 @@ export default function Landing() {
           <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Pricing</a>
           <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">FAQ</a>
           <div className="mt-4 flex flex-col gap-3">
+            <div className="flex items-center justify-center gap-1 border border-border-subtle rounded-md p-0.5 mb-2">
+              {(["en", "fr", "ar"] as const).map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => { i18n.changeLanguage(lang); setMobileMenuOpen(false); }}
+                  className={`flex-1 text-center py-1.5 rounded text-[12px] font-medium transition-colors ${i18n.language?.startsWith(lang) ? "bg-bg-elevated text-text-primary" : "text-text-muted"}`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              ))}
+            </div>
             <Link to="/login" className="text-center py-2.5 text-text-secondary border border-border-default rounded-md">Sign in</Link>
             <Link to="/login" className="text-center py-2.5 bg-accent text-text-inverse rounded-md font-medium">Start for free</Link>
           </div>
