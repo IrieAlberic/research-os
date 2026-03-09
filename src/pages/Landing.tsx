@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList,
+  ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
   ChevronRight, Check, Plus, Minus, Menu, X, Github
 } from "lucide-react";
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
@@ -105,6 +105,28 @@ REVIEWER RESPONSE DRAFTED
 assessment. Regarding the concern about
 sample size justification, we have added..."`,
   },
+  {
+    num: "06", name: "Nova", role: "Publication Assembly", icon: Rocket,
+    desc: "Assembles everything—papers from Alberic, gaps from Irie, methodology from Foster, sections from Bi, submission plan from Tra—into a complete, submission-ready publication package. Refines titles, abstracts, recommends journals, and estimates acceptance probability.",
+    tags: ["Publication assembly", "Journal recommendation", "Submission readiness"],
+    capabilities: ["Complete publication package assembly", "Journal fit analysis & recommendations", "Acceptance probability estimation"],
+    mock: `PUBLICATION PACKAGE READY
+─────────────────────────────────────────
+✓  Refined title & abstract (247 words)
+✓  Keywords validated (5 terms)
+✓  Cover letter drafted (312 words)
+✓  Consistency check passed
+
+RECOMMENDED JOURNAL
+IEEE Transactions on Medical Imaging
+Impact Factor: 10.6  ·  Deadline: Apr 30
+
+ACCEPTANCE PROBABILITY
+████████████████████░░░░  72%
+
+Strengthening suggestions:
+1. Add quantitative results section`,
+  },
 ];
 
 const pipelineSteps = [
@@ -113,6 +135,7 @@ const pipelineSteps = [
   { name: "Foster", role: "Methodology & Code", icon: FlaskConical, stat: "Python pipeline" },
   { name: "Bi", role: "Academic Writing", icon: FileText, stat: "847 words" },
   { name: "Tra", role: "Submission Tracking", icon: ClipboardList, stat: "Submission tracked" },
+  { name: "Nova", role: "Publication Assembly", icon: Rocket, stat: "Package ready" },
 ];
 
 const individualPlans = [
@@ -229,7 +252,7 @@ export default function Landing() {
                 </span>
               </h1>
               <p className="text-[17px] text-text-secondary leading-[1.65] max-w-[460px] mb-8" style={{ animation: "fade-up 0.6s ease-out 400ms forwards", opacity: 0 }}>
-                Five autonomous AI agents that handle your entire academic workflow — from literature discovery to peer-reviewed publication. Built for researchers who want to think, not administrate.
+                Six autonomous AI agents that handle your entire academic workflow — from literature discovery to peer-reviewed publication. Built for researchers who want to think, not administrate.
               </p>
               <div className="flex flex-wrap items-center gap-3 mb-4" style={{ animation: "fade-up 0.6s ease-out 600ms forwards", opacity: 0 }}>
                 <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse h-11 px-5 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
@@ -290,7 +313,7 @@ export default function Landing() {
           <SectionReveal className="mb-16 max-w-[640px]">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">THE AGENTS</p>
             <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Your autonomous research team.</h2>
-            <p className="text-[16px] text-text-secondary">Each agent is a specialist. Together, they cover the entire research lifecycle.</p>
+            <p className="text-[16px] text-text-secondary">Six specialized agents. Each is an expert. Together, they cover the entire research lifecycle—from first query to final submission.</p>
           </SectionReveal>
 
           <div className="space-y-24">
@@ -334,8 +357,8 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal className="text-center mb-16">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">THE PIPELINE</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">One click. Five agents. Complete output.</h2>
-            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Run the full pipeline automatically, or take control at any step.</p>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">One click. Six agents. Complete output.</h2>
+            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Run the full pipeline automatically, or take control at any step. Nova assembles everything into a final submission-ready package.</p>
           </SectionReveal>
 
           {/* Pipeline flow */}
@@ -363,7 +386,7 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-12">
             <SectionReveal>
               <h3 className="text-[20px] font-medium text-text-primary mb-3">Fully automated</h3>
-              <p className="text-[15px] text-text-secondary leading-[1.7]">Click "Run Full Pipeline" and walk away. Each agent automatically passes its output to the next. Alberic's papers feed Irie. Irie's gaps inform Foster. The entire workflow completes without intervention.</p>
+              <p className="text-[15px] text-text-secondary leading-[1.7]">Click "Run Full Pipeline" and walk away. Each agent automatically passes its output to the next. Alberic's papers feed Irie. Irie's gaps inform Foster. Bi's sections flow to Nova. The entire workflow completes without intervention.</p>
             </SectionReveal>
             <SectionReveal delay={80}>
               <h3 className="text-[20px] font-medium text-text-primary mb-3">Human in the loop</h3>
@@ -426,7 +449,7 @@ export default function Landing() {
           <SectionReveal className="text-center mb-10">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">PRICING</p>
             <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Start free. Scale when you're ready.</h2>
-            <p className="text-[16px] text-text-secondary max-w-[520px] mx-auto mb-8">All plans include all five agents, unlimited projects, and full pipeline automation.</p>
+            <p className="text-[16px] text-text-secondary max-w-[520px] mx-auto mb-8">All plans include all six agents, unlimited projects, and full pipeline automation.</p>
 
             {/* Toggle */}
             <div className="inline-flex bg-bg-overlay border border-border-subtle rounded-md p-0.5">
@@ -545,7 +568,7 @@ export default function Landing() {
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 600px 400px at 50% 50%, hsla(240,60%,60%,0.03) 0%, transparent 70%)" }} />
         <SectionReveal className="relative z-10 max-w-[600px] mx-auto text-center">
           <h2 className="font-display text-[clamp(36px,5vw,48px)] text-text-primary leading-[1.1] tracking-[-0.02em] mb-4">Start your research pipeline today.</h2>
-          <p className="text-[16px] text-text-secondary mb-8">Free plan. No credit card required. All five agents available from day one.</p>
+          <p className="text-[16px] text-text-secondary mb-8">Free plan. No credit card required. All six agents available from day one.</p>
           <div className="flex items-center justify-center gap-3 mb-6">
             <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse h-12 px-7 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
               Create free account <ArrowRight size={14} />

@@ -164,7 +164,11 @@ export default function SettingsPage() {
         <section className="mb-10">
           <h2 className="text-body-lg font-medium text-text-primary mb-4">Interface language</h2>
           <div className="flex gap-2">
-            {[{ code: "en", label: "English" }, { code: "fr", label: "Français" }].map((lang) => (
+            {[
+              { code: "en", label: "English" },
+              { code: "fr", label: "Français" },
+              { code: "ar", label: "العربية" },
+            ].map((lang) => (
               <button
                 key={lang.code}
                 onClick={() => {
@@ -178,6 +182,69 @@ export default function SettingsPage() {
               </button>
             ))}
           </div>
+        </section>
+
+        <hr className="border-border-subtle mb-10" />
+
+        {/* Integrations */}
+        <section className="mb-10">
+          <h2 className="text-body-lg font-medium text-text-primary mb-1">Integrations</h2>
+          <p className="text-micro text-text-muted mb-6">Connect third-party tools to enhance your research workflow.</p>
+          <div className="space-y-3">
+            {[
+              { name: "Zotero", desc: "Import your Zotero library" },
+              { name: "Overleaf", desc: "Export directly to Overleaf" },
+              { name: "Mendeley", desc: "Import your Mendeley library" },
+              { name: "Google Scholar", desc: "Coming soon" },
+            ].map((integration) => (
+              <div
+                key={integration.name}
+                className="flex items-center justify-between bg-bg-elevated border border-border-subtle rounded-lg p-4"
+              >
+                <div>
+                  <p className="text-body-sm font-medium text-text-primary">{integration.name}</p>
+                  <p className="text-micro text-text-muted">{integration.desc}</p>
+                </div>
+                <button
+                  disabled={integration.name === "Google Scholar"}
+                  className="px-4 py-2 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {integration.name === "Google Scholar" ? "Coming soon" : "Connect"}
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <hr className="border-border-subtle mb-10" />
+
+        {/* API Access */}
+        <section className="mb-10">
+          <h2 className="text-body-lg font-medium text-text-primary mb-1">API Access</h2>
+          <p className="text-micro text-text-muted mb-6">Programmatic access to ResearchOS. Your API key provides full access to your account.</p>
+          <div className="bg-bg-elevated border border-border-subtle rounded-lg p-5 max-w-2xl">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <p className="text-body-sm font-medium text-text-primary">API Key</p>
+                <p className="text-micro text-text-muted">rso_live_••••••••••••••••</p>
+              </div>
+              <div className="flex gap-2">
+                <button className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
+                  Reveal
+                </button>
+                <button className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
+                  Copy
+                </button>
+                <button className="px-3 py-1.5 border border-border-default text-danger rounded-md text-body-sm hover:bg-danger/10 transition-base">
+                  Regenerate
+                </button>
+              </div>
+            </div>
+            <p className="text-micro text-text-muted">Created: Mar 8, 2026 · Last used: 2 hours ago</p>
+          </div>
+          <a href="/api/docs" className="inline-flex items-center gap-2 text-body-sm text-accent hover:text-accent-hover mt-4 transition-colors">
+            View API documentation →
+          </a>
         </section>
 
         <hr className="border-border-subtle mb-10" />
