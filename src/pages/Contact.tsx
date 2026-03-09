@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Mail, MessageSquare, MapPin, Phone, Send, CheckCircle, Twitter, Linkedin } from "lucide-react";
+import { Mail, MessageSquare, MapPin, Phone, Send, CheckCircle, Linkedin } from "lucide-react";
 import { toast } from "sonner";
 
 const contactMethods = [
