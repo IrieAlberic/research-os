@@ -8,6 +8,7 @@ import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { STRIPE_PLANS, type PlanKey } from "@/lib/stripePlans";
 import { CreditCard, ExternalLink, Key, Copy, Check, RefreshCw, Trash2, Plus, Link2, Unlink, Download, Upload } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
 
 interface ApiKeyInfo {
   id: string;
