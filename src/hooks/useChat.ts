@@ -177,7 +177,17 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
         signal: abortRef.current.signal,
       });
 
-      if (!resp.ok || !resp.body) throw new Error("Failed to start stream");
+      if (!resp.ok) {
+        let errorMsg = "Failed to get a response. Please try again.";
+        try {
+          const errData = await resp.json();
+          if (errData.error) errorMsg = errData.error;
+        } catch {}
+        if (resp.status === 429) errorMsg = "Rate limit exceeded. Please try again in a moment.";
+        if (resp.status === 402) errorMsg = "AI credits exhausted. Please add credits to continue.";
+        throw new Error(errorMsg);
+      }
+      if (!resp.body) throw new Error("No response stream available");
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
