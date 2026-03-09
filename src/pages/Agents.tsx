@@ -43,7 +43,7 @@ export default function Agents() {
     <AppShell>
       <div className="p-6 lg:p-10 max-w-6xl">
         <h1 className="text-h3 font-medium text-text-primary mb-1">{t("nav.agents")}</h1>
-        <p className="text-body text-text-secondary mb-10">Five specialized agents, autonomously orchestrated.</p>
+        <p className="text-body text-text-secondary mb-10">Six specialized agents, autonomously orchestrated.</p>
 
         {/* Pipeline diagram */}
         <div className="mb-12 overflow-x-auto">

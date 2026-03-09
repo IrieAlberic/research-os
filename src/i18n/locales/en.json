@@ -251,5 +251,31 @@
     "researchPreferences": "Research preferences",
     "pipelineDefaults": "Pipeline defaults",
     "usageBilling": "Usage & Billing"
+  },
+  "nova": {
+    "pipelineStatus": "Pipeline Status",
+    "notStarted": "Not started",
+    "assemble": "Assemble Publication Package",
+    "pendingWarning": "Complete all agent steps before running Nova.",
+    "pending": "Pending",
+    "refinedTitle": "Refined Title",
+    "finalAbstract": "Final Abstract",
+    "keywords": "Keywords",
+    "coverLetter": "Cover Letter",
+    "exportPackage": "Export Complete Package",
+    "recommendedJournal": "Recommended Journal",
+    "alternatives": "Alternatives",
+    "consistencyCheck": "Consistency Check",
+    "submissionChecklist": "Submission Checklist",
+    "acceptanceProbability": "Acceptance probability",
+    "suggestions": "Strengthening suggestions"
+  },
+  "upload": {
+    "dragDrop": "Drag & drop or click to browse",
+    "only": "only",
+    "tooLarge": "File exceeds 20MB limit",
+    "pdfOnly": "Only PDF files accepted",
+    "processingFailed": "Processing failed",
+    "failed": "Upload failed"
   }
 }
