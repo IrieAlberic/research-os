@@ -119,6 +119,129 @@ export default function SettingsPage() {
     }
   };
 
+  // ─── API Keys ───
+  const loadApiKeys = async () => {
+    setLoadingKeys(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "list" },
+      });
+      if (error) throw error;
+      setApiKeys(data?.keys || []);
+    } catch (e: any) {
+      console.error("Failed to load API keys:", e);
+    } finally {
+      setLoadingKeys(false);
+    }
+  };
+
+  useEffect(() => {
+    if (user) loadApiKeys();
+  }, [user]);
+
+  const createApiKey = async () => {
+    setCreatingKey(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "create", name: newKeyName || "Default API Key" },
+      });
+      if (error) throw error;
+      setRevealedKey(data.fullKey);
+      setNewKeyName("");
+      toast({ title: "API key created", description: "Copy it now — it won't be shown again." });
+      loadApiKeys();
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    } finally {
+      setCreatingKey(false);
+    }
+  };
+
+  const deleteApiKey = async (keyId: string) => {
+    try {
+      const { error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "delete", keyId },
+      });
+      if (error) throw error;
+      toast({ title: "API key revoked" });
+      loadApiKeys();
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const regenerateApiKey = async (keyId: string) => {
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "regenerate", keyId },
+      });
+      if (error) throw error;
+      setRevealedKey(data.fullKey);
+      toast({ title: "API key regenerated", description: "Copy the new key — it won't be shown again." });
+      loadApiKeys();
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(true);
+    toast({ title: "Copied to clipboard" });
+    setTimeout(() => setCopiedKey(false), 2000);
+  };
+
+  // ─── Integrations ───
+  const handleConnect = async (integrationId: string) => {
+    if (integrationId === "google_scholar") return;
+    try {
+      const { data, error } = await supabase.functions.invoke("integrations", {
+        body: { action: "connect", integration: integrationId },
+      });
+      if (error) throw error;
+      setIntegrations(prev => prev.map(i => 
+        i.id === integrationId ? { ...i, connected: true } : i
+      ));
+      toast({ title: `${data.message}`, description: data.instructions });
+    } catch (e: any) {
+      toast({ title: "Connection error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const handleDisconnect = async (integrationId: string) => {
+    try {
+      const { error } = await supabase.functions.invoke("integrations", {
+        body: { action: "disconnect", integration: integrationId },
+      });
+      if (error) throw error;
+      setIntegrations(prev => prev.map(i => 
+        i.id === integrationId ? { ...i, connected: false } : i
+      ));
+      toast({ title: "Integration disconnected" });
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const handleSync = async (integrationId: string) => {
+    setIntegrations(prev => prev.map(i => 
+      i.id === integrationId ? { ...i, syncing: true } : i
+    ));
+    try {
+      const { data, error } = await supabase.functions.invoke("integrations", {
+        body: { action: "sync", integration: integrationId },
+      });
+      if (error) throw error;
+      toast({ title: "Sync complete", description: data.message });
+    } catch (e: any) {
+      toast({ title: "Sync error", description: e.message, variant: "destructive" });
+    } finally {
+      setIntegrations(prev => prev.map(i => 
+        i.id === integrationId ? { ...i, syncing: false } : i
+      ));
+    }
+  };
+
   const save = async () => {
     if (!profile || !user) return;
     setSaving(true);
