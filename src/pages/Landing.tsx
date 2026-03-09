@@ -278,29 +278,29 @@ export default function Landing() {
             {/* Left */}
             <div>
               <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-6" style={{ animation: "fade-up 0.5s ease-out forwards" }}>
-                AGENTIC RESEARCH PLATFORM
+                {t("landing.hero.tagline")}
               </p>
               <h1 className="mb-6">
                 <span className="block font-display text-[clamp(42px,6vw,68px)] leading-[1.05] tracking-[-0.03em] text-text-secondary italic" style={{ animation: "fade-up 0.6s ease-out forwards" }}>
-                  Research at the
+                  {t("landing.hero.headline").split('.')[0]}.
                 </span>
                 <span className="block font-display text-[clamp(42px,6vw,68px)] leading-[1.05] tracking-[-0.03em] text-text-primary" style={{ animation: "fade-up 0.6s ease-out 200ms forwards", opacity: 0 }}>
-                  speed of thought.
+                  {t("landing.hero.headline").split('.').slice(1).join('.')}
                 </span>
               </h1>
               <p className="text-[17px] text-text-secondary leading-[1.65] max-w-[460px] mb-8" style={{ animation: "fade-up 0.6s ease-out 400ms forwards", opacity: 0 }}>
-                Six autonomous AI agents that handle your entire academic workflow — from literature discovery to peer-reviewed publication. Built for researchers who want to think, not administrate.
+                {t("landing.hero.subheadline")}
               </p>
               <div className="flex flex-wrap items-center gap-3 mb-4" style={{ animation: "fade-up 0.6s ease-out 600ms forwards", opacity: 0 }}>
                 <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse h-11 px-5 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
-                  Start for free <ArrowRight size={14} />
+                  {t("landing.hero.getStartedFree")} <ArrowRight size={14} />
                 </Link>
                 <a href="#demo" className="inline-flex items-center gap-2 text-[13px] text-text-muted hover:text-text-primary h-11 px-4 rounded-md border border-border-subtle hover:border-border-default transition-all duration-150">
-                  See how it works
+                  {t("landing.howItWorks.tryDemo")}
                 </a>
               </div>
               <p className="text-[12px] text-text-muted" style={{ animation: "fade-up 0.6s ease-out 700ms forwards", opacity: 0 }}>
-                Free plan includes 20,000 tokens/day. No credit card required.
+                {t("landing.hero.noCard")}
               </p>
             </div>
 
