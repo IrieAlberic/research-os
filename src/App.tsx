@@ -11,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
 import ProjectWorkspace from "./pages/ProjectWorkspace";
 import ChatPage from "./pages/ChatPage";
 import Trends from "./pages/Trends";
+import ApiDocs from "./pages/ApiDocs";
 import Library from "./pages/Library";
 import Agents from "./pages/Agents";
 import SettingsPage from "./pages/Settings";
