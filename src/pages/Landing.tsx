@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
-  ChevronRight, Check, Plus, Minus, Menu, X, Globe
+  ChevronRight, Check, Plus, Minus, Menu, X
 } from "lucide-react";
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
 import LandingDemo from "@/components/landing/LandingDemo";
