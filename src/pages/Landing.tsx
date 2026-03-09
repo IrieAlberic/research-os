@@ -240,9 +240,9 @@ export default function Landing() {
       {/* Mobile menu overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-[99] bg-bg-base pt-14 px-6 flex flex-col gap-6 md:hidden">
-          <a href="#agents" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Features</a>
-          <a href="#pipeline" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Agents</a>
-          <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Pricing</a>
+          <a href="#agents" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("nav.agents")}</a>
+          <a href="#pipeline" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("nav.agents")}</a>
+          <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("landing.pricing.title")}</a>
           <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">FAQ</a>
           <div className="mt-4 flex flex-col gap-3">
             <div className="flex items-center justify-center gap-1 border border-border-subtle rounded-md p-0.5 mb-2">
