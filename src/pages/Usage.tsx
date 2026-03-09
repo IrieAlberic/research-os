@@ -7,6 +7,7 @@ import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, ReferenceLine } from "recharts";
 import { useNavigate } from "react-router-dom";
 import { AGENTS, ORCHESTRATOR, agentByDbType } from "@/lib/agentConfig";
+import { SEOHead } from "@/components/SEOHead";
 
 // Build color + label maps from central config
 const AGENT_COLORS: Record<string, string> = Object.fromEntries(
