@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
 import { Plus, MoreHorizontal, Copy, Archive, Trash2, Play, RotateCcw } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
 import { formatDistanceToNow } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { AGENTS, DB_TYPE_TO_DISPLAY } from "@/lib/agentConfig";
