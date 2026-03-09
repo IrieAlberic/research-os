@@ -349,7 +349,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto">
           <SectionReveal className="mb-16 max-w-[640px]">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">THE AGENTS</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Your autonomous research team.</h2>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">{t("landing.features.title")}</h2>
             <p className="text-[16px] text-text-secondary">Six specialized agents. Each is an expert. Together, they cover the entire research lifecycle—from first query to final submission.</p>
           </SectionReveal>
 
