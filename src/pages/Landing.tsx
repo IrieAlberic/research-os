@@ -386,7 +386,7 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-12">
             <SectionReveal>
               <h3 className="text-[20px] font-medium text-text-primary mb-3">Fully automated</h3>
-              <p className="text-[15px] text-text-secondary leading-[1.7]">Click "Run Full Pipeline" and walk away. Each agent automatically passes its output to the next. Alberic's papers feed Irie. Irie's gaps inform Foster. The entire workflow completes without intervention.</p>
+              <p className="text-[15px] text-text-secondary leading-[1.7]">Click "Run Full Pipeline" and walk away. Each agent automatically passes its output to the next. Alberic's papers feed Irie. Irie's gaps inform Foster. Bi's sections flow to Nova. The entire workflow completes without intervention.</p>
             </SectionReveal>
             <SectionReveal delay={80}>
               <h3 className="text-[20px] font-medium text-text-primary mb-3">Human in the loop</h3>
