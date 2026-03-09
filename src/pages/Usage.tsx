@@ -268,9 +268,10 @@ export default function UsagePage() {
             <div className="flex items-center gap-3">
               <select value={filterAgent} onChange={(e) => { setFilterAgent(e.target.value); setPage(0); }} className={inputClass}>
                 <option value="all">All agents</option>
-                {["scout", "synthesizer", "methodcoach", "writer", "tracker"].map((a) => (
-                  <option key={a} value={a} className="capitalize">{a}</option>
+                {AGENTS.map((a) => (
+                  <option key={a.dbType} value={a.dbType}>{a.name}</option>
                 ))}
+                <option value="orchestrator">{ORCHESTRATOR.name}</option>
               </select>
               <button onClick={exportCsv} className="h-9 px-4 border border-border-default rounded-md text-body-sm text-text-secondary hover:bg-bg-overlay transition-base">
                 Export CSV
