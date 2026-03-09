@@ -114,7 +114,7 @@ const agentGuides = [
     ],
     tips: [
       "Run Nova after all other agents have completed for best results",
-      "Review the consistency check carefully — it catches mismatched citations and terminology",
+      "Review the consistency check carefully - it catches mismatched citations and terminology",
       "The acceptance probability estimate is based on structural completeness, not content quality",
     ],
   },
