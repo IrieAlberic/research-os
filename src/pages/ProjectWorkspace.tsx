@@ -260,6 +260,7 @@ export default function ProjectWorkspace() {
           {activeTab === "Foster" && <MethodCoachTab projectId={project.id} />}
           {activeTab === "Bi" && <WriterTab projectId={project.id} />}
           {activeTab === "Tra" && <TrackerTab projectId={project.id} />}
+          {activeTab === "Nova" && <NovaTab projectId={project.id} />}
         </div>
       </div>
 
