@@ -14,3 +14,12 @@ verify_jwt = false
 
 [functions.agent-tracker]
 verify_jwt = false
+
+[functions.agent-chat]
+verify_jwt = false
+
+[functions.agent-nova]
+verify_jwt = false
+
+[functions.extract-pdf]
+verify_jwt = false
