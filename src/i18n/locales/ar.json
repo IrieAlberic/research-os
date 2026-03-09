@@ -288,6 +288,12 @@
       "noCard": "لا بطاقة مطلوبة · خطة مجانية متاحة",
       "agentsAvailable": "Alberic وIrie وFoster وBi وTra وNova متاحون"
     },
+    "nav": {
+      "features": "المزايا",
+      "agents": "الوكلاء",
+      "pricing": "الأسعار",
+      "faq": "الأسئلة الشائعة"
+    },
     "howItWorks": {
       "title": "كيف يعمل",
       "step1Title": "ابدأ بسؤال بحثي.",

@@ -288,6 +288,12 @@
       "noCard": "Aucune carte requise · Plan gratuit disponible",
       "agentsAvailable": "Alberic, Irie, Foster, Bi, Tra, Nova disponibles"
     },
+    "nav": {
+      "features": "Fonctionnalités",
+      "agents": "Agents",
+      "pricing": "Tarifs",
+      "faq": "FAQ"
+    },
     "howItWorks": {
       "title": "Comment ça marche",
       "step1Title": "Commencez par une question de recherche.",

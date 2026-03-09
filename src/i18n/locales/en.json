@@ -288,6 +288,12 @@
       "noCard": "No credit card required · Free plan available",
       "agentsAvailable": "Alberic, Irie, Foster, Bi, Tra, Nova available"
     },
+    "nav": {
+      "features": "Features",
+      "agents": "Agents",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
     "howItWorks": {
       "title": "How it works",
       "step1Title": "Start with a research question.",
