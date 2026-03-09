@@ -84,9 +84,9 @@ const agentGuides = [
       "Generates section-appropriate academic language and transitions",
     ],
     tips: [
-      "Always specify your target journal — Bi adjusts structure and tone accordingly",
+      "Always specify your target journal - Bi adjusts structure and tone accordingly",
       "Use the word count parameter to match journal requirements",
-      "Review and customize the output — Bi provides a strong first draft, not a final paper",
+      "Review and customize the output - Bi provides a strong first draft, not a final paper",
     ],
   },
   {
