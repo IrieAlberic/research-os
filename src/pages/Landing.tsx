@@ -485,7 +485,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal className="text-center mb-10">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">PRICING</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Start free. Scale when you're ready.</h2>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">{t("landing.pricing.title")}</h2>
             <p className="text-[16px] text-text-secondary max-w-[520px] mx-auto mb-8">All plans include all six agents, unlimited projects, and full pipeline automation.</p>
 
             {/* Toggle */}
