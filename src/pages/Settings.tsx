@@ -1,20 +1,25 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
 import { useToast } from "@/hooks/use-toast";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
+import { STRIPE_PLANS, type PlanKey } from "@/lib/stripePlans";
+import { CreditCard, ExternalLink } from "lucide-react";
 
 export default function SettingsPage() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, subscription, checkSubscription } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { checkQuota } = useUsageTracking();
   const [profile, setProfile] = useState<any>(null);
   const [saving, setSaving] = useState(false);
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
+  const [checkingOut, setCheckingOut] = useState<string | null>(null);
+  const [openingPortal, setOpeningPortal] = useState(false);
 
   // Pipeline defaults (stored in localStorage for now)
   const [pipelineDefaults, setPipelineDefaults] = useState(() => {
