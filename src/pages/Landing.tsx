@@ -625,11 +625,8 @@ export default function Landing() {
               </div>
             </div>
           </div>
-          <div className="border-t border-border-subtle pt-6 flex items-center justify-between">
-            <p className="text-[12px] text-text-muted">Built with Lovable + Anthropic Claude</p>
-            <a href="https://github.com/CentraleTech" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-text-primary transition-colors">
-              <Github size={16} />
-            </a>
+          <div className="border-t border-border-subtle pt-6">
+            <p className="text-[12px] text-text-muted">&copy; {new Date().getFullYear()} ResearchOS. All rights reserved.</p>
           </div>
         </div>
       </footer>
