@@ -175,6 +175,19 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
             reviewerComments: "",
             paperContext: rq,
           };
+        case "nova": {
+          const results = pipelineResultsRef.current;
+          return {
+            projectTitle: name,
+            researchQuestion: rq,
+            scoutResults: results.scout,
+            synthesizerResults: results.synthesizer,
+            methodCoachResults: results.methodcoach,
+            writerResults: results.writer,
+            trackerResults: results.tracker,
+            targetJournal: profile?.default_journal_style || "IEEE",
+          };
+        }
         default:
           return {};
       }
