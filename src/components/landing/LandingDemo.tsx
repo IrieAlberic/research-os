@@ -14,7 +14,7 @@ const mockResults = [
 ];
 
 const thinkingLines = [
-  "Initializing Scout agent...",
+  "Initializing Alberic agent...",
   "Querying ArXiv, Semantic Scholar, PubMed...",
   "Found 1,247 candidate papers.",
   "Ranking by semantic relevance...",
