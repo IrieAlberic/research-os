@@ -47,8 +47,8 @@ export const jsonLd = {
       "screenshot": "https://researchos.app/og-image.png",
       "creator": {
         "@type": "Organization",
-        "name": "CentraleTech Club",
-        "url": "https://github.com/CentraleTechClub"
+        "name": "ResearchOS",
+        "url": "https://researchos.app"
       }
     },
     {

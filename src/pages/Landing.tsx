@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
-  ChevronRight, Check, Plus, Minus, Menu, X, Github
+  ChevronRight, Check, Plus, Minus, Menu, X
 } from "lucide-react";
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
 import LandingDemo from "@/components/landing/LandingDemo";
@@ -584,7 +584,7 @@ export default function Landing() {
             <Link to="/login" className="inline-flex items-center h-12 px-5 text-[13px] text-text-muted border border-border-subtle rounded-md hover:text-text-primary hover:border-border-default transition-all duration-150">Sign in</Link>
           </div>
           <p className="text-[12px] text-text-muted">
-            Powered by <span className="text-text-secondary">Anthropic Claude</span> · Secured by <span className="text-text-secondary">Supabase</span> · Payments by <span className="text-text-secondary">Stripe</span>
+            No credit card required · Free plan available
           </p>
         </SectionReveal>
       </section>
@@ -625,11 +625,8 @@ export default function Landing() {
               </div>
             </div>
           </div>
-          <div className="border-t border-border-subtle pt-6 flex items-center justify-between">
-            <p className="text-[12px] text-text-muted">Built with Lovable + Anthropic Claude</p>
-            <a href="https://github.com/CentraleTech" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-text-primary transition-colors">
-              <Github size={16} />
-            </a>
+          <div className="border-t border-border-subtle pt-6">
+            <p className="text-[12px] text-text-muted">&copy; {new Date().getFullYear()} ResearchOS. All rights reserved.</p>
           </div>
         </div>
       </footer>
