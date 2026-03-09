@@ -27,6 +27,7 @@ const agentTabMap: Record<string, string> = {
   methodcoach: "Foster",
   writer: "Bi",
   tracker: "Tra",
+  nova: "Nova",
 };
 
 export default function ProjectWorkspace() {
