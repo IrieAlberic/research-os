@@ -22,7 +22,7 @@ const quickStartSteps = [
   {
     num: "03",
     title: "Run the pipeline",
-    desc: "Click "Run Full Pipeline" to launch all 6 agents in sequence: Alberic → Irie → Foster → Bi → Tra → Nova. Or run agents individually from their dedicated tabs.",
+    desc: 'Click "Run Full Pipeline" to launch all 6 agents in sequence: Alberic \u2192 Irie \u2192 Foster \u2192 Bi \u2192 Tra \u2192 Nova. Or run agents individually from their dedicated tabs.',
   },
   {
     num: "04",
