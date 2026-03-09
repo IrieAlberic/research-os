@@ -20,6 +20,13 @@ import UsagePage from "./pages/Usage";
 import OrganizationPage from "./pages/Organization";
 import OnboardingPage from "./pages/Onboarding";
 import NotFound from "./pages/NotFound";
+import Documentation from "./pages/Documentation";
+import UsageGuide from "./pages/UsageGuide";
+import Status from "./pages/Status";
+import About from "./pages/About";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import Contact from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +53,14 @@ const App = () => (
             <Route path="/usage" element={<ProtectedRoute><UsagePage /></ProtectedRoute>} />
             <Route path="/org" element={<ProtectedRoute><OrganizationPage /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+            {/* Public pages */}
+            <Route path="/docs" element={<Documentation />} />
+            <Route path="/guide" element={<UsageGuide />} />
+            <Route path="/status" element={<Status />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
