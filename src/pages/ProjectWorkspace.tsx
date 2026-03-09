@@ -19,7 +19,7 @@ import { MessageSquare, UserPlus } from "lucide-react";
 import { AGENTS } from "@/lib/agentConfig";
 
 // Tab config: display name -> i18n agent key mapping
-const tabs = ["Overview", "Alberic", "Irie", "Foster", "Bi", "Tra", "Chat"];
+const tabs = ["Overview", "Alberic", "Irie", "Foster", "Bi", "Tra", "Nova", "Chat"];
 
 const agentTabMap: Record<string, string> = {
   scout: "Alberic",
