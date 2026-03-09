@@ -71,7 +71,7 @@ const agentGuides = [
     ],
     tips: [
       "Specify your available tools and datasets in the research question for better results",
-      "The generated Python code is a starting scaffold — customize it to your setup",
+      "The generated Python code is a starting scaffold - customize it to your setup",
       "Foster's methodology section is structured for direct use in your paper",
     ],
   },
