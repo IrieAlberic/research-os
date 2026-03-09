@@ -11,7 +11,7 @@ import SectionReveal from "@/components/landing/SectionReveal";
 /* ─── Agent data ─── */
 const agentDetails = [
   {
-    num: "01", name: "Scout", icon: Search,
+    num: "01", name: "Alberic", role: "Literature Discovery", icon: Search,
     desc: "Searches ArXiv, Semantic Scholar, PubMed, and CrossRef simultaneously. Ranks papers by semantic relevance to your research question, not just keywords. Surfaces key authors, citation networks, and emerging subtopics you wouldn't find manually.",
     tags: ["Literature discovery", "Citation analysis", "Author mapping"],
     capabilities: ["Queries 4 academic databases in parallel", "Semantic relevance ranking, not keyword matching", "Identifies citation networks & emerging subtopics"],
@@ -28,7 +28,7 @@ Kaissis et al., 2021          █████████     84%
 Yang et al., 2019             ████████      79%`,
   },
   {
-    num: "02", name: "Synthesizer", icon: GitMerge,
+    num: "02", name: "Irie", role: "Synthesis & Gap Analysis", icon: GitMerge,
     desc: "Reads your entire paper set and produces a structured literature review with thematic sections, identified research gaps ranked by impact and feasibility, and a recommended research angle no one has fully explored.",
     tags: ["Literature review", "Gap analysis", "Synthesis"],
     capabilities: ["Structured thematic literature review", "Research gaps ranked by impact & feasibility", "Recommended unexplored research angles"],
@@ -48,7 +48,7 @@ Differential privacy in heterogeneous
 multi-modal hospital federations`,
   },
   {
-    num: "03", name: "MethodCoach", icon: FlaskConical,
+    num: "03", name: "Foster", role: "Methodology & Code", icon: FlaskConical,
     desc: "Recommends the optimal experimental design for your research question, generates a complete Python analysis pipeline, computes sample size requirements, and flags common methodological errors before you make them.",
     tags: ["Experimental design", "Statistical analysis", "Code generation"],
     capabilities: ["Optimal experimental design recommendation", "Complete Python analysis pipeline", "Sample size computation & error detection"],
@@ -70,7 +70,7 @@ model, optimizer, data_loader = (
 )`,
   },
   {
-    num: "04", name: "Writer", icon: FileText,
+    num: "04", name: "Bi", role: "Academic Writing", icon: FileText,
     desc: "Drafts publication-ready sections in the exact register and format of your target journal. Understands the difference between NeurIPS and Nature Medicine. Generates suggested citations and flags structural weaknesses.",
     tags: ["Academic writing", "Journal formatting", "Section drafting"],
     capabilities: ["Journal-specific formatting & register", "Auto-generated citation suggestions", "Structural weakness detection"],
@@ -89,7 +89,7 @@ render data centralization...
                               ██ Venue fit  91%`,
   },
   {
-    num: "05", name: "Tracker", icon: ClipboardList,
+    num: "05", name: "Tra", role: "Submission Tracking", icon: ClipboardList,
     desc: "Manages your entire submission pipeline across journals and conferences. When reviewers respond, it drafts diplomatic, thorough responses that address every concern. Tracks deadlines and submission history.",
     tags: ["Submission management", "Reviewer responses", "Pipeline tracking"],
     capabilities: ["Multi-journal submission tracking", "Diplomatic reviewer response drafting", "Deadline management & history"],
@@ -108,11 +108,11 @@ sample size justification, we have added..."`,
 ];
 
 const pipelineSteps = [
-  { name: "Scout", icon: Search, stat: "10 papers ranked" },
-  { name: "Synthesizer", icon: GitMerge, stat: "3 gaps found" },
-  { name: "MethodCoach", icon: FlaskConical, stat: "Python pipeline" },
-  { name: "Writer", icon: FileText, stat: "847 words" },
-  { name: "Tracker", icon: ClipboardList, stat: "Submission tracked" },
+  { name: "Alberic", role: "Literature Discovery", icon: Search, stat: "10 papers ranked" },
+  { name: "Irie", role: "Synthesis & Gap Analysis", icon: GitMerge, stat: "3 gaps found" },
+  { name: "Foster", role: "Methodology & Code", icon: FlaskConical, stat: "Python pipeline" },
+  { name: "Bi", role: "Academic Writing", icon: FileText, stat: "847 words" },
+  { name: "Tra", role: "Submission Tracking", icon: ClipboardList, stat: "Submission tracked" },
 ];
 
 const individualPlans = [
@@ -128,15 +128,15 @@ const orgPlans = [
 ];
 
 const testimonials = [
-  { quote: "ResearchOS cut my literature review time from three weeks to an afternoon. The Synthesizer's gap analysis found an angle I hadn't considered — it ended up being the core contribution of my paper.", initials: "A.M.", name: "A.M.", role: "PhD Candidate, Computer Science", institution: "INSA Lyon" },
+  { quote: "ResearchOS cut my literature review time from three weeks to an afternoon. Irie's gap analysis found an angle I hadn't considered — it ended up being the core contribution of my paper.", initials: "A.M.", name: "A.M.", role: "PhD Candidate, Computer Science", institution: "INSA Lyon" },
   { quote: "As a supervisor managing 12 students, the organization dashboard changed everything. I can see exactly where each student is in their research pipeline and who needs help.", initials: "K.B.", name: "Prof. K.B.", role: "Research Director", institution: "École Centrale Casablanca" },
-  { quote: "The Writer agent understands the difference between IEEE and ACM formatting. I stopped reformatting manually. It just works.", initials: "S.O.", name: "S.O.", role: "Postdoctoral Researcher", institution: "University of Cape Town" },
+  { quote: "Bi understands the difference between IEEE and ACM formatting. I stopped reformatting manually. It just works.", initials: "S.O.", name: "S.O.", role: "Postdoctoral Researcher", institution: "University of Cape Town" },
 ];
 
 const faqItems = [
-  { q: "Is the AI making up papers?", a: "No. Scout queries real academic databases including ArXiv, Semantic Scholar, and PubMed. The papers returned are real, indexed publications with real DOIs and citation counts. The relevance analysis and summaries are AI-generated, but the underlying papers are verified sources." },
-  { q: "How are tokens counted?", a: "Each character you send to an agent and each character it returns counts toward your token usage. One token is approximately 4 characters. A typical Scout run uses 2,000–4,000 tokens. A full 5-agent pipeline typically uses 15,000–25,000 tokens." },
-  { q: "Can I use ResearchOS without a coding background?", a: "Completely. ResearchOS requires no programming knowledge. You enter a research topic and a research question — the agents handle everything else. The MethodCoach does generate Python code, but it's provided as a ready-to-run script, not something you write yourself." },
+  { q: "Is the AI making up papers?", a: "No. Alberic queries real academic databases including ArXiv, Semantic Scholar, and PubMed. The papers returned are real, indexed publications with real DOIs and citation counts. The relevance analysis and summaries are AI-generated, but the underlying papers are verified sources." },
+  { q: "How are tokens counted?", a: "Each character you send to an agent and each character it returns counts toward your token usage. One token is approximately 4 characters. A typical Alberic run uses 2,000–4,000 tokens. A full 5-agent pipeline typically uses 15,000–25,000 tokens." },
+  { q: "Can I use ResearchOS without a coding background?", a: "Completely. ResearchOS requires no programming knowledge. You enter a research topic and a research question — the agents handle everything else. Foster generates Python code, but it's provided as a ready-to-run script, not something you write yourself." },
   { q: "How do organization accounts work?", a: "An organization admin creates an org, sets a daily token quota for members, and shares an 8-character join code with their students or colleagues. Members join using that code and immediately get access under the org's quota. Admins can adjust individual member quotas at any time." },
   { q: "Is my research data private?", a: "Yes. All your projects, papers, and agent outputs are private to your account and protected by row-level security. We do not use your research data to train AI models. Your data is stored securely with enterprise-grade PostgreSQL infrastructure." },
   { q: "Can I export my work?", a: "Yes. Every generated section can be exported as .docx or PDF. Your full paper draft (all sections assembled) can be exported as a single document. Your paper library can be exported as CSV." },
@@ -299,7 +299,8 @@ export default function Landing() {
                 {/* Info */}
                 <div className={`${i % 2 === 1 ? "md:order-2" : ""}`} style={{ direction: "ltr" }}>
                   <span className="block font-display text-[64px] leading-none text-text-muted/30">{agent.num}</span>
-                  <h3 className="text-[28px] font-medium text-text-primary mt-2 mb-3">{agent.name}</h3>
+                  <h3 className="text-[28px] font-medium text-text-primary mt-2 mb-1">{agent.name}</h3>
+                  <p className="text-[13px] text-text-muted mb-3">{agent.role}</p>
                   <p className="text-[15px] text-text-secondary leading-[1.7] max-w-[380px] mb-5">{agent.desc}</p>
                   <div className="space-y-2 mb-5">
                     {agent.capabilities.map((cap, j) => (
@@ -348,6 +349,7 @@ export default function Landing() {
                       <span className="text-[11px] text-text-muted">{String(i + 1).padStart(2, "0")}</span>
                       <Icon size={24} className="text-text-muted" />
                       <span className="text-[13px] font-medium text-text-primary text-center">{step.name}</span>
+                      <span className="text-[10px] text-text-muted text-center leading-tight">{step.role}</span>
                       <span className="text-[11px] text-text-muted text-center">{step.stat}</span>
                     </div>
                     {i < pipelineSteps.length - 1 && <ChevronRight size={20} className="text-text-muted shrink-0" />}
@@ -361,7 +363,7 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-12">
             <SectionReveal>
               <h3 className="text-[20px] font-medium text-text-primary mb-3">Fully automated</h3>
-              <p className="text-[15px] text-text-secondary leading-[1.7]">Click "Run Full Pipeline" and walk away. Each agent automatically passes its output to the next. Scout's papers feed Synthesizer. Synthesizer's gaps inform MethodCoach. The entire workflow completes without intervention.</p>
+              <p className="text-[15px] text-text-secondary leading-[1.7]">Click "Run Full Pipeline" and walk away. Each agent automatically passes its output to the next. Alberic's papers feed Irie. Irie's gaps inform Foster. The entire workflow completes without intervention.</p>
             </SectionReveal>
             <SectionReveal delay={80}>
               <h3 className="text-[20px] font-medium text-text-primary mb-3">Human in the loop</h3>
@@ -376,8 +378,8 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal className="text-center mb-12">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">LIVE DEMO</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Watch Scout find papers in real time.</h2>
-            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Enter any research topic and see Scout discover relevant papers.</p>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Watch Alberic find papers in real time.</h2>
+            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Enter any research topic and see Alberic discover relevant papers.</p>
           </SectionReveal>
           <SectionReveal>
             <LandingDemo />

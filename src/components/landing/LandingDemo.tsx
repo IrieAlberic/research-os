@@ -14,7 +14,7 @@ const mockResults = [
 ];
 
 const thinkingLines = [
-  "Initializing Scout agent...",
+  "Initializing Alberic agent...",
   "Querying ArXiv, Semantic Scholar, PubMed...",
   "Found 1,247 candidate papers.",
   "Ranking by semantic relevance...",
@@ -91,7 +91,7 @@ export default function LandingDemo() {
           disabled={isRunning || !topic.trim()}
           className="h-12 px-5 bg-accent text-text-inverse rounded-md text-[13px] font-medium flex items-center gap-2 hover:bg-accent-hover transition-colors disabled:opacity-50"
         >
-          {isRunning ? <Loader2 size={14} className="animate-spin" /> : <>Run Scout <ArrowRight size={14} /></>}
+          {isRunning ? <Loader2 size={14} className="animate-spin" /> : <>Run Alberic <ArrowRight size={14} /></>}
         </button>
       </div>
 
@@ -133,7 +133,7 @@ export default function LandingDemo() {
           {/* Conversion nudge */}
           <div className="mt-6 bg-accent-muted border border-accent/20 rounded-lg p-5 text-center">
             <p className="text-[14px] text-text-secondary mb-3">
-              Scout found 10 papers. Sign up to see all results, run Synthesizer, and start your full pipeline.
+              Alberic found 10 papers. Sign up to see all results, run Irie, and start your full pipeline.
             </p>
             <Link
               to="/login"

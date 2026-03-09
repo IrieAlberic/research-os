@@ -192,6 +192,18 @@
     "create": "Créer",
     "projectName": "Nom du projet"
   },
+  "library": {
+    "title": "Bibliothèque",
+    "uploadPDF": "Importer un PDF",
+    "searchPlaceholder": "Rechercher des articles, auteurs, sujets...",
+    "uploadHint": "Déposez des PDFs pour les ajouter à votre bibliothèque.",
+    "authors": "Auteurs",
+    "year": "Année",
+    "venue": "Publication",
+    "citations": "Citations",
+    "tags": "Tags",
+    "emptyState": "Aucun article dans votre bibliothèque. Utilisez Alberic pour découvrir des articles ou importez des PDFs."
+  },
   "dashboard": {
     "title": "Tableau de bord",
     "activeProjects": "Projets actifs",
