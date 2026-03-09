@@ -376,8 +376,8 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal className="text-center mb-12">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">LIVE DEMO</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Watch Scout find papers in real time.</h2>
-            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Enter any research topic and see Scout discover relevant papers.</p>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Watch Alberic find papers in real time.</h2>
+            <p className="text-[16px] text-text-secondary max-w-[480px] mx-auto">Enter any research topic and see Alberic discover relevant papers.</p>
           </SectionReveal>
           <SectionReveal>
             <LandingDemo />
