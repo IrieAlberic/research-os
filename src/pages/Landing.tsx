@@ -139,7 +139,7 @@ const pipelineSteps = [
 ];
 
 const individualPlans = [
-  { name: "Free", price: "$0", period: "/month", tokens: "20,000", features: ["5 AI agents", "Unlimited projects", "PDF & DOCX export", "Community support"], cta: "Get started free", ghost: true },
+  { name: "Free", price: "$0", period: "/month", tokens: "20,000", features: ["6 AI agents", "Unlimited projects", "PDF & DOCX export", "Community support"], cta: "Get started free", ghost: true },
   { name: "Starter", price: "$9", period: "/month", tokens: "100,000", features: ["Everything in Free", "Priority agent processing", "Usage analytics", "Email support"], cta: "Upgrade to Starter", ghost: false, recommended: true },
   { name: "Pro", price: "$29", period: "/month", tokens: "500,000", features: ["Everything in Starter", "API access", "Advanced usage reports", "Priority support"], cta: "Upgrade to Pro", ghost: true },
 ];
