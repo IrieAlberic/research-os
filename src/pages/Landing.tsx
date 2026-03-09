@@ -202,10 +202,10 @@ export default function Landing() {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-8">
-          <a href="#agents" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("nav.agents")}</a>
-          <a href="#pipeline" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("nav.agents")}</a>
-          <a href="#pricing" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.pricing.title")}</a>
-          <a href="#faq" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">FAQ</a>
+          <a href="#agents" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.features")}</a>
+          <a href="#pipeline" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.agents")}</a>
+          <a href="#pricing" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.pricing")}</a>
+          <a href="#faq" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.faq")}</a>
         </div>
 
         <div className="hidden md:flex items-center gap-4">
