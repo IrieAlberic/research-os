@@ -349,6 +349,7 @@ export default function Landing() {
                       <span className="text-[11px] text-text-muted">{String(i + 1).padStart(2, "0")}</span>
                       <Icon size={24} className="text-text-muted" />
                       <span className="text-[13px] font-medium text-text-primary text-center">{step.name}</span>
+                      <span className="text-[10px] text-text-muted text-center leading-tight">{step.role}</span>
                       <span className="text-[11px] text-text-muted text-center">{step.stat}</span>
                     </div>
                     {i < pipelineSteps.length - 1 && <ChevronRight size={20} className="text-text-muted shrink-0" />}
