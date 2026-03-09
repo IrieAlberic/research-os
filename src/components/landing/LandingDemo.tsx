@@ -133,7 +133,7 @@ export default function LandingDemo() {
           {/* Conversion nudge */}
           <div className="mt-6 bg-accent-muted border border-accent/20 rounded-lg p-5 text-center">
             <p className="text-[14px] text-text-secondary mb-3">
-              Scout found 10 papers. Sign up to see all results, run Synthesizer, and start your full pipeline.
+              Alberic found 10 papers. Sign up to see all results, run Irie, and start your full pipeline.
             </p>
             <Link
               to="/login"

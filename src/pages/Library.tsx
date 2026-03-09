@@ -105,7 +105,7 @@ export default function Library() {
           </div>
         ) : (
           <p className="text-body text-text-muted">
-            No papers in your library yet. Use Scout to discover papers or upload PDFs.
+            {t("library.emptyState")}
           </p>
         )}
       </div>

@@ -192,6 +192,18 @@
     "create": "Create",
     "projectName": "Project name"
   },
+  "library": {
+    "title": "Library",
+    "uploadPDF": "Upload PDF",
+    "searchPlaceholder": "Search papers, authors, topics...",
+    "uploadHint": "Drop PDFs to add to your library.",
+    "authors": "Authors",
+    "year": "Year",
+    "venue": "Venue",
+    "citations": "Citations",
+    "tags": "Tags",
+    "emptyState": "No papers in your library yet. Use Alberic to discover papers or upload PDFs."
+  },
   "dashboard": {
     "title": "Dashboard",
     "activeProjects": "Active projects",
