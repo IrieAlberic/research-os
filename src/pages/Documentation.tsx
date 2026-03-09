@@ -128,7 +128,7 @@ const coreConcepts = [
   },
   {
     term: "Pipeline",
-    definition: "A sequential execution of all 6 agents. When you click "Run Full Pipeline," agents execute in order: Alberic → Irie → Foster → Bi → Tra → Nova. Each agent automatically receives the output of the previous one.",
+    definition: 'A sequential execution of all 6 agents. When you click "Run Full Pipeline," agents execute in order: Alberic \u2192 Irie \u2192 Foster \u2192 Bi \u2192 Tra \u2192 Nova. Each agent automatically receives the output of the previous one.',
   },
   {
     term: "Project",
