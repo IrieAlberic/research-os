@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList,
+  ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
   ChevronRight, Check, Plus, Minus, Menu, X, Github
 } from "lucide-react";
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
