@@ -297,7 +297,15 @@ export default function UsagePage() {
                     <td className="px-5 py-3 text-text-secondary">
                       {new Date(l.created_at).toLocaleString()}
                     </td>
-                    <td className="px-5 py-3 text-text-primary capitalize">{l.agent_type}</td>
+                    <td className="px-5 py-3 text-text-primary">
+                      <span className="flex items-center gap-1.5">
+                        <span
+                          className="w-2 h-2 rounded-full inline-block shrink-0"
+                          style={{ backgroundColor: AGENT_COLORS[l.agent_type] || "#888" }}
+                        />
+                        {AGENT_DISPLAY[l.agent_type] || l.agent_type}
+                      </span>
+                    </td>
                     <td className="px-5 py-3 text-text-primary font-mono">{l.total_tokens}</td>
                     <td className="px-5 py-3 text-text-secondary font-mono">${Number(l.estimated_cost_usd).toFixed(4)}</td>
                     <td className="px-5 py-3 text-text-secondary">{l.duration_seconds}s</td>
