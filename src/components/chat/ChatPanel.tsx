@@ -6,10 +6,10 @@ import { ChatComposer } from "./ChatComposer";
 import type { PresenceUser } from "@/hooks/usePresence";
 
 const SUGGESTED_PROMPTS = [
-  '@Scout find the 10 most cited papers on federated learning',
-  '@Synthesizer what are the biggest gaps in the current literature?',
-  '@Writer draft the abstract for IEEE TMI, 250 words',
-  '@MethodCoach what\'s the best experimental design for my hypothesis?',
+  '@Alberic find the 10 most cited papers on federated learning',
+  '@Irie what are the biggest gaps in the current literature?',
+  '@Bi draft the abstract for IEEE TMI, 250 words',
+  '@Foster what\'s the best experimental design for my hypothesis?',
 ];
 
 interface ChatPanelProps {
