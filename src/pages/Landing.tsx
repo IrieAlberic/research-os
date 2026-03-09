@@ -128,13 +128,13 @@ const orgPlans = [
 ];
 
 const testimonials = [
-  { quote: "ResearchOS cut my literature review time from three weeks to an afternoon. The Synthesizer's gap analysis found an angle I hadn't considered — it ended up being the core contribution of my paper.", initials: "A.M.", name: "A.M.", role: "PhD Candidate, Computer Science", institution: "INSA Lyon" },
+  { quote: "ResearchOS cut my literature review time from three weeks to an afternoon. Irie's gap analysis found an angle I hadn't considered — it ended up being the core contribution of my paper.", initials: "A.M.", name: "A.M.", role: "PhD Candidate, Computer Science", institution: "INSA Lyon" },
   { quote: "As a supervisor managing 12 students, the organization dashboard changed everything. I can see exactly where each student is in their research pipeline and who needs help.", initials: "K.B.", name: "Prof. K.B.", role: "Research Director", institution: "École Centrale Casablanca" },
-  { quote: "The Writer agent understands the difference between IEEE and ACM formatting. I stopped reformatting manually. It just works.", initials: "S.O.", name: "S.O.", role: "Postdoctoral Researcher", institution: "University of Cape Town" },
+  { quote: "Bi understands the difference between IEEE and ACM formatting. I stopped reformatting manually. It just works.", initials: "S.O.", name: "S.O.", role: "Postdoctoral Researcher", institution: "University of Cape Town" },
 ];
 
 const faqItems = [
-  { q: "Is the AI making up papers?", a: "No. Scout queries real academic databases including ArXiv, Semantic Scholar, and PubMed. The papers returned are real, indexed publications with real DOIs and citation counts. The relevance analysis and summaries are AI-generated, but the underlying papers are verified sources." },
+  { q: "Is the AI making up papers?", a: "No. Alberic queries real academic databases including ArXiv, Semantic Scholar, and PubMed. The papers returned are real, indexed publications with real DOIs and citation counts. The relevance analysis and summaries are AI-generated, but the underlying papers are verified sources." },
   { q: "How are tokens counted?", a: "Each character you send to an agent and each character it returns counts toward your token usage. One token is approximately 4 characters. A typical Scout run uses 2,000–4,000 tokens. A full 5-agent pipeline typically uses 15,000–25,000 tokens." },
   { q: "Can I use ResearchOS without a coding background?", a: "Completely. ResearchOS requires no programming knowledge. You enter a research topic and a research question — the agents handle everything else. The MethodCoach does generate Python code, but it's provided as a ready-to-run script, not something you write yourself." },
   { q: "How do organization accounts work?", a: "An organization admin creates an org, sets a daily token quota for members, and shares an 8-character join code with their students or colleagues. Members join using that code and immediately get access under the org's quota. Admins can adjust individual member quotas at any time." },
