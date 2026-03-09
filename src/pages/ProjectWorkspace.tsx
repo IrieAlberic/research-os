@@ -10,6 +10,7 @@ import { SynthesizerTab } from "@/components/project/SynthesizerTab";
 import { MethodCoachTab } from "@/components/project/MethodCoachTab";
 import { WriterTab } from "@/components/project/WriterTab";
 import { TrackerTab } from "@/components/project/TrackerTab";
+import { NovaTab } from "@/components/project/NovaTab";
 import { PipelineStatusBar } from "@/components/pipeline/PipelineStatusBar";
 import { CollaboratePanel } from "@/components/chat/CollaboratePanel";
 import { usePipeline } from "@/hooks/usePipeline";
@@ -19,7 +20,7 @@ import { MessageSquare, UserPlus } from "lucide-react";
 import { AGENTS } from "@/lib/agentConfig";
 
 // Tab config: display name -> i18n agent key mapping
-const tabs = ["Overview", "Alberic", "Irie", "Foster", "Bi", "Tra", "Chat"];
+const tabs = ["Overview", "Alberic", "Irie", "Foster", "Bi", "Tra", "Nova", "Chat"];
 
 const agentTabMap: Record<string, string> = {
   scout: "Alberic",
@@ -27,6 +28,7 @@ const agentTabMap: Record<string, string> = {
   methodcoach: "Foster",
   writer: "Bi",
   tracker: "Tra",
+  nova: "Nova",
 };
 
 export default function ProjectWorkspace() {
@@ -88,7 +90,7 @@ export default function ProjectWorkspace() {
     onComplete: () => {
       toast({
         title: t("pipeline.complete"),
-        description: `All 5 agents finished for ${project?.name || "project"}.`,
+        description: `All 6 agents finished for ${project?.name || "project"}.`,
         duration: 0,
       });
     },
@@ -258,6 +260,7 @@ export default function ProjectWorkspace() {
           {activeTab === "Foster" && <MethodCoachTab projectId={project.id} />}
           {activeTab === "Bi" && <WriterTab projectId={project.id} />}
           {activeTab === "Tra" && <TrackerTab projectId={project.id} />}
+          {activeTab === "Nova" && <NovaTab projectId={project.id} />}
         </div>
       </div>
 

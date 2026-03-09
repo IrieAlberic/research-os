@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
+import { PDFUploadZone } from "@/components/PDFUploadZone";
 import { Search, Upload } from "lucide-react";
 
 export default function Library() {
@@ -56,9 +57,10 @@ export default function Library() {
 
         {/* Upload zone */}
         {showUpload && (
-          <div className="mb-6 border border-dashed border-border-default rounded-lg p-8 text-center">
-            <p className="text-body-sm text-text-muted">{t("library.uploadHint")}</p>
-          </div>
+          <PDFUploadZone 
+            onUploadComplete={() => setShowUpload(false)}
+            projectId={null}
+          />
         )}
 
         {/* Papers table */}

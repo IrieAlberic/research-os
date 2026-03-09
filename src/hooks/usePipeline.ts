@@ -29,13 +29,14 @@ export interface AgentState {
   thoughts: string[];
 }
 
-const AGENT_NAMES = ["scout", "synthesizer", "methodcoach", "writer", "tracker"] as const;
+const AGENT_NAMES = ["scout", "synthesizer", "methodcoach", "writer", "tracker", "nova"] as const;
 const AGENT_LABELS: Record<string, string> = {
   scout: "Scout",
   synthesizer: "Synthesizer",
   methodcoach: "MethodCoach",
   writer: "Writer",
   tracker: "Tracker",
+  nova: "Nova",
 };
 
 const STALL_TIMEOUT = 90;
@@ -174,6 +175,19 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
             reviewerComments: "",
             paperContext: rq,
           };
+        case "nova": {
+          const results = pipelineResultsRef.current;
+          return {
+            projectTitle: name,
+            researchQuestion: rq,
+            scoutResults: results.scout,
+            synthesizerResults: results.synthesizer,
+            methodCoachResults: results.methodcoach,
+            writerResults: results.writer,
+            trackerResults: results.tracker,
+            targetJournal: profile?.default_journal_style || "IEEE",
+          };
+        }
         default:
           return {};
       }
@@ -194,6 +208,8 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
         return `${result.word_count || 0} words written`;
       case "tracker":
         return "Submission initialized";
+      case "nova":
+        return "Publication package assembled";
       default:
         return "Done";
     }

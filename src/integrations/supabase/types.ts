@@ -67,6 +67,53 @@ export type Database = {
           },
         ]
       }
+      api_keys: {
+        Row: {
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          org_id: string | null
+          permissions: string[] | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          org_id?: string | null
+          permissions?: string[] | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          org_id?: string | null
+          permissions?: string[] | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_keys_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           created_at: string | null
@@ -140,6 +187,47 @@ export type Database = {
           },
         ]
       }
+      exports: {
+        Row: {
+          created_at: string | null
+          filename: string
+          format: string
+          id: string
+          project_id: string | null
+          sections_included: string[] | null
+          target_journal: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          filename: string
+          format: string
+          id?: string
+          project_id?: string | null
+          sections_included?: string[] | null
+          target_journal?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          filename?: string
+          format?: string
+          id?: string
+          project_id?: string | null
+          sections_included?: string[] | null
+          target_journal?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exports_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       messages: {
         Row: {
           agent_type: string | null
@@ -190,6 +278,47 @@ export type Database = {
             columns: ["parent_message_id"]
             isOneToOne: false
             referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_agent_configs: {
+        Row: {
+          agent_type: string
+          created_at: string | null
+          default_citation_format: string | null
+          default_journal: string | null
+          default_language: string | null
+          id: string
+          org_id: string | null
+          system_prompt_addition: string | null
+        }
+        Insert: {
+          agent_type: string
+          created_at?: string | null
+          default_citation_format?: string | null
+          default_journal?: string | null
+          default_language?: string | null
+          id?: string
+          org_id?: string | null
+          system_prompt_addition?: string | null
+        }
+        Update: {
+          agent_type?: string
+          created_at?: string | null
+          default_citation_format?: string | null
+          default_journal?: string | null
+          default_language?: string | null
+          id?: string
+          org_id?: string | null
+          system_prompt_addition?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_agent_configs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -368,6 +497,18 @@ export type Database = {
           },
         ]
       }
+      platform_admins: {
+        Row: {
+          user_id: string
+        }
+        Insert: {
+          user_id: string
+        }
+        Update: {
+          user_id?: string
+        }
+        Relationships: []
+      }
       presence: {
         Row: {
           current_tab: string | null
@@ -528,6 +669,53 @@ export type Database = {
         }
         Relationships: []
       }
+      section_versions: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          is_current: boolean | null
+          project_id: string | null
+          section_type: string
+          target_journal: string | null
+          user_id: string
+          version_number: number
+          word_count: number | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          is_current?: boolean | null
+          project_id?: string | null
+          section_type: string
+          target_journal?: string | null
+          user_id: string
+          version_number: number
+          word_count?: number | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          is_current?: boolean | null
+          project_id?: string | null
+          section_type?: string
+          target_journal?: string | null
+          user_id?: string
+          version_number?: number
+          word_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "section_versions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       submissions: {
         Row: {
           created_at: string | null
@@ -574,6 +762,107 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "submissions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trend_data: {
+        Row: {
+          domain: string | null
+          gap_mentions: number | null
+          id: string
+          paper_count: number | null
+          search_count: number | null
+          topic: string
+          updated_at: string | null
+          week: string
+        }
+        Insert: {
+          domain?: string | null
+          gap_mentions?: number | null
+          id?: string
+          paper_count?: number | null
+          search_count?: number | null
+          topic: string
+          updated_at?: string | null
+          week: string
+        }
+        Update: {
+          domain?: string | null
+          gap_mentions?: number | null
+          id?: string
+          paper_count?: number | null
+          search_count?: number | null
+          topic?: string
+          updated_at?: string | null
+          week?: string
+        }
+        Relationships: []
+      }
+      uploaded_papers: {
+        Row: {
+          abstract: string | null
+          authors: string[] | null
+          created_at: string | null
+          file_size_bytes: number | null
+          filename: string
+          full_text: string | null
+          id: string
+          manually_added: boolean | null
+          page_count: number | null
+          processing_error: string | null
+          processing_status: string | null
+          project_id: string | null
+          storage_path: string
+          tags: string[] | null
+          title: string | null
+          user_id: string
+          year: number | null
+        }
+        Insert: {
+          abstract?: string | null
+          authors?: string[] | null
+          created_at?: string | null
+          file_size_bytes?: number | null
+          filename: string
+          full_text?: string | null
+          id?: string
+          manually_added?: boolean | null
+          page_count?: number | null
+          processing_error?: string | null
+          processing_status?: string | null
+          project_id?: string | null
+          storage_path: string
+          tags?: string[] | null
+          title?: string | null
+          user_id: string
+          year?: number | null
+        }
+        Update: {
+          abstract?: string | null
+          authors?: string[] | null
+          created_at?: string | null
+          file_size_bytes?: number | null
+          filename?: string
+          full_text?: string | null
+          id?: string
+          manually_added?: boolean | null
+          page_count?: number | null
+          processing_error?: string | null
+          processing_status?: string | null
+          project_id?: string | null
+          storage_path?: string
+          tags?: string[] | null
+          title?: string | null
+          user_id?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "uploaded_papers_project_id_fkey"
             columns: ["project_id"]
             isOneToOne: false
             referencedRelation: "projects"
@@ -648,7 +937,10 @@ export type Database = {
         Row: {
           created_at: string | null
           daily_token_quota: number | null
+          email_notifications: Json | null
           id: string
+          onboarding_completed: boolean | null
+          onboarding_step: number | null
           plan: string | null
           stripe_customer_id: string | null
           stripe_subscription_id: string | null
@@ -657,7 +949,10 @@ export type Database = {
         Insert: {
           created_at?: string | null
           daily_token_quota?: number | null
+          email_notifications?: Json | null
           id?: string
+          onboarding_completed?: boolean | null
+          onboarding_step?: number | null
           plan?: string | null
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
@@ -666,7 +961,10 @@ export type Database = {
         Update: {
           created_at?: string | null
           daily_token_quota?: number | null
+          email_notifications?: Json | null
           id?: string
+          onboarding_completed?: boolean | null
+          onboarding_step?: number | null
           plan?: string | null
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null

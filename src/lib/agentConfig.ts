@@ -1,4 +1,4 @@
-import { Search, GitMerge, FlaskConical, FileText, ClipboardList, Bot } from "lucide-react";
+import { Search, GitMerge, FlaskConical, FileText, ClipboardList, Bot, Rocket } from "lucide-react";
 
 // Central agent config - single source of truth for agent identity
 // name = display name (never translated), role = function (translated via i18n key)
@@ -47,6 +47,15 @@ export const AGENTS = [
     icon: ClipboardList,
     color: "#8888A8",
     dbType: "tracker",
+  },
+  {
+    key: "nova" as const,
+    name: "Nova",
+    initial: "N",
+    i18nKey: "agents.nova",
+    icon: Rocket,
+    color: "#C084FC",
+    dbType: "nova",
   },
 ] as const;
 

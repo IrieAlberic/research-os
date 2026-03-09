@@ -141,7 +141,7 @@ export function OverviewTab({
                 Run Full Pipeline
               </button>
               <p className="text-micro text-text-muted mt-2 text-center">
-                Alberic → Irie → Foster → Bi → Tra will run automatically in sequence.
+                Alberic → Irie → Foster → Bi → Tra → Nova will run automatically in sequence.
               </p>
             </div>
           )}
@@ -210,7 +210,7 @@ export function OverviewTab({
           <div>
             <label className="text-micro uppercase tracking-label text-text-muted block mb-3">Agent progress</label>
             <div className="space-y-0">
-              {["Alberic", "Irie", "Foster", "Bi", "Tra"].map((name) => (
+              {["Alberic", "Irie", "Foster", "Bi", "Tra", "Nova"].map((name) => (
                 <div key={name} className="flex items-center justify-between py-3 border-b border-border-subtle">
                   <div className="flex items-center gap-3">
                     <Circle className="w-4 h-4 text-text-muted" />

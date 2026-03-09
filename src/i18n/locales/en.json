@@ -107,6 +107,27 @@
         "step11": "Verifying tone consistency across all responses...",
         "step12": "Finalizing reviewer response package..."
       }
+    },
+    "nova": {
+      "name": "Nova",
+      "role": "Publication Assembly",
+      "description": "Assembles all agent outputs into a complete, submission-ready publication package.",
+      "thinking": {
+        "step1": "Loading outputs from all previous agents...",
+        "step2": "Analyzing paper title for publication readiness...",
+        "step3": "Refining abstract structure and word count...",
+        "step4": "Extracting and validating keywords...",
+        "step5": "Evaluating journal fit based on topic, methodology, and scope...",
+        "step6": "Running consistency check across all sections...",
+        "step7": "Checking citation format consistency...",
+        "step8": "Verifying section word counts match target venue guidelines...",
+        "step9": "Identifying missing elements before submission...",
+        "step10": "Drafting cover letter to editor...",
+        "step11": "Building submission checklist...",
+        "step12": "Estimating acceptance probability...",
+        "step13": "Generating strengthening suggestions...",
+        "step14": "Assembling final publication package..."
+      }
     }
   },
   "chat": {
@@ -230,5 +251,31 @@
     "researchPreferences": "Research preferences",
     "pipelineDefaults": "Pipeline defaults",
     "usageBilling": "Usage & Billing"
+  },
+  "nova": {
+    "pipelineStatus": "Pipeline Status",
+    "notStarted": "Not started",
+    "assemble": "Assemble Publication Package",
+    "pendingWarning": "Complete all agent steps before running Nova.",
+    "pending": "Pending",
+    "refinedTitle": "Refined Title",
+    "finalAbstract": "Final Abstract",
+    "keywords": "Keywords",
+    "coverLetter": "Cover Letter",
+    "exportPackage": "Export Complete Package",
+    "recommendedJournal": "Recommended Journal",
+    "alternatives": "Alternatives",
+    "consistencyCheck": "Consistency Check",
+    "submissionChecklist": "Submission Checklist",
+    "acceptanceProbability": "Acceptance probability",
+    "suggestions": "Strengthening suggestions"
+  },
+  "upload": {
+    "dragDrop": "Drag & drop or click to browse",
+    "only": "only",
+    "tooLarge": "File exceeds 20MB limit",
+    "pdfOnly": "Only PDF files accepted",
+    "processingFailed": "Processing failed",
+    "failed": "Upload failed"
   }
 }
