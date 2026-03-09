@@ -208,6 +208,8 @@ export function usePipeline({ projectId, userId, project, profile, onComplete }:
         return `${result.word_count || 0} words written`;
       case "tracker":
         return "Submission initialized";
+      case "nova":
+        return "Publication package assembled";
       default:
         return "Done";
     }
