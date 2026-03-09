@@ -196,7 +196,7 @@ export default function UsagePage() {
                   agentBreakdown.map((a) => (
                     <div key={a.agent} className="space-y-1">
                       <div className="flex justify-between text-body-sm">
-                        <span className="text-text-primary capitalize">{a.agent}</span>
+                        <span className="text-text-primary">{AGENT_DISPLAY[a.agent] || a.agent}</span>
                         <span className="text-text-muted">{formatTokens(a.tokens)} ({a.pct}%)</span>
                       </div>
                       <div className="w-full h-2 bg-bg-overlay rounded-full overflow-hidden">
