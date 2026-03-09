@@ -10,6 +10,7 @@ import { SynthesizerTab } from "@/components/project/SynthesizerTab";
 import { MethodCoachTab } from "@/components/project/MethodCoachTab";
 import { WriterTab } from "@/components/project/WriterTab";
 import { TrackerTab } from "@/components/project/TrackerTab";
+import { NovaTab } from "@/components/project/NovaTab";
 import { PipelineStatusBar } from "@/components/pipeline/PipelineStatusBar";
 import { CollaboratePanel } from "@/components/chat/CollaboratePanel";
 import { usePipeline } from "@/hooks/usePipeline";
