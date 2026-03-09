@@ -493,11 +493,11 @@ export default function Landing() {
               <button
                 onClick={() => setPricingTab("individual")}
                 className={`px-4 py-1.5 rounded text-[13px] font-medium transition-colors ${pricingTab === "individual" ? "bg-bg-elevated text-text-primary" : "text-text-muted hover:text-text-secondary"}`}
-              >Individual</button>
+              >{t("landing.pricing.individual")}</button>
               <button
                 onClick={() => setPricingTab("organization")}
                 className={`px-4 py-1.5 rounded text-[13px] font-medium transition-colors ${pricingTab === "organization" ? "bg-bg-elevated text-text-primary" : "text-text-muted hover:text-text-secondary"}`}
-              >Organization</button>
+              >{t("landing.pricing.organization")}</button>
             </div>
           </SectionReveal>
 
