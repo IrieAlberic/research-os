@@ -20,6 +20,13 @@ import UsagePage from "./pages/Usage";
 import OrganizationPage from "./pages/Organization";
 import OnboardingPage from "./pages/Onboarding";
 import NotFound from "./pages/NotFound";
+import Documentation from "./pages/Documentation";
+import UsageGuide from "./pages/UsageGuide";
+import Status from "./pages/Status";
+import About from "./pages/About";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import Contact from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
