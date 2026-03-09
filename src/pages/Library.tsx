@@ -33,13 +33,13 @@ export default function Library() {
     <AppShell>
       <div className="p-6 lg:p-10 max-w-6xl">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-h3 font-medium text-text-primary">Library</h1>
+          <h1 className="text-h3 font-medium text-text-primary">{t("library.title")}</h1>
           <button
             onClick={() => setShowUpload(!showUpload)}
             className="inline-flex items-center gap-2 border border-border-default text-text-secondary px-4 py-2 rounded-md text-body-sm hover:bg-bg-overlay hover:text-text-primary transition-base"
           >
             <Upload className="w-4 h-4" />
-            Upload PDF
+            {t("library.uploadPDF")}
           </button>
         </div>
 
@@ -49,7 +49,7 @@ export default function Library() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search papers, authors, topics..."
+            placeholder={t("library.searchPlaceholder")}
             className="w-full h-12 pl-11 pr-4 bg-bg-surface border border-border-default rounded-lg text-body text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none transition-base"
           />
         </div>
@@ -57,7 +57,7 @@ export default function Library() {
         {/* Upload zone */}
         {showUpload && (
           <div className="mb-6 border border-dashed border-border-default rounded-lg p-8 text-center">
-            <p className="text-body-sm text-text-muted">Drop PDFs to add to your library.</p>
+            <p className="text-body-sm text-text-muted">{t("library.uploadHint")}</p>
           </div>
         )}
 
@@ -67,12 +67,12 @@ export default function Library() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border-subtle">
-                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Title</th>
-                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Authors</th>
-                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Year</th>
-                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Venue</th>
-                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">Citations</th>
-                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3">Tags</th>
+                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("library.title")}</th>
+                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("library.authors")}</th>
+                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("library.year")}</th>
+                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("library.venue")}</th>
+                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3 pr-4">{t("library.citations")}</th>
+                  <th className="text-left text-micro uppercase tracking-label text-text-muted font-medium pb-3">{t("library.tags")}</th>
                 </tr>
               </thead>
               <tbody>
