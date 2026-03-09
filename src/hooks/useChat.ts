@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AGENTS } from "@/lib/agentConfig";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
 
 export interface ChatMessage {
   id: string;
