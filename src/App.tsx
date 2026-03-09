@@ -53,6 +53,14 @@ const App = () => (
             <Route path="/usage" element={<ProtectedRoute><UsagePage /></ProtectedRoute>} />
             <Route path="/org" element={<ProtectedRoute><OrganizationPage /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+            {/* Public pages */}
+            <Route path="/docs" element={<Documentation />} />
+            <Route path="/guide" element={<UsageGuide />} />
+            <Route path="/status" element={<Status />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
