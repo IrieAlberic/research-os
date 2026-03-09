@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import {
   ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
   ChevronRight, Check, Plus, Minus, Menu, X, Github
@@ -7,6 +8,7 @@ import {
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
 import LandingDemo from "@/components/landing/LandingDemo";
 import SectionReveal from "@/components/landing/SectionReveal";
+import { jsonLd } from "@/lib/jsonLd";
 
 /* ─── Agent data ─── */
 const agentDetails = [
