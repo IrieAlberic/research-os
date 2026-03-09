@@ -40,6 +40,7 @@ const ALL_AGENT_DB_TYPES = AGENTS.map((a) => a.dbType);
 
 export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions) {
   const { user } = useAuth();
+  const { recordUsage } = useUsageTracking();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
