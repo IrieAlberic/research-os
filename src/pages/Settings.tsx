@@ -279,6 +279,7 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
+      <SEOHead title="Settings — ResearchOS" noindex />
       <div className="p-6 lg:p-10 max-w-2xl">
         <h1 className="text-h3 font-medium text-text-primary mb-8">Settings</h1>
 

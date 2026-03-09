@@ -114,6 +114,7 @@ export default function ChatPage() {
 
   return (
     <AppShell>
+      <SEOHead title="Chat — ResearchOS" noindex />
       <div className="flex h-[calc(100vh-48px)] lg:h-screen overflow-hidden">
         {/* Left Column: Conversation History */}
         <div className={`${historyOpen ? "fixed inset-0 z-40 bg-bg-base lg:relative lg:inset-auto lg:z-auto" : "hidden"} lg:flex flex-col w-[240px] min-w-[240px] border-r border-border-subtle bg-bg-surface`}>

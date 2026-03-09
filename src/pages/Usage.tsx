@@ -148,6 +148,7 @@ export default function UsagePage() {
 
   return (
     <AppShell>
+      <SEOHead title="Usage — ResearchOS" noindex />
       <div className="p-6 lg:p-10 max-w-7xl">
         <h1 className="text-h3 font-medium text-text-primary mb-8">Usage</h1>
 

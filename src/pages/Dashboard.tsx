@@ -156,6 +156,7 @@ export default function Dashboard() {
 
   return (
     <AppShell>
+      <SEOHead title="Dashboard — ResearchOS" noindex />
       <div className="p-6 lg:p-10 max-w-6xl">
         <div className="flex items-center justify-between mb-10">
           <h1 className="text-h3 font-medium text-text-primary">{t("dashboard.title")}</h1>
