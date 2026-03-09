@@ -107,6 +107,27 @@
         "step11": "Vérification de la cohérence du ton dans toutes les réponses...",
         "step12": "Finalisation du dossier de réponse aux évaluateurs..."
       }
+    },
+    "nova": {
+      "name": "Nova",
+      "role": "Assemblage & Publication",
+      "description": "Assemble tous les outputs des agents en une package de publication complète et prête à soumettre.",
+      "thinking": {
+        "step1": "Chargement des outputs de tous les agents précédents...",
+        "step2": "Analyse du titre pour la lisibilité de publication...",
+        "step3": "Affinement de la structure et du nombre de mots du résumé...",
+        "step4": "Extraction et validation des mots-clés...",
+        "step5": "Évaluation de l'adéquation avec les revues selon le sujet et la méthodologie...",
+        "step6": "Vérification de cohérence entre toutes les sections...",
+        "step7": "Vérification de la cohérence du format de citation...",
+        "step8": "Vérification des nombres de mots selon les directives de la revue...",
+        "step9": "Identification des éléments manquants avant soumission...",
+        "step10": "Rédaction de la lettre d'accompagnement à l'éditeur...",
+        "step11": "Construction de la checklist de soumission...",
+        "step12": "Estimation de la probabilité d'acceptation...",
+        "step13": "Génération de suggestions d'amélioration...",
+        "step14": "Assemblage du package de publication final..."
+      }
     }
   },
   "chat": {
