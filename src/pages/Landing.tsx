@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
-  ChevronRight, Check, Plus, Minus, Menu, X, Github
+  ChevronRight, Check, Plus, Minus, Menu, X
 } from "lucide-react";
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
 import LandingDemo from "@/components/landing/LandingDemo";
