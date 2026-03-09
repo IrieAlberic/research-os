@@ -130,7 +130,17 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
   };
 
   const sendMessage = useCallback(async (content: string) => {
-    if (!user || !content.trim()) return;
+    if (!content.trim()) return;
+    if (!user) {
+      console.error("Chat error: user not authenticated");
+      setMessages((prev) => [...prev, {
+        id: `error-${Date.now()}`, conversation_id: conversationId || "",
+        user_id: null, role: "system" as const, agent_type: null,
+        content: "You must be signed in to use the chat. Please log in first.",
+        metadata: null, mentioned_agents: null, created_at: new Date().toISOString(),
+      }]);
+      return;
+    }
     setIsStreaming(true);
     const requestStartTime = Date.now();
 
