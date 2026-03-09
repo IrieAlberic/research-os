@@ -170,7 +170,7 @@
     "pause": "Mettre en pause",
     "resume": "Reprendre",
     "startedBy": "lancé par {{name}}",
-    "pipelineDesc": "Alberic → Irie → Foster → Bi → Tra seront lancés automatiquement en séquence."
+    "pipelineDesc": "Alberic → Irie → Foster → Bi → Tra → Nova seront lancés automatiquement en séquence."
   },
   "quota": {
     "todayUsage": "UTILISATION DU JOUR",
