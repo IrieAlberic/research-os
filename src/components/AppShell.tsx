@@ -97,18 +97,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Language switcher */}
         <div className="px-3 pb-2">
-          <div className="flex bg-bg-overlay rounded-md p-0.5">
+          <div className="flex bg-bg-overlay rounded-md p-0.5 gap-0.5">
             <button
               onClick={() => i18n.changeLanguage("en")}
-              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "en" ? "bg-bg-overlay text-text-primary border border-border-subtle" : "text-text-muted"}`}
+              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "en" ? "bg-bg-surface text-text-primary border border-border-subtle" : "text-text-muted hover:text-text-primary"}`}
             >
               EN
             </button>
             <button
               onClick={() => i18n.changeLanguage("fr")}
-              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "fr" ? "bg-bg-overlay text-text-primary border border-border-subtle" : "text-text-muted"}`}
+              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "fr" ? "bg-bg-surface text-text-primary border border-border-subtle" : "text-text-muted hover:text-text-primary"}`}
             >
               FR
+            </button>
+            <button
+              onClick={() => i18n.changeLanguage("ar")}
+              className={`flex-1 text-center py-1 rounded text-[11px] font-medium transition-fast ${currentLang === "ar" ? "bg-bg-surface text-text-primary border border-border-subtle" : "text-text-muted hover:text-text-primary"}`}
+            >
+              AR
             </button>
           </div>
         </div>
