@@ -105,6 +105,28 @@ REVIEWER RESPONSE DRAFTED
 assessment. Regarding the concern about
 sample size justification, we have added..."`,
   },
+  {
+    num: "06", name: "Nova", role: "Publication Assembly", icon: Rocket,
+    desc: "Assembles everything—papers from Alberic, gaps from Irie, methodology from Foster, sections from Bi, submission plan from Tra—into a complete, submission-ready publication package. Refines titles, abstracts, recommends journals, and estimates acceptance probability.",
+    tags: ["Publication assembly", "Journal recommendation", "Submission readiness"],
+    capabilities: ["Complete publication package assembly", "Journal fit analysis & recommendations", "Acceptance probability estimation"],
+    mock: `PUBLICATION PACKAGE READY
+─────────────────────────────────────────
+✓  Refined title & abstract (247 words)
+✓  Keywords validated (5 terms)
+✓  Cover letter drafted (312 words)
+✓  Consistency check passed
+
+RECOMMENDED JOURNAL
+IEEE Transactions on Medical Imaging
+Impact Factor: 10.6  ·  Deadline: Apr 30
+
+ACCEPTANCE PROBABILITY
+████████████████████░░░░  72%
+
+Strengthening suggestions:
+1. Add quantitative results section`,
+  },
 ];
 
 const pipelineSteps = [
