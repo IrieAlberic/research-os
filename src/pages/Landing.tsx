@@ -573,7 +573,7 @@ export default function Landing() {
         <div className="max-w-[680px] mx-auto">
           <SectionReveal className="text-center mb-12">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">FAQ</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em]">Common questions.</h2>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em]">{t("landing.faq.title")}</h2>
           </SectionReveal>
 
           <div>
