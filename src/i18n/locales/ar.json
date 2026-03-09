@@ -157,9 +157,10 @@
       "@Alberic ابحث عن أوراق حول بنيات المحولات المنشورة بعد 2022",
       "@Irie ما هي فجوات البحث الرئيسية في التعلم الفدرالي؟",
       "@Foster صمم تجربة لاختبار الخصوصية التفاضلية في FL",
-      "@Bi اكتب ملخصاً لـ Nature Machine Intelligence، 200 كلمة"
+      "@Bi اكتب ملخصاً لـ Nature Machine Intelligence، 200 كلمة",
+      "@Nova اجمع حزمة النشر الكاملة لـ IEEE TMI"
     ],
-    "globalSubtitle": "مساعد عام · Alberic وIrie وFoster وBi وTra متاحون",
+    "globalSubtitle": "مساعد عام · Alberic وIrie وFoster وBi وTra وNova متاحون",
     "projectSubtitle": "{{name}} · سياق المشروع نشط"
   },
   "pipeline": {
