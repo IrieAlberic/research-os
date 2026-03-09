@@ -307,7 +307,7 @@ export default function Landing() {
         </SectionReveal>
       </section>
 
-      {/* ─── THE FIVE AGENTS ─── */}
+      {/* ─── THE SIX AGENTS ─── */}
       <section id="agents" className="py-30 px-6">
         <div className="max-w-6xl mx-auto">
           <SectionReveal className="mb-16 max-w-[640px]">

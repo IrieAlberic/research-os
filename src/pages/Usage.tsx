@@ -381,7 +381,7 @@ function PricingModal({ onClose, currentPlan }: { onClose: () => void; currentPl
         </div>
 
         <p className="text-micro text-text-muted text-center mb-4">
-          All plans include: 5 AI agents, unlimited projects, full pipeline automation, PDF export
+          All plans include: 6 AI agents, unlimited projects, full pipeline automation, PDF export
         </p>
 
         <div className="text-center">

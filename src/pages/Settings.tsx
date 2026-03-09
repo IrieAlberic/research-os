@@ -625,6 +625,19 @@ export default function SettingsPage() {
                 ))}
               </select>
             </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-body-sm text-text-primary">Run Nova automatically after Tra</p>
+                <p className="text-micro text-text-muted">Automatically assemble the publication package when Tra completes.</p>
+              </div>
+              <button
+                onClick={() => updatePipeline("autoRunNova", pipelineDefaults.autoRunNova !== false ? false : true)}
+                className={`w-10 h-5 rounded-full transition-base relative ${pipelineDefaults.autoRunNova !== false ? "bg-accent" : "bg-bg-overlay border border-border-default"}`}
+              >
+                <div className={`w-4 h-4 rounded-full bg-text-primary absolute top-0.5 transition-base ${pipelineDefaults.autoRunNova !== false ? "left-5" : "left-0.5"}`} />
+              </button>
+            </div>
           </div>
         </section>
 

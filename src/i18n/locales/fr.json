@@ -137,7 +137,7 @@
     "placeholder": "Envoyez un message aux agents, ou @mentionnez-en un...",
     "emptyHeading": "Votre équipe de recherche est prête.",
     "emptySubheading": "Posez une question, ou @mentionnez un agent pour une tâche précise.",
-    "projectContextBanner": "Contexte de projet actif — Alberic, Irie, Foster, Bi et Tra ont accès aux articles, gaps et brouillons de votre projet.",
+    "projectContextBanner": "Contexte de projet actif — Alberic, Irie, Foster, Bi, Tra et Nova ont accès aux articles, gaps et brouillons de votre projet.",
     "clickToMention": "Cliquer pour @mentionner",
     "quickActions": "ACTIONS RAPIDES",
     "runPipeline": "Lancer le pipeline complet",

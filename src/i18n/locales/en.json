@@ -137,7 +137,7 @@
     "placeholder": "Message the agents, or @mention a specific one...",
     "emptyHeading": "Your research team is ready.",
     "emptySubheading": "Ask anything, or @mention an agent for a specific task.",
-    "projectContextBanner": "Project context active — Alberic, Irie, Foster, Bi, and Tra have access to your project's papers, gaps, and drafts.",
+    "projectContextBanner": "Project context active — Alberic, Irie, Foster, Bi, Tra, and Nova have access to your project's papers, gaps, and drafts.",
     "clickToMention": "Click to @mention",
     "quickActions": "QUICK ACTIONS",
     "runPipeline": "Run full pipeline",
