@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 import {
   ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
   ChevronRight, Check, Plus, Minus, Menu, X
@@ -171,6 +172,7 @@ const faqItems = [
 const institutions = ["École Centrale Casablanca", "MIT CSAIL", "INSA Lyon", "University of Cape Town", "IIT Delhi"];
 
 export default function Landing() {
+  const { i18n } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pricingTab, setPricingTab] = useState<"individual" | "organization">("individual");
@@ -207,6 +209,22 @@ export default function Landing() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
+          {/* Language switcher */}
+          <div className="flex items-center gap-1 border border-border-subtle rounded-md p-0.5">
+            {(["en", "fr", "ar"] as const).map((lang) => {
+              const label = lang.toUpperCase();
+              const isActive = i18n.language?.startsWith(lang);
+              return (
+                <button
+                  key={lang}
+                  onClick={() => i18n.changeLanguage(lang)}
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${isActive ? "bg-bg-elevated text-text-primary" : "text-text-muted hover:text-text-secondary"}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
           <Link to="/login" className="text-[14px] text-text-secondary hover:text-text-primary transition-colors">Sign in</Link>
           <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse px-3.5 py-1.5 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
             Start for free <ArrowRight size={14} />
@@ -227,6 +245,17 @@ export default function Landing() {
           <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Pricing</a>
           <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">FAQ</a>
           <div className="mt-4 flex flex-col gap-3">
+            <div className="flex items-center justify-center gap-1 border border-border-subtle rounded-md p-0.5 mb-2">
+              {(["en", "fr", "ar"] as const).map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => { i18n.changeLanguage(lang); setMobileMenuOpen(false); }}
+                  className={`flex-1 text-center py-1.5 rounded text-[12px] font-medium transition-colors ${i18n.language?.startsWith(lang) ? "bg-bg-elevated text-text-primary" : "text-text-muted"}`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              ))}
+            </div>
             <Link to="/login" className="text-center py-2.5 text-text-secondary border border-border-default rounded-md">Sign in</Link>
             <Link to="/login" className="text-center py-2.5 bg-accent text-text-inverse rounded-md font-medium">Start for free</Link>
           </div>
