@@ -1,20 +1,25 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
 import { useToast } from "@/hooks/use-toast";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
+import { STRIPE_PLANS, type PlanKey } from "@/lib/stripePlans";
+import { CreditCard, ExternalLink } from "lucide-react";
 
 export default function SettingsPage() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, subscription, checkSubscription } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { checkQuota } = useUsageTracking();
   const [profile, setProfile] = useState<any>(null);
   const [saving, setSaving] = useState(false);
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
+  const [checkingOut, setCheckingOut] = useState<string | null>(null);
+  const [openingPortal, setOpeningPortal] = useState(false);
 
   // Pipeline defaults (stored in localStorage for now)
   const [pipelineDefaults, setPipelineDefaults] = useState(() => {
@@ -38,6 +43,49 @@ export default function SettingsPage() {
     });
     checkQuota().then(setQuota);
   }, [user, checkQuota]);
+
+  // Handle subscription success/cancel from redirect
+  useEffect(() => {
+    const status = searchParams.get("subscription");
+    if (status === "canceled") {
+      toast({ title: "Checkout canceled", description: "You can subscribe anytime." });
+    }
+  }, [searchParams, toast]);
+
+  const handleCheckout = async (planKey: PlanKey) => {
+    const plan = STRIPE_PLANS[planKey];
+    if (!plan.priceId) return;
+
+    setCheckingOut(planKey);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-checkout", {
+        body: { priceId: plan.priceId },
+      });
+      if (error) throw error;
+      if (data?.url) {
+        window.open(data.url, "_blank");
+      }
+    } catch (e: any) {
+      toast({ title: "Checkout error", description: e.message, variant: "destructive" });
+    } finally {
+      setCheckingOut(null);
+    }
+  };
+
+  const handleManageSubscription = async () => {
+    setOpeningPortal(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("customer-portal");
+      if (error) throw error;
+      if (data?.url) {
+        window.open(data.url, "_blank");
+      }
+    } catch (e: any) {
+      toast({ title: "Portal error", description: e.message, variant: "destructive" });
+    } finally {
+      setOpeningPortal(false);
+    }
+  };
 
   const save = async () => {
     if (!profile || !user) return;
@@ -328,26 +376,98 @@ export default function SettingsPage() {
         <section className="mb-10">
           <h2 className="text-body-lg font-medium text-text-primary mb-1">Usage & Billing</h2>
           <p className="text-micro text-text-muted mb-6">Monitor your token consumption and manage your plan.</p>
-          <div className="bg-bg-elevated border border-border-subtle rounded-lg p-5 max-w-sm mb-4">
-            <p className="text-micro uppercase tracking-label text-text-muted mb-2">Current plan</p>
-            <p className="text-body font-medium text-text-primary capitalize">{quota?.planName || "Free"}</p>
-            <p className="text-body-sm text-text-secondary">
-              {quota ? `${(quota.dailyQuota / 1000).toFixed(0)}K tokens / day` : "20K tokens / day"}
+          
+          {/* Current Plan Card */}
+          <div className="bg-bg-elevated border border-border-subtle rounded-lg p-5 max-w-md mb-6">
+            <div className="flex items-center gap-3 mb-3">
+              <CreditCard className="w-5 h-5 text-accent" />
+              <p className="text-micro uppercase tracking-label text-text-muted">Current plan</p>
+            </div>
+            <p className="text-h4 font-medium text-text-primary capitalize mb-1">
+              {STRIPE_PLANS[subscription.plan]?.name || "Free"}
             </p>
+            <p className="text-body-sm text-text-secondary">
+              {STRIPE_PLANS[subscription.plan]?.dailyTokens 
+                ? `${(STRIPE_PLANS[subscription.plan].dailyTokens! / 1000).toFixed(0)}K tokens / day`
+                : "Custom token limit"}
+            </p>
+            {subscription.subscriptionEnd && (
+              <p className="text-micro text-text-muted mt-2">
+                Renews: {new Date(subscription.subscriptionEnd).toLocaleDateString()}
+              </p>
+            )}
             {quota?.orgName && (
-              <p className="text-micro text-text-muted mt-1">Via {quota.orgName}</p>
+              <p className="text-micro text-accent mt-1">Via {quota.orgName}</p>
             )}
           </div>
-          <div className="flex gap-3">
+
+          {/* Subscription Actions */}
+          <div className="flex flex-wrap gap-3 mb-8">
             <button onClick={() => navigate("/usage")} className="px-4 py-2 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
-              View full usage
+              View usage details
             </button>
-            {!quota?.orgId && (
-              <button onClick={() => navigate("/usage")} className="px-4 py-2 bg-accent text-text-inverse rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base">
-                Manage Billing
+            {subscription.subscribed && (
+              <button 
+                onClick={handleManageSubscription} 
+                disabled={openingPortal}
+                className="px-4 py-2 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base flex items-center gap-2 disabled:opacity-50"
+              >
+                {openingPortal ? "Opening..." : <>Manage subscription <ExternalLink className="w-3.5 h-3.5" /></>}
               </button>
             )}
           </div>
+
+          {/* Available Plans */}
+          {!quota?.orgId && (
+            <>
+              <h3 className="text-body font-medium text-text-primary mb-4">
+                {subscription.subscribed ? "Change plan" : "Upgrade your plan"}
+              </h3>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {(["starter", "pro", "academic", "professional"] as PlanKey[]).map((planKey) => {
+                  const plan = STRIPE_PLANS[planKey];
+                  const isCurrent = subscription.plan === planKey;
+                  return (
+                    <div
+                      key={planKey}
+                      className={`rounded-lg border p-4 transition-base ${
+                        isCurrent 
+                          ? "border-accent bg-accent/5" 
+                          : "border-border-subtle bg-bg-elevated hover:border-border-default"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <p className="text-body font-medium text-text-primary">{plan.name}</p>
+                        {isCurrent && (
+                          <span className="text-micro bg-accent text-text-inverse px-2 py-0.5 rounded">Current</span>
+                        )}
+                      </div>
+                      <p className="text-h4 font-medium text-text-primary mb-1">
+                        ${plan.price}<span className="text-body-sm text-text-muted font-normal">/mo</span>
+                      </p>
+                      <p className="text-micro text-text-muted mb-3">
+                        {plan.dailyTokens ? `${(plan.dailyTokens / 1000).toFixed(0)}K tokens/day` : "Custom"}
+                      </p>
+                      <ul className="text-micro text-text-secondary space-y-1 mb-4">
+                        {plan.features.slice(0, 3).map((f, i) => (
+                          <li key={i}>• {f}</li>
+                        ))}
+                      </ul>
+                      {!isCurrent && (
+                        <button
+                          onClick={() => handleCheckout(planKey)}
+                          disabled={checkingOut === planKey}
+                          className="w-full py-2 bg-accent text-text-inverse rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base disabled:opacity-50"
+                        >
+                          {checkingOut === planKey ? "Loading..." : "Subscribe"}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </section>
 
         <div className="flex gap-3">

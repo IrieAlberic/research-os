@@ -38,7 +38,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (searchParams.get("new") === "1") setShowNewProject(true);
-  }, [searchParams]);
+    if (searchParams.get("subscription") === "success") {
+      toast({ title: "Subscription activated!", description: "Your plan is now active. Enjoy ResearchOS!" });
+    }
+  }, [searchParams, toast]);
 
   useEffect(() => {
     if (!user) return;
