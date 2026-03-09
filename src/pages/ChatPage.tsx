@@ -5,6 +5,7 @@ import { Plus, FolderOpen, X, Download, Trash2, MessageSquare, Play, Upload, Ext
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
+import { SEOHead } from "@/components/SEOHead";
 import { useChat } from "@/hooks/useChat";
 import { ChatMessageItem, TypingIndicator } from "@/components/chat/ChatMessageItem";
 import { ChatComposer } from "@/components/chat/ChatComposer";
