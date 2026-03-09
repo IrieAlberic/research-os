@@ -172,7 +172,7 @@ const faqItems = [
 const institutions = ["École Centrale Casablanca", "MIT CSAIL", "INSA Lyon", "University of Cape Town", "IIT Delhi"];
 
 export default function Landing() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pricingTab, setPricingTab] = useState<"individual" | "organization">("individual");
@@ -202,10 +202,10 @@ export default function Landing() {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-8">
-          <a href="#agents" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">Features</a>
-          <a href="#pipeline" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">Agents</a>
-          <a href="#pricing" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">Pricing</a>
-          <a href="#faq" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">FAQ</a>
+          <a href="#agents" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.features")}</a>
+          <a href="#pipeline" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.agents")}</a>
+          <a href="#pricing" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.pricing")}</a>
+          <a href="#faq" className="text-[14px] text-text-muted hover:text-text-primary transition-colors duration-150">{t("landing.nav.faq")}</a>
         </div>
 
         <div className="hidden md:flex items-center gap-4">
@@ -240,10 +240,10 @@ export default function Landing() {
       {/* Mobile menu overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-[99] bg-bg-base pt-14 px-6 flex flex-col gap-6 md:hidden">
-          <a href="#agents" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Features</a>
-          <a href="#pipeline" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Agents</a>
-          <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">Pricing</a>
-          <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">FAQ</a>
+          <a href="#agents" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("landing.nav.features")}</a>
+          <a href="#pipeline" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("landing.nav.agents")}</a>
+          <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("landing.nav.pricing")}</a>
+          <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-[16px] text-text-primary py-3 border-b border-border-subtle">{t("landing.nav.faq")}</a>
           <div className="mt-4 flex flex-col gap-3">
             <div className="flex items-center justify-center gap-1 border border-border-subtle rounded-md p-0.5 mb-2">
               {(["en", "fr", "ar"] as const).map((lang) => (
@@ -278,29 +278,29 @@ export default function Landing() {
             {/* Left */}
             <div>
               <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-6" style={{ animation: "fade-up 0.5s ease-out forwards" }}>
-                AGENTIC RESEARCH PLATFORM
+                {t("landing.hero.tagline")}
               </p>
               <h1 className="mb-6">
                 <span className="block font-display text-[clamp(42px,6vw,68px)] leading-[1.05] tracking-[-0.03em] text-text-secondary italic" style={{ animation: "fade-up 0.6s ease-out forwards" }}>
-                  Research at the
+                  {t("landing.hero.headline").split('.')[0]}.
                 </span>
                 <span className="block font-display text-[clamp(42px,6vw,68px)] leading-[1.05] tracking-[-0.03em] text-text-primary" style={{ animation: "fade-up 0.6s ease-out 200ms forwards", opacity: 0 }}>
-                  speed of thought.
+                  {t("landing.hero.headline").split('.').slice(1).join('.')}
                 </span>
               </h1>
               <p className="text-[17px] text-text-secondary leading-[1.65] max-w-[460px] mb-8" style={{ animation: "fade-up 0.6s ease-out 400ms forwards", opacity: 0 }}>
-                Six autonomous AI agents that handle your entire academic workflow — from literature discovery to peer-reviewed publication. Built for researchers who want to think, not administrate.
+                {t("landing.hero.subheadline")}
               </p>
               <div className="flex flex-wrap items-center gap-3 mb-4" style={{ animation: "fade-up 0.6s ease-out 600ms forwards", opacity: 0 }}>
                 <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse h-11 px-5 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
-                  Start for free <ArrowRight size={14} />
+                  {t("landing.hero.getStartedFree")} <ArrowRight size={14} />
                 </Link>
                 <a href="#demo" className="inline-flex items-center gap-2 text-[13px] text-text-muted hover:text-text-primary h-11 px-4 rounded-md border border-border-subtle hover:border-border-default transition-all duration-150">
-                  See how it works
+                  {t("landing.howItWorks.tryDemo")}
                 </a>
               </div>
               <p className="text-[12px] text-text-muted" style={{ animation: "fade-up 0.6s ease-out 700ms forwards", opacity: 0 }}>
-                Free plan includes 20,000 tokens/day. No credit card required.
+                {t("landing.hero.noCard")}
               </p>
             </div>
 
@@ -349,7 +349,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto">
           <SectionReveal className="mb-16 max-w-[640px]">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">THE AGENTS</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Your autonomous research team.</h2>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">{t("landing.features.title")}</h2>
             <p className="text-[16px] text-text-secondary">Six specialized agents. Each is an expert. Together, they cover the entire research lifecycle—from first query to final submission.</p>
           </SectionReveal>
 
@@ -485,7 +485,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal className="text-center mb-10">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">PRICING</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">Start free. Scale when you're ready.</h2>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em] mb-3">{t("landing.pricing.title")}</h2>
             <p className="text-[16px] text-text-secondary max-w-[520px] mx-auto mb-8">All plans include all six agents, unlimited projects, and full pipeline automation.</p>
 
             {/* Toggle */}
@@ -493,11 +493,11 @@ export default function Landing() {
               <button
                 onClick={() => setPricingTab("individual")}
                 className={`px-4 py-1.5 rounded text-[13px] font-medium transition-colors ${pricingTab === "individual" ? "bg-bg-elevated text-text-primary" : "text-text-muted hover:text-text-secondary"}`}
-              >Individual</button>
+              >{t("landing.pricing.individual")}</button>
               <button
                 onClick={() => setPricingTab("organization")}
                 className={`px-4 py-1.5 rounded text-[13px] font-medium transition-colors ${pricingTab === "organization" ? "bg-bg-elevated text-text-primary" : "text-text-muted hover:text-text-secondary"}`}
-              >Organization</button>
+              >{t("landing.pricing.organization")}</button>
             </div>
           </SectionReveal>
 
@@ -573,7 +573,7 @@ export default function Landing() {
         <div className="max-w-[680px] mx-auto">
           <SectionReveal className="text-center mb-12">
             <p className="text-[11px] uppercase tracking-[0.12em] text-text-muted mb-3">FAQ</p>
-            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em]">Common questions.</h2>
+            <h2 className="font-display text-[clamp(32px,4vw,40px)] text-text-primary leading-[1.15] tracking-[-0.02em]">{t("landing.faq.title")}</h2>
           </SectionReveal>
 
           <div>
@@ -613,7 +613,7 @@ export default function Landing() {
             <Link to="/login" className="inline-flex items-center h-12 px-5 text-[13px] text-text-muted border border-border-subtle rounded-md hover:text-text-primary hover:border-border-default transition-all duration-150">Sign in</Link>
           </div>
           <p className="text-[12px] text-text-muted">
-            No credit card required · Free plan available
+            {t("landing.hero.noCard")}
           </p>
         </SectionReveal>
       </section>
@@ -655,7 +655,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="border-t border-border-subtle pt-6">
-            <p className="text-[12px] text-text-muted">&copy; {new Date().getFullYear()} ResearchOS. All rights reserved.</p>
+            <p className="text-[12px] text-text-muted">&copy; {new Date().getFullYear()} ResearchOS. {t("landing.footer.allRights")}</p>
           </div>
         </div>
       </footer>

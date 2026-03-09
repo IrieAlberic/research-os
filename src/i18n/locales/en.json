@@ -278,5 +278,66 @@
     "pdfOnly": "Only PDF files accepted",
     "processingFailed": "Processing failed",
     "failed": "Upload failed"
+  },
+  "landing": {
+    "hero": {
+      "tagline": "AGENTIC RESEARCH PLATFORM",
+      "headline": "Research at the speed of thought.",
+      "subheadline": "Six autonomous AI agents that handle your entire academic workflow — from literature discovery to publication-ready output. Built for researchers who want to think, not administrate.",
+      "getStartedFree": "Get started free",
+      "noCard": "No credit card required · Free plan available",
+      "agentsAvailable": "Alberic, Irie, Foster, Bi, Tra, Nova available"
+    },
+    "nav": {
+      "features": "Features",
+      "agents": "Agents",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1Title": "Start with a research question.",
+      "step1Desc": "Open a new project, enter your topic and research question. That's all you need.",
+      "step2Title": "Watch the agents run automatically.",
+      "step2Desc": "Alberic → Irie → Foster → Bi → Tra → Nova execute in sequence. Each agent produces a specific deliverable.",
+      "step3Title": "Get a complete publication package.",
+      "step3Desc": "Nova assembles your complete publication package — cover letter, LaTeX export, and submission checklist included.",
+      "tryDemo": "Try interactive demo"
+    },
+    "features": {
+      "title": "Your autonomous research team.",
+      "literatureDiscovery": "Literature Discovery",
+      "synthesis": "Synthesis & Gap Analysis",
+      "methodology": "Methodology & Code",
+      "writing": "Academic Writing",
+      "tracking": "Submission Tracking",
+      "assembly": "Publication Assembly"
+    },
+    "pricing": {
+      "title": "Simple, research-aligned pricing.",
+      "subtitle": "Every plan includes all 6 agents. Only token usage differs.",
+      "individual": "Individual",
+      "organization": "Organization",
+      "perMonth": "/month",
+      "tokensPerDay": "tokens/day",
+      "tokensPerUser": "tokens per user per day",
+      "free": "Free",
+      "starter": "Starter",
+      "pro": "Pro",
+      "academic": "Academic",
+      "professional": "Professional",
+      "enterprise": "Enterprise",
+      "custom": "Custom"
+    },
+    "faq": {
+      "title": "Questions? Answers."
+    },
+    "testimonials": {
+      "title": "Built for researchers like you."
+    },
+    "footer": {
+      "allRights": "All rights reserved.",
+      "backToHome": "← Back to Home"
+    }
   }
 }
