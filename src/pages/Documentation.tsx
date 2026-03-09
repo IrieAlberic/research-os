@@ -42,9 +42,9 @@ const agentGuides = [
       "Filters by date range, venue, minimum citations, and open access",
     ],
     tips: [
-      "Use specific research questions, not broad topics — "differential privacy in federated learning for medical imaging" works better than "privacy"",
+      'Use specific research questions, not broad topics \u2014 "differential privacy in federated learning for medical imaging" works better than "privacy"',
       "The min_citations filter removes noise from low-impact papers",
-      "Check the "key authors" list to discover researchers you should be citing",
+      'Check the "key authors" list to discover researchers you should be citing',
     ],
   },
   {
