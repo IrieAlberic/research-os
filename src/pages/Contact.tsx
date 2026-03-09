@@ -210,12 +210,9 @@ export default function Contact() {
 
               {/* Social */}
               <div>
-                <h2 className="text-[20px] font-medium text-text-primary mb-4">Follow Us</h2>
+              <h2 className="text-[20px] font-medium text-text-primary mb-4">Follow Us</h2>
                 <div className="flex items-center gap-3">
-                  <a href="https://twitter.com/researchos" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-bg-surface border border-border-subtle flex items-center justify-center text-text-muted hover:text-accent hover:border-accent/50 transition-colors">
-                    <Twitter className="w-5 h-5" />
-                  </a>
-                  <a href="https://linkedin.com/company/researchos" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-bg-surface border border-border-subtle flex items-center justify-center text-text-muted hover:text-accent hover:border-accent/50 transition-colors">
+                  <a href="https://www.linkedin.com/in/bi-iri%C3%A9-alb%C3%A9ric-tra/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-bg-surface border border-border-subtle flex items-center justify-center text-text-muted hover:text-accent hover:border-accent/50 transition-colors">
                     <Linkedin className="w-5 h-5" />
                   </a>
                 </div>
