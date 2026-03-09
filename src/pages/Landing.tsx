@@ -613,7 +613,7 @@ export default function Landing() {
             <Link to="/login" className="inline-flex items-center h-12 px-5 text-[13px] text-text-muted border border-border-subtle rounded-md hover:text-text-primary hover:border-border-default transition-all duration-150">Sign in</Link>
           </div>
           <p className="text-[12px] text-text-muted">
-            No credit card required · Free plan available
+            {t("landing.hero.noCard")}
           </p>
         </SectionReveal>
       </section>
