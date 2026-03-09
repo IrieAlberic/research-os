@@ -655,7 +655,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="border-t border-border-subtle pt-6">
-            <p className="text-[12px] text-text-muted">&copy; {new Date().getFullYear()} ResearchOS. All rights reserved.</p>
+            <p className="text-[12px] text-text-muted">&copy; {new Date().getFullYear()} ResearchOS. {t("landing.footer.allRights")}</p>
           </div>
         </div>
       </footer>
