@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AGENTS } from "@/lib/agentConfig";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
 
 export interface ChatMessage {
   id: string;
@@ -39,6 +40,7 @@ const ALL_AGENT_DB_TYPES = AGENTS.map((a) => a.dbType);
 
 export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions) {
   const { user } = useAuth();
+  const { recordUsage } = useUsageTracking();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -130,6 +132,7 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
   const sendMessage = useCallback(async (content: string) => {
     if (!user || !content.trim()) return;
     setIsStreaming(true);
+    const requestStartTime = Date.now();
 
     try {
       const convId = await ensureConversation();
@@ -233,6 +236,18 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
       if (savedAgent) {
         setMessages((prev) => prev.map((m) => (m.id === placeholderId ? (savedAgent as ChatMessage) : m)));
       }
+
+      // Record token usage for this chat exchange
+      const durationSec = Math.round((Date.now() - requestStartTime) / 1000);
+      const inputText = historyMsgs.map((m) => m.content).join(" ");
+      await recordUsage(
+        projectId || convId,
+        respondingAgent,
+        inputText,
+        fullContent,
+        durationSec,
+        "success"
+      );
     } catch (e: any) {
       if (e.name !== "AbortError") {
         console.error("Chat error:", e);

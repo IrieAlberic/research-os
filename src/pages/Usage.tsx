@@ -6,14 +6,20 @@ import { useUsageTracking, USER_PLAN_QUOTAS } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, ReferenceLine } from "recharts";
 import { useNavigate } from "react-router-dom";
+import { AGENTS, ORCHESTRATOR, agentByDbType } from "@/lib/agentConfig";
 
-const AGENT_COLORS: Record<string, string> = {
-  scout: "#5B5BD6",
-  synthesizer: "#00B4A0",
-  methodcoach: "#F59E0B",
-  writer: "#22C55E",
-  tracker: "#8888A8",
-};
+// Build color + label maps from central config
+const AGENT_COLORS: Record<string, string> = Object.fromEntries(
+  AGENTS.map((a) => [a.dbType, a.color])
+);
+AGENT_COLORS.orchestrator = ORCHESTRATOR.color;
+AGENT_COLORS.chat = "hsl(240, 60%, 60%)";
+
+const AGENT_DISPLAY: Record<string, string> = Object.fromEntries(
+  AGENTS.map((a) => [a.dbType, a.name])
+);
+AGENT_DISPLAY.orchestrator = ORCHESTRATOR.name;
+AGENT_DISPLAY.chat = "Chat";
 
 export default function UsagePage() {
   const { user } = useAuth();
@@ -190,7 +196,7 @@ export default function UsagePage() {
                   agentBreakdown.map((a) => (
                     <div key={a.agent} className="space-y-1">
                       <div className="flex justify-between text-body-sm">
-                        <span className="text-text-primary capitalize">{a.agent}</span>
+                        <span className="text-text-primary">{AGENT_DISPLAY[a.agent] || a.agent}</span>
                         <span className="text-text-muted">{formatTokens(a.tokens)} ({a.pct}%)</span>
                       </div>
                       <div className="w-full h-2 bg-bg-overlay rounded-full overflow-hidden">
@@ -262,9 +268,10 @@ export default function UsagePage() {
             <div className="flex items-center gap-3">
               <select value={filterAgent} onChange={(e) => { setFilterAgent(e.target.value); setPage(0); }} className={inputClass}>
                 <option value="all">All agents</option>
-                {["scout", "synthesizer", "methodcoach", "writer", "tracker"].map((a) => (
-                  <option key={a} value={a} className="capitalize">{a}</option>
+                {AGENTS.map((a) => (
+                  <option key={a.dbType} value={a.dbType}>{a.name}</option>
                 ))}
+                <option value="orchestrator">{ORCHESTRATOR.name}</option>
               </select>
               <button onClick={exportCsv} className="h-9 px-4 border border-border-default rounded-md text-body-sm text-text-secondary hover:bg-bg-overlay transition-base">
                 Export CSV
@@ -290,7 +297,15 @@ export default function UsagePage() {
                     <td className="px-5 py-3 text-text-secondary">
                       {new Date(l.created_at).toLocaleString()}
                     </td>
-                    <td className="px-5 py-3 text-text-primary capitalize">{l.agent_type}</td>
+                    <td className="px-5 py-3 text-text-primary">
+                      <span className="flex items-center gap-1.5">
+                        <span
+                          className="w-2 h-2 rounded-full inline-block shrink-0"
+                          style={{ backgroundColor: AGENT_COLORS[l.agent_type] || "#888" }}
+                        />
+                        {AGENT_DISPLAY[l.agent_type] || l.agent_type}
+                      </span>
+                    </td>
                     <td className="px-5 py-3 text-text-primary font-mono">{l.total_tokens}</td>
                     <td className="px-5 py-3 text-text-secondary font-mono">${Number(l.estimated_cost_usd).toFixed(4)}</td>
                     <td className="px-5 py-3 text-text-secondary">{l.duration_seconds}s</td>
