@@ -91,7 +91,7 @@ export default function LandingDemo() {
           disabled={isRunning || !topic.trim()}
           className="h-12 px-5 bg-accent text-text-inverse rounded-md text-[13px] font-medium flex items-center gap-2 hover:bg-accent-hover transition-colors disabled:opacity-50"
         >
-          {isRunning ? <Loader2 size={14} className="animate-spin" /> : <>Run Scout <ArrowRight size={14} /></>}
+          {isRunning ? <Loader2 size={14} className="animate-spin" /> : <>Run Alberic <ArrowRight size={14} /></>}
         </button>
       </div>
 
