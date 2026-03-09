@@ -236,6 +236,18 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
       if (savedAgent) {
         setMessages((prev) => prev.map((m) => (m.id === placeholderId ? (savedAgent as ChatMessage) : m)));
       }
+
+      // Record token usage for this chat exchange
+      const durationSec = Math.round((Date.now() - requestStartTime) / 1000);
+      const inputText = historyMsgs.map((m) => m.content).join(" ");
+      await recordUsage(
+        projectId || convId,
+        respondingAgent,
+        inputText,
+        fullContent,
+        durationSec,
+        "success"
+      );
     } catch (e: any) {
       if (e.name !== "AbortError") {
         console.error("Chat error:", e);
