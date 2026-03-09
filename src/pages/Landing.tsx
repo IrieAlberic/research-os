@@ -172,6 +172,7 @@ const faqItems = [
 const institutions = ["École Centrale Casablanca", "MIT CSAIL", "INSA Lyon", "University of Cape Town", "IIT Delhi"];
 
 export default function Landing() {
+  const { i18n } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pricingTab, setPricingTab] = useState<"individual" | "organization">("individual");
