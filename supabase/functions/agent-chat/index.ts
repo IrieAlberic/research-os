@@ -43,10 +43,9 @@ serve(async (req) => {
     let orgId: string | null = null;
     if (authHeader?.startsWith("Bearer ")) {
       const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: authHeader } } });
-      const token = authHeader.replace("Bearer ", "");
-      const { data } = await supabase.auth.getClaims(token);
-      if (data?.claims?.sub) {
-        userId = data.claims.sub;
+      const { data: { user: authUser } } = await supabase.auth.getUser();
+      if (authUser?.id) {
+        userId = authUser.id;
         const { data: quota } = await supabase.rpc("get_user_quota", { p_user_id: userId });
         if (quota?.[0]?.org_id) orgId = quota[0].org_id;
         if (quota?.[0] && quota[0].used_today >= quota[0].daily_quota) {
