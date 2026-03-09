@@ -29,7 +29,7 @@ export interface AgentState {
   thoughts: string[];
 }
 
-const AGENT_NAMES = ["scout", "synthesizer", "methodcoach", "writer", "tracker"] as const;
+const AGENT_NAMES = ["scout", "synthesizer", "methodcoach", "writer", "tracker", "nova"] as const;
 const AGENT_LABELS: Record<string, string> = {
   scout: "Scout",
   synthesizer: "Synthesizer",
