@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, KeyboardEvent } from "react";
+import { useState, useRef, useCallback, KeyboardEvent, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowUp } from "lucide-react";
 import { AgentMentionMenu, AgentMentionToolbar } from "./AgentMentionMenu";
@@ -24,6 +24,27 @@ export function ChatComposer({ onSend, disabled }: ChatComposerProps) {
   const [mentionFilter, setMentionFilter] = useState("");
   const [mentionIndex, setMentionIndex] = useState(0);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Listen for external mention insertion (from agent panel clicks)
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const agentName = (e as CustomEvent<string>).detail;
+      const mention = `@${agentName} `;
+      setValue((prev) => {
+        const newVal = prev.startsWith(mention) ? prev : mention + prev;
+        return newVal;
+      });
+      setTimeout(() => {
+        const ta = textareaRef.current;
+        if (ta) {
+          ta.focus();
+          ta.setSelectionRange(mention.length, mention.length);
+        }
+      }, 0);
+    };
+    window.addEventListener("insert-mention", handler);
+    return () => window.removeEventListener("insert-mention", handler);
+  }, []);
 
   const getMentioned = (text: string): string[] => {
     const mentions: string[] = [];
