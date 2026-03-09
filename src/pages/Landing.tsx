@@ -11,7 +11,7 @@ import SectionReveal from "@/components/landing/SectionReveal";
 /* ─── Agent data ─── */
 const agentDetails = [
   {
-    num: "01", name: "Scout", icon: Search,
+    num: "01", name: "Alberic", role: "Literature Discovery", icon: Search,
     desc: "Searches ArXiv, Semantic Scholar, PubMed, and CrossRef simultaneously. Ranks papers by semantic relevance to your research question, not just keywords. Surfaces key authors, citation networks, and emerging subtopics you wouldn't find manually.",
     tags: ["Literature discovery", "Citation analysis", "Author mapping"],
     capabilities: ["Queries 4 academic databases in parallel", "Semantic relevance ranking, not keyword matching", "Identifies citation networks & emerging subtopics"],
@@ -28,7 +28,7 @@ Kaissis et al., 2021          █████████     84%
 Yang et al., 2019             ████████      79%`,
   },
   {
-    num: "02", name: "Synthesizer", icon: GitMerge,
+    num: "02", name: "Irie", role: "Synthesis & Gap Analysis", icon: GitMerge,
     desc: "Reads your entire paper set and produces a structured literature review with thematic sections, identified research gaps ranked by impact and feasibility, and a recommended research angle no one has fully explored.",
     tags: ["Literature review", "Gap analysis", "Synthesis"],
     capabilities: ["Structured thematic literature review", "Research gaps ranked by impact & feasibility", "Recommended unexplored research angles"],
@@ -48,7 +48,7 @@ Differential privacy in heterogeneous
 multi-modal hospital federations`,
   },
   {
-    num: "03", name: "MethodCoach", icon: FlaskConical,
+    num: "03", name: "Foster", role: "Methodology & Code", icon: FlaskConical,
     desc: "Recommends the optimal experimental design for your research question, generates a complete Python analysis pipeline, computes sample size requirements, and flags common methodological errors before you make them.",
     tags: ["Experimental design", "Statistical analysis", "Code generation"],
     capabilities: ["Optimal experimental design recommendation", "Complete Python analysis pipeline", "Sample size computation & error detection"],
@@ -70,7 +70,7 @@ model, optimizer, data_loader = (
 )`,
   },
   {
-    num: "04", name: "Writer", icon: FileText,
+    num: "04", name: "Bi", role: "Academic Writing", icon: FileText,
     desc: "Drafts publication-ready sections in the exact register and format of your target journal. Understands the difference between NeurIPS and Nature Medicine. Generates suggested citations and flags structural weaknesses.",
     tags: ["Academic writing", "Journal formatting", "Section drafting"],
     capabilities: ["Journal-specific formatting & register", "Auto-generated citation suggestions", "Structural weakness detection"],
@@ -89,7 +89,7 @@ render data centralization...
                               ██ Venue fit  91%`,
   },
   {
-    num: "05", name: "Tracker", icon: ClipboardList,
+    num: "05", name: "Tra", role: "Submission Tracking", icon: ClipboardList,
     desc: "Manages your entire submission pipeline across journals and conferences. When reviewers respond, it drafts diplomatic, thorough responses that address every concern. Tracks deadlines and submission history.",
     tags: ["Submission management", "Reviewer responses", "Pipeline tracking"],
     capabilities: ["Multi-journal submission tracking", "Diplomatic reviewer response drafting", "Deadline management & history"],
@@ -108,11 +108,11 @@ sample size justification, we have added..."`,
 ];
 
 const pipelineSteps = [
-  { name: "Scout", icon: Search, stat: "10 papers ranked" },
-  { name: "Synthesizer", icon: GitMerge, stat: "3 gaps found" },
-  { name: "MethodCoach", icon: FlaskConical, stat: "Python pipeline" },
-  { name: "Writer", icon: FileText, stat: "847 words" },
-  { name: "Tracker", icon: ClipboardList, stat: "Submission tracked" },
+  { name: "Alberic", role: "Literature Discovery", icon: Search, stat: "10 papers ranked" },
+  { name: "Irie", role: "Synthesis & Gap Analysis", icon: GitMerge, stat: "3 gaps found" },
+  { name: "Foster", role: "Methodology & Code", icon: FlaskConical, stat: "Python pipeline" },
+  { name: "Bi", role: "Academic Writing", icon: FileText, stat: "847 words" },
+  { name: "Tra", role: "Submission Tracking", icon: ClipboardList, stat: "Submission tracked" },
 ];
 
 const individualPlans = [
