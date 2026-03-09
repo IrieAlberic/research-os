@@ -252,7 +252,7 @@ export default function Landing() {
                 </span>
               </h1>
               <p className="text-[17px] text-text-secondary leading-[1.65] max-w-[460px] mb-8" style={{ animation: "fade-up 0.6s ease-out 400ms forwards", opacity: 0 }}>
-                Five autonomous AI agents that handle your entire academic workflow — from literature discovery to peer-reviewed publication. Built for researchers who want to think, not administrate.
+                Six autonomous AI agents that handle your entire academic workflow — from literature discovery to peer-reviewed publication. Built for researchers who want to think, not administrate.
               </p>
               <div className="flex flex-wrap items-center gap-3 mb-4" style={{ animation: "fade-up 0.6s ease-out 600ms forwards", opacity: 0 }}>
                 <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse h-11 px-5 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
