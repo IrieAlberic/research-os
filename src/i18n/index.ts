@@ -18,4 +18,9 @@ i18n
     },
   });
 
+// Make i18n accessible globally for language switcher
+if (typeof window !== 'undefined') {
+  (window as any).__i18n = i18n;
+}
+
 export default i18n;
