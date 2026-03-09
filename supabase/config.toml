@@ -32,3 +32,12 @@ verify_jwt = false
 
 [functions.customer-portal]
 verify_jwt = false
+
+[functions.manage-api-keys]
+verify_jwt = false
+
+[functions.api-gateway]
+verify_jwt = false
+
+[functions.integrations]
+verify_jwt = false

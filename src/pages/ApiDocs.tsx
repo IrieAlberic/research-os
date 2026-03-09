@@ -111,15 +111,22 @@ export default function ApiDocs() {
         <div className="flex-1 overflow-y-auto p-10">
           <div className="max-w-4xl">
             <h1 className="text-h2 font-medium text-text-primary mb-2">ResearchOS API Documentation</h1>
-            <p className="text-body text-text-secondary mb-8">
+            <p className="text-body text-text-secondary mb-4">
               REST API for programmatic access to ResearchOS. All requests require authentication via API key.
             </p>
+            <div className="bg-bg-elevated border border-border-subtle rounded-lg p-4 mb-8">
+              <p className="text-micro uppercase tracking-label text-text-muted mb-2">Base URL</p>
+              <code className="text-body-sm font-mono text-accent">
+                {`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/api-gateway`}
+              </code>
+            </div>
 
             {/* Authentication */}
             <section className="mb-12">
               <h2 className="text-h4 font-medium text-text-primary mb-4">Authentication</h2>
               <p className="text-body text-text-secondary mb-4">
-                All API requests must include your API key in the Authorization header:
+                All API requests must include your API key in the Authorization header. 
+                Generate an API key in <a href="/settings" className="text-accent hover:text-accent-hover">Settings → API Access</a>.
               </p>
               <div className="bg-bg-elevated border border-border-subtle rounded-lg p-4 relative group">
                 <button

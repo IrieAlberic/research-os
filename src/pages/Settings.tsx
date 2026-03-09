@@ -7,7 +7,23 @@ import { useToast } from "@/hooks/use-toast";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { STRIPE_PLANS, type PlanKey } from "@/lib/stripePlans";
-import { CreditCard, ExternalLink } from "lucide-react";
+import { CreditCard, ExternalLink, Key, Copy, Check, RefreshCw, Trash2, Plus, Link2, Unlink, Download, Upload } from "lucide-react";
+
+interface ApiKeyInfo {
+  id: string;
+  name: string;
+  key_prefix: string;
+  created_at: string;
+  last_used_at: string | null;
+}
+
+interface IntegrationInfo {
+  id: string;
+  name: string;
+  desc: string;
+  connected: boolean;
+  syncing: boolean;
+}
 
 export default function SettingsPage() {
   const { user, signOut, subscription, checkSubscription } = useAuth();
@@ -20,6 +36,22 @@ export default function SettingsPage() {
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [checkingOut, setCheckingOut] = useState<string | null>(null);
   const [openingPortal, setOpeningPortal] = useState(false);
+
+  // API Keys state
+  const [apiKeys, setApiKeys] = useState<ApiKeyInfo[]>([]);
+  const [loadingKeys, setLoadingKeys] = useState(false);
+  const [creatingKey, setCreatingKey] = useState(false);
+  const [newKeyName, setNewKeyName] = useState("");
+  const [revealedKey, setRevealedKey] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState(false);
+
+  // Integrations state
+  const [integrations, setIntegrations] = useState<IntegrationInfo[]>([
+    { id: "zotero", name: "Zotero", desc: "Import your Zotero library", connected: false, syncing: false },
+    { id: "overleaf", name: "Overleaf", desc: "Export directly to Overleaf", connected: false, syncing: false },
+    { id: "mendeley", name: "Mendeley", desc: "Import your Mendeley library", connected: false, syncing: false },
+    { id: "google_scholar", name: "Google Scholar", desc: "Coming soon", connected: false, syncing: false },
+  ]);
 
   // Pipeline defaults (stored in localStorage for now)
   const [pipelineDefaults, setPipelineDefaults] = useState(() => {
@@ -84,6 +116,129 @@ export default function SettingsPage() {
       toast({ title: "Portal error", description: e.message, variant: "destructive" });
     } finally {
       setOpeningPortal(false);
+    }
+  };
+
+  // ─── API Keys ───
+  const loadApiKeys = async () => {
+    setLoadingKeys(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "list" },
+      });
+      if (error) throw error;
+      setApiKeys(data?.keys || []);
+    } catch (e: any) {
+      console.error("Failed to load API keys:", e);
+    } finally {
+      setLoadingKeys(false);
+    }
+  };
+
+  useEffect(() => {
+    if (user) loadApiKeys();
+  }, [user]);
+
+  const createApiKey = async () => {
+    setCreatingKey(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "create", name: newKeyName || "Default API Key" },
+      });
+      if (error) throw error;
+      setRevealedKey(data.fullKey);
+      setNewKeyName("");
+      toast({ title: "API key created", description: "Copy it now — it won't be shown again." });
+      loadApiKeys();
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    } finally {
+      setCreatingKey(false);
+    }
+  };
+
+  const deleteApiKey = async (keyId: string) => {
+    try {
+      const { error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "delete", keyId },
+      });
+      if (error) throw error;
+      toast({ title: "API key revoked" });
+      loadApiKeys();
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const regenerateApiKey = async (keyId: string) => {
+    try {
+      const { data, error } = await supabase.functions.invoke("manage-api-keys", {
+        body: { action: "regenerate", keyId },
+      });
+      if (error) throw error;
+      setRevealedKey(data.fullKey);
+      toast({ title: "API key regenerated", description: "Copy the new key — it won't be shown again." });
+      loadApiKeys();
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(true);
+    toast({ title: "Copied to clipboard" });
+    setTimeout(() => setCopiedKey(false), 2000);
+  };
+
+  // ─── Integrations ───
+  const handleConnect = async (integrationId: string) => {
+    if (integrationId === "google_scholar") return;
+    try {
+      const { data, error } = await supabase.functions.invoke("integrations", {
+        body: { action: "connect", integration: integrationId },
+      });
+      if (error) throw error;
+      setIntegrations(prev => prev.map(i => 
+        i.id === integrationId ? { ...i, connected: true } : i
+      ));
+      toast({ title: `${data.message}`, description: data.instructions });
+    } catch (e: any) {
+      toast({ title: "Connection error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const handleDisconnect = async (integrationId: string) => {
+    try {
+      const { error } = await supabase.functions.invoke("integrations", {
+        body: { action: "disconnect", integration: integrationId },
+      });
+      if (error) throw error;
+      setIntegrations(prev => prev.map(i => 
+        i.id === integrationId ? { ...i, connected: false } : i
+      ));
+      toast({ title: "Integration disconnected" });
+    } catch (e: any) {
+      toast({ title: "Error", description: e.message, variant: "destructive" });
+    }
+  };
+
+  const handleSync = async (integrationId: string) => {
+    setIntegrations(prev => prev.map(i => 
+      i.id === integrationId ? { ...i, syncing: true } : i
+    ));
+    try {
+      const { data, error } = await supabase.functions.invoke("integrations", {
+        body: { action: "sync", integration: integrationId },
+      });
+      if (error) throw error;
+      toast({ title: "Sync complete", description: data.message });
+    } catch (e: any) {
+      toast({ title: "Sync error", description: e.message, variant: "destructive" });
+    } finally {
+      setIntegrations(prev => prev.map(i => 
+        i.id === integrationId ? { ...i, syncing: false } : i
+      ));
     }
   };
 
@@ -239,26 +394,61 @@ export default function SettingsPage() {
           <h2 className="text-body-lg font-medium text-text-primary mb-1">Integrations</h2>
           <p className="text-micro text-text-muted mb-6">Connect third-party tools to enhance your research workflow.</p>
           <div className="space-y-3">
-            {[
-              { name: "Zotero", desc: "Import your Zotero library" },
-              { name: "Overleaf", desc: "Export directly to Overleaf" },
-              { name: "Mendeley", desc: "Import your Mendeley library" },
-              { name: "Google Scholar", desc: "Coming soon" },
-            ].map((integration) => (
+            {integrations.map((integration) => (
               <div
-                key={integration.name}
-                className="flex items-center justify-between bg-bg-elevated border border-border-subtle rounded-lg p-4"
+                key={integration.id}
+                className={`flex items-center justify-between rounded-lg p-4 transition-base ${
+                  integration.connected
+                    ? "bg-accent/5 border border-accent/20"
+                    : "bg-bg-elevated border border-border-subtle"
+                }`}
               >
-                <div>
-                  <p className="text-body-sm font-medium text-text-primary">{integration.name}</p>
-                  <p className="text-micro text-text-muted">{integration.desc}</p>
+                <div className="flex items-center gap-3">
+                  {integration.connected ? (
+                    <Link2 className="w-4 h-4 text-accent" />
+                  ) : (
+                    <Unlink className="w-4 h-4 text-text-muted" />
+                  )}
+                  <div>
+                    <p className="text-body-sm font-medium text-text-primary">{integration.name}</p>
+                    <p className="text-micro text-text-muted">{integration.desc}</p>
+                  </div>
                 </div>
-                <button
-                  disabled={integration.name === "Google Scholar"}
-                  className="px-4 py-2 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {integration.name === "Google Scholar" ? "Coming soon" : "Connect"}
-                </button>
+                <div className="flex gap-2">
+                  {integration.connected && integration.id !== "overleaf" && (
+                    <button
+                      onClick={() => handleSync(integration.id)}
+                      disabled={integration.syncing}
+                      className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base flex items-center gap-1.5 disabled:opacity-50"
+                    >
+                      <Download className={`w-3.5 h-3.5 ${integration.syncing ? "animate-spin" : ""}`} />
+                      {integration.syncing ? "Syncing..." : "Sync"}
+                    </button>
+                  )}
+                  {integration.connected && integration.id === "overleaf" && (
+                    <button
+                      className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base flex items-center gap-1.5"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      Export
+                    </button>
+                  )}
+                  <button
+                    disabled={integration.id === "google_scholar"}
+                    onClick={() => integration.connected ? handleDisconnect(integration.id) : handleConnect(integration.id)}
+                    className={`px-4 py-2 rounded-md text-body-sm transition-base disabled:opacity-50 disabled:cursor-not-allowed ${
+                      integration.connected
+                        ? "border border-danger/30 text-danger hover:bg-danger/10"
+                        : "border border-border-default text-text-secondary hover:bg-bg-overlay"
+                    }`}
+                  >
+                    {integration.id === "google_scholar"
+                      ? "Coming soon"
+                      : integration.connected
+                      ? "Disconnect"
+                      : "Connect"}
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -269,28 +459,96 @@ export default function SettingsPage() {
         {/* API Access */}
         <section className="mb-10">
           <h2 className="text-body-lg font-medium text-text-primary mb-1">API Access</h2>
-          <p className="text-micro text-text-muted mb-6">Programmatic access to ResearchOS. Your API key provides full access to your account.</p>
-          <div className="bg-bg-elevated border border-border-subtle rounded-lg p-5 max-w-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <p className="text-body-sm font-medium text-text-primary">API Key</p>
-                <p className="text-micro text-text-muted">rso_live_••••••••••••••••</p>
-              </div>
-              <div className="flex gap-2">
-                <button className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
-                  Reveal
+          <p className="text-micro text-text-muted mb-6">
+            Programmatic access to ResearchOS. Base URL:{" "}
+            <code className="text-accent text-micro">
+              {`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/api-gateway`}
+            </code>
+          </p>
+
+          {/* Revealed key banner */}
+          {revealedKey && (
+            <div className="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6">
+              <p className="text-body-sm font-medium text-text-primary mb-2">⚠️ Copy your API key now — it won't be shown again</p>
+              <div className="flex items-center gap-2">
+                <code className="flex-1 text-micro font-mono bg-bg-surface px-3 py-2 rounded border border-border-subtle text-text-primary break-all">
+                  {revealedKey}
+                </code>
+                <button
+                  onClick={() => copyToClipboard(revealedKey)}
+                  className="px-3 py-2 bg-accent text-text-inverse rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base flex items-center gap-1.5"
+                >
+                  {copiedKey ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  {copiedKey ? "Copied" : "Copy"}
                 </button>
-                <button className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base">
-                  Copy
-                </button>
-                <button className="px-3 py-1.5 border border-border-default text-danger rounded-md text-body-sm hover:bg-danger/10 transition-base">
-                  Regenerate
+                <button
+                  onClick={() => setRevealedKey(null)}
+                  className="px-3 py-2 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base"
+                >
+                  Dismiss
                 </button>
               </div>
             </div>
-            <p className="text-micro text-text-muted">Created: Mar 8, 2026 · Last used: 2 hours ago</p>
+          )}
+
+          {/* API key list */}
+          <div className="space-y-3 mb-4">
+            {loadingKeys && <p className="text-micro text-text-muted">Loading API keys...</p>}
+            {!loadingKeys && apiKeys.length === 0 && (
+              <p className="text-micro text-text-muted">No API keys yet. Create one to get started.</p>
+            )}
+            {apiKeys.map((key) => (
+              <div key={key.id} className="bg-bg-elevated border border-border-subtle rounded-lg p-4 flex items-center justify-between">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Key className="w-4 h-4 text-text-muted" />
+                    <p className="text-body-sm font-medium text-text-primary">{key.name}</p>
+                  </div>
+                  <p className="text-micro font-mono text-text-muted mt-1">{key.key_prefix}</p>
+                  <p className="text-micro text-text-muted mt-1">
+                    Created: {new Date(key.created_at).toLocaleDateString()}
+                    {key.last_used_at && ` · Last used: ${new Date(key.last_used_at).toLocaleDateString()}`}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => regenerateApiKey(key.id)}
+                    className="px-3 py-1.5 border border-border-default text-text-secondary rounded-md text-body-sm hover:bg-bg-overlay transition-base flex items-center gap-1.5"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Regenerate
+                  </button>
+                  <button
+                    onClick={() => deleteApiKey(key.id)}
+                    className="px-3 py-1.5 border border-border-default text-danger rounded-md text-body-sm hover:bg-danger/10 transition-base flex items-center gap-1.5"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Revoke
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
-          <a href="/api/docs" className="inline-flex items-center gap-2 text-body-sm text-accent hover:text-accent-hover mt-4 transition-colors">
+
+          {/* Create new key */}
+          <div className="flex gap-2 mb-4">
+            <input
+              value={newKeyName}
+              onChange={(e) => setNewKeyName(e.target.value)}
+              placeholder="Key name (e.g., Production, CI/CD)"
+              className={inputClass + " max-w-xs"}
+            />
+            <button
+              onClick={createApiKey}
+              disabled={creatingKey}
+              className="px-4 py-2 bg-accent text-text-inverse rounded-md text-body-sm font-medium hover:bg-accent-hover transition-base flex items-center gap-1.5 disabled:opacity-50"
+            >
+              <Plus className="w-4 h-4" />
+              {creatingKey ? "Creating..." : "Create API Key"}
+            </button>
+          </div>
+
+          <a href="/api/docs" className="inline-flex items-center gap-2 text-body-sm text-accent hover:text-accent-hover transition-colors">
             View API documentation →
           </a>
         </section>
