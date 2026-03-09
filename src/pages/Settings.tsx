@@ -44,6 +44,49 @@ export default function SettingsPage() {
     checkQuota().then(setQuota);
   }, [user, checkQuota]);
 
+  // Handle subscription success/cancel from redirect
+  useEffect(() => {
+    const status = searchParams.get("subscription");
+    if (status === "canceled") {
+      toast({ title: "Checkout canceled", description: "You can subscribe anytime." });
+    }
+  }, [searchParams, toast]);
+
+  const handleCheckout = async (planKey: PlanKey) => {
+    const plan = STRIPE_PLANS[planKey];
+    if (!plan.priceId) return;
+
+    setCheckingOut(planKey);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-checkout", {
+        body: { priceId: plan.priceId },
+      });
+      if (error) throw error;
+      if (data?.url) {
+        window.open(data.url, "_blank");
+      }
+    } catch (e: any) {
+      toast({ title: "Checkout error", description: e.message, variant: "destructive" });
+    } finally {
+      setCheckingOut(null);
+    }
+  };
+
+  const handleManageSubscription = async () => {
+    setOpeningPortal(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("customer-portal");
+      if (error) throw error;
+      if (data?.url) {
+        window.open(data.url, "_blank");
+      }
+    } catch (e: any) {
+      toast({ title: "Portal error", description: e.message, variant: "destructive" });
+    } finally {
+      setOpeningPortal(false);
+    }
+  };
+
   const save = async () => {
     if (!profile || !user) return;
     setSaving(true);
