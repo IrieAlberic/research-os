@@ -132,6 +132,7 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
   const sendMessage = useCallback(async (content: string) => {
     if (!user || !content.trim()) return;
     setIsStreaming(true);
+    const requestStartTime = Date.now();
 
     try {
       const convId = await ensureConversation();
