@@ -157,9 +157,10 @@
       "@Alberic trouve des articles sur les architectures transformer publiés après 2022",
       "@Irie quels sont les principaux gaps de recherche en apprentissage fédéré ?",
       "@Foster conçois une expérience pour tester la confidentialité différentielle",
-      "@Bi rédige un résumé pour Nature Machine Intelligence, 200 mots"
+      "@Bi rédige un résumé pour Nature Machine Intelligence, 200 mots",
+      "@Nova assemble mon package de publication complet pour IEEE TMI"
     ],
-    "globalSubtitle": "Assistant global · Alberic, Irie, Foster, Bi, Tra disponibles",
+    "globalSubtitle": "Assistant global · Alberic, Irie, Foster, Bi, Tra, Nova disponibles",
     "projectSubtitle": "{{name}} · Contexte de projet actif"
   },
   "pipeline": {
