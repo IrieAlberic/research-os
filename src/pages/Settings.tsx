@@ -7,7 +7,23 @@ import { useToast } from "@/hooks/use-toast";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { STRIPE_PLANS, type PlanKey } from "@/lib/stripePlans";
-import { CreditCard, ExternalLink } from "lucide-react";
+import { CreditCard, ExternalLink, Key, Copy, Check, RefreshCw, Trash2, Plus, Link2, Unlink, Download, Upload } from "lucide-react";
+
+interface ApiKeyInfo {
+  id: string;
+  name: string;
+  key_prefix: string;
+  created_at: string;
+  last_used_at: string | null;
+}
+
+interface IntegrationInfo {
+  id: string;
+  name: string;
+  desc: string;
+  connected: boolean;
+  syncing: boolean;
+}
 
 export default function SettingsPage() {
   const { user, signOut, subscription, checkSubscription } = useAuth();
@@ -20,6 +36,22 @@ export default function SettingsPage() {
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [checkingOut, setCheckingOut] = useState<string | null>(null);
   const [openingPortal, setOpeningPortal] = useState(false);
+
+  // API Keys state
+  const [apiKeys, setApiKeys] = useState<ApiKeyInfo[]>([]);
+  const [loadingKeys, setLoadingKeys] = useState(false);
+  const [creatingKey, setCreatingKey] = useState(false);
+  const [newKeyName, setNewKeyName] = useState("");
+  const [revealedKey, setRevealedKey] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState(false);
+
+  // Integrations state
+  const [integrations, setIntegrations] = useState<IntegrationInfo[]>([
+    { id: "zotero", name: "Zotero", desc: "Import your Zotero library", connected: false, syncing: false },
+    { id: "overleaf", name: "Overleaf", desc: "Export directly to Overleaf", connected: false, syncing: false },
+    { id: "mendeley", name: "Mendeley", desc: "Import your Mendeley library", connected: false, syncing: false },
+    { id: "google_scholar", name: "Google Scholar", desc: "Coming soon", connected: false, syncing: false },
+  ]);
 
   // Pipeline defaults (stored in localStorage for now)
   const [pipelineDefaults, setPipelineDefaults] = useState(() => {
