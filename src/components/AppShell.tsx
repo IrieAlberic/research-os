@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const initials = user?.email?.slice(0, 2).toUpperCase() || "U";
-  const currentLang = i18n.language?.startsWith("fr") ? "fr" : "en";
+  const currentLang = i18n.language?.startsWith("ar") ? "ar" : i18n.language?.startsWith("fr") ? "fr" : "en";
 
   return (
     <div className="flex min-h-screen bg-background">
