@@ -278,5 +278,60 @@
     "pdfOnly": "Seuls les fichiers PDF sont acceptés",
     "processingFailed": "Échec du traitement",
     "failed": "Échec du téléversement"
+  },
+  "landing": {
+    "hero": {
+      "tagline": "PLATEFORME DE RECHERCHE AGENTIQUE",
+      "headline": "La recherche à la vitesse de la pensée.",
+      "subheadline": "Six agents IA autonomes qui gèrent l'intégralité de votre workflow académique — de la découverte bibliographique à la publication prête à soumettre. Conçu pour les chercheurs qui veulent penser, pas administrer.",
+      "getStartedFree": "Commencer gratuitement",
+      "noCard": "Aucune carte requise · Plan gratuit disponible",
+      "agentsAvailable": "Alberic, Irie, Foster, Bi, Tra, Nova disponibles"
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "step1Title": "Commencez par une question de recherche.",
+      "step1Desc": "Ouvrez un nouveau projet, entrez votre sujet et question de recherche. C'est tout.",
+      "step2Title": "Regardez les agents s'exécuter automatiquement.",
+      "step2Desc": "Alberic → Irie → Foster → Bi → Tra → Nova s'exécutent en séquence. Chaque agent produit un livrable spécifique.",
+      "step3Title": "Obtenez un package de publication complet.",
+      "step3Desc": "Nova assemble votre package de publication complet — lettre d'accompagnement, export LaTeX et checklist de soumission inclus.",
+      "tryDemo": "Essayer la démo interactive"
+    },
+    "features": {
+      "title": "Votre équipe de recherche autonome.",
+      "literatureDiscovery": "Découverte bibliographique",
+      "synthesis": "Synthèse & Analyse des gaps",
+      "methodology": "Méthodologie & Code",
+      "writing": "Rédaction académique",
+      "tracking": "Suivi des soumissions",
+      "assembly": "Assemblage & Publication"
+    },
+    "pricing": {
+      "title": "Tarification simple, alignée sur la recherche.",
+      "subtitle": "Tous les plans incluent les 6 agents. Seule l'utilisation de tokens diffère.",
+      "individual": "Individuel",
+      "organization": "Organisation",
+      "perMonth": "/mois",
+      "tokensPerDay": "tokens/jour",
+      "tokensPerUser": "tokens par utilisateur par jour",
+      "free": "Gratuit",
+      "starter": "Starter",
+      "pro": "Pro",
+      "academic": "Académique",
+      "professional": "Professionnel",
+      "enterprise": "Entreprise",
+      "custom": "Personnalisé"
+    },
+    "faq": {
+      "title": "Des questions ? Des réponses."
+    },
+    "testimonials": {
+      "title": "Conçu pour des chercheurs comme vous."
+    },
+    "footer": {
+      "allRights": "Tous droits réservés.",
+      "backToHome": "← Retour à l'accueil"
+    }
   }
 }
