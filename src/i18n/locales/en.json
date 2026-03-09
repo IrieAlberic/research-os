@@ -157,9 +157,10 @@
       "@Alberic find papers on transformer architectures published after 2022",
       "@Irie what are the key research gaps in federated learning?",
       "@Foster design an experiment to test differential privacy in FL",
-      "@Bi draft an abstract for Nature Machine Intelligence, 200 words"
+      "@Bi draft an abstract for Nature Machine Intelligence, 200 words",
+      "@Nova assemble my complete publication package for IEEE TMI"
     ],
-    "globalSubtitle": "Global assistant · Alberic, Irie, Foster, Bi, Tra available",
+    "globalSubtitle": "Global assistant · Alberic, Irie, Foster, Bi, Tra, Nova available",
     "projectSubtitle": "{{name}} · Project context active"
   },
   "pipeline": {
