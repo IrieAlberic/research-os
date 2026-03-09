@@ -568,7 +568,7 @@ export default function Landing() {
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 600px 400px at 50% 50%, hsla(240,60%,60%,0.03) 0%, transparent 70%)" }} />
         <SectionReveal className="relative z-10 max-w-[600px] mx-auto text-center">
           <h2 className="font-display text-[clamp(36px,5vw,48px)] text-text-primary leading-[1.1] tracking-[-0.02em] mb-4">Start your research pipeline today.</h2>
-          <p className="text-[16px] text-text-secondary mb-8">Free plan. No credit card required. All five agents available from day one.</p>
+          <p className="text-[16px] text-text-secondary mb-8">Free plan. No credit card required. All six agents available from day one.</p>
           <div className="flex items-center justify-center gap-3 mb-6">
             <Link to="/login" className="inline-flex items-center gap-2 bg-accent text-text-inverse h-12 px-7 rounded-md text-[13px] font-medium hover:bg-accent-hover transition-colors">
               Create free account <ArrowRight size={14} />

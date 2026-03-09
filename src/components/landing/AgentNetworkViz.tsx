@@ -1,24 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, GitMerge, FlaskConical, FileText, ClipboardList } from "lucide-react";
+import { Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket } from "lucide-react";
 
 const agents = [
-  { id: "scout", name: "Scout", icon: Search, x: 15, y: 20 },
-  { id: "synthesizer", name: "Synthesizer", icon: GitMerge, x: 30, y: 55 },
-  { id: "methodcoach", name: "MethodCoach", icon: FlaskConical, x: 50, y: 30 },
-  { id: "writer", name: "Writer", icon: FileText, x: 70, y: 60 },
-  { id: "tracker", name: "Tracker", icon: ClipboardList, x: 85, y: 35 },
+  { id: "alberic", name: "Alberic", icon: Search, x: 10, y: 30 },
+  { id: "irie", name: "Irie", icon: GitMerge, x: 25, y: 60 },
+  { id: "foster", name: "Foster", icon: FlaskConical, x: 42, y: 25 },
+  { id: "bi", name: "Bi", icon: FileText, x: 58, y: 55 },
+  { id: "tra", name: "Tra", icon: ClipboardList, x: 75, y: 30 },
+  { id: "nova", name: "Nova", icon: Rocket, x: 90, y: 50 },
 ];
 
 const connections = [
-  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5],
 ];
 
 const descriptions: Record<string, string> = {
-  scout: "Discovers papers across ArXiv, Semantic Scholar & PubMed",
-  synthesizer: "Generates literature reviews with gap analysis",
-  methodcoach: "Recommends experimental design & generates code",
-  writer: "Drafts publication-ready sections for your target journal",
-  tracker: "Manages submissions & drafts reviewer responses",
+  alberic: "Discovers papers across ArXiv, Semantic Scholar & PubMed",
+  irie: "Generates literature reviews with gap analysis",
+  foster: "Recommends experimental design & generates code",
+  bi: "Drafts publication-ready sections for your target journal",
+  tra: "Manages submissions & drafts reviewer responses",
+  nova: "Assembles complete publication package for submission",
 };
 
 export default function AgentNetworkViz() {
