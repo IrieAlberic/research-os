@@ -136,7 +136,7 @@ const coreConcepts = [
   },
   {
     term: "Tokens",
-    definition: "The unit of measurement for AI usage. One token ≈ 4 characters. Each agent call consumes tokens based on input and output length. Your plan defines a daily token quota that resets at midnight UTC.",
+    definition: "The unit of measurement for AI usage. One token is approximately 4 characters. Each agent call consumes tokens based on input and output length. Your plan defines a daily token quota that resets at midnight UTC.",
   },
   {
     term: "Organization",
