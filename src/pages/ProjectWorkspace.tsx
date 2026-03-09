@@ -90,7 +90,7 @@ export default function ProjectWorkspace() {
     onComplete: () => {
       toast({
         title: t("pipeline.complete"),
-        description: `All 5 agents finished for ${project?.name || "project"}.`,
+        description: `All 6 agents finished for ${project?.name || "project"}.`,
         duration: 0,
       });
     },

@@ -36,6 +36,7 @@ const AGENT_LABELS: Record<string, string> = {
   methodcoach: "MethodCoach",
   writer: "Writer",
   tracker: "Tracker",
+  nova: "Nova",
 };
 
 const STALL_TIMEOUT = 90;
