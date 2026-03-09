@@ -272,7 +272,7 @@ export function useChat({ projectId, isGlobal, projectContext }: UseChatOptions)
       setIsStreaming(false);
       abortRef.current = null;
     }
-  }, [user, conversationId, messages, projectContext]);
+  }, [user, conversationId, messages, projectContext, recordUsage, projectId]);
 
   const cancelStream = useCallback(() => { abortRef.current?.abort(); }, []);
 
