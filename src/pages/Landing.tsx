@@ -186,6 +186,12 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-bg-base" style={{ scrollBehavior: "smooth" }}>
+      <Helmet>
+        <title>ResearchOS — Agentic AI Research Platform for Academic Researchers</title>
+        <meta name="description" content="6 autonomous AI agents that automate your entire academic research workflow — from literature discovery to publication-ready output. Free plan available." />
+        <link rel="canonical" href="https://researchos.app/" />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
       {/* ─── NAV ─── */}
       <nav className={`fixed top-0 left-0 right-0 z-[100] h-14 flex items-center justify-between px-6 lg:px-12 transition-all duration-200 ${scrolled ? "bg-bg-base/90 backdrop-blur-xl border-b border-border-subtle" : "bg-transparent"}`}>
         <Link to="/" className="text-[15px] font-medium tracking-[-0.02em] text-text-primary">
