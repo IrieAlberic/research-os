@@ -251,5 +251,31 @@
     "researchPreferences": "Préférences de recherche",
     "pipelineDefaults": "Paramètres du pipeline",
     "usageBilling": "Utilisation & Facturation"
+  },
+  "nova": {
+    "pipelineStatus": "État du pipeline",
+    "notStarted": "Non commencé",
+    "assemble": "Assembler le package de publication",
+    "pendingWarning": "Complétez toutes les étapes des agents avant de lancer Nova.",
+    "pending": "En attente",
+    "refinedTitle": "Titre affiné",
+    "finalAbstract": "Résumé final",
+    "keywords": "Mots-clés",
+    "coverLetter": "Lettre d'accompagnement",
+    "exportPackage": "Exporter le package complet",
+    "recommendedJournal": "Revue recommandée",
+    "alternatives": "Alternatives",
+    "consistencyCheck": "Vérification de cohérence",
+    "submissionChecklist": "Checklist de soumission",
+    "acceptanceProbability": "Probabilité d'acceptation",
+    "suggestions": "Suggestions d'amélioration"
+  },
+  "upload": {
+    "dragDrop": "Glisser-déposer ou cliquer pour parcourir",
+    "only": "seulement",
+    "tooLarge": "Le fichier dépasse la limite de 20Mo",
+    "pdfOnly": "Seuls les fichiers PDF sont acceptés",
+    "processingFailed": "Échec du traitement",
+    "failed": "Échec du téléversement"
   }
 }
