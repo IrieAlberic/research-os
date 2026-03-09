@@ -137,7 +137,7 @@
     "placeholder": "أرسل رسالة للعملاء، أو @اذكر عميلاً محدداً...",
     "emptyHeading": "فريق بحثك جاهز.",
     "emptySubheading": "اسأل أي شيء، أو @اذكر عميلاً لمهمة محددة.",
-    "projectContextBanner": "سياق المشروع نشط — لدى Alberic وIrie وFoster وBi وTra إمكانية الوصول إلى أوراقك والفجوات والمسودات.",
+    "projectContextBanner": "سياق المشروع نشط — لدى Alberic وIrie وFoster وBi وTra وNova إمكانية الوصول إلى أوراقك والفجوات والمسودات.",
     "clickToMention": "انقر على @اذكر",
     "quickActions": "إجراءات سريعة",
     "runPipeline": "تشغيل خط الأنابيب الكامل",
@@ -157,9 +157,10 @@
       "@Alberic ابحث عن أوراق حول بنيات المحولات المنشورة بعد 2022",
       "@Irie ما هي فجوات البحث الرئيسية في التعلم الفدرالي؟",
       "@Foster صمم تجربة لاختبار الخصوصية التفاضلية في FL",
-      "@Bi اكتب ملخصاً لـ Nature Machine Intelligence، 200 كلمة"
+      "@Bi اكتب ملخصاً لـ Nature Machine Intelligence، 200 كلمة",
+      "@Nova اجمع حزمة النشر الكاملة لـ IEEE TMI"
     ],
-    "globalSubtitle": "مساعد عام · Alberic وIrie وFoster وBi وTra متاحون",
+    "globalSubtitle": "مساعد عام · Alberic وIrie وFoster وBi وTra وNova متاحون",
     "projectSubtitle": "{{name}} · سياق المشروع نشط"
   },
   "pipeline": {

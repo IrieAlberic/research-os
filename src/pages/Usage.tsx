@@ -7,6 +7,7 @@ import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, ReferenceLine } from "recharts";
 import { useNavigate } from "react-router-dom";
 import { AGENTS, ORCHESTRATOR, agentByDbType } from "@/lib/agentConfig";
+import { SEOHead } from "@/components/SEOHead";
 
 // Build color + label maps from central config
 const AGENT_COLORS: Record<string, string> = Object.fromEntries(
@@ -147,6 +148,7 @@ export default function UsagePage() {
 
   return (
     <AppShell>
+      <SEOHead title="Usage — ResearchOS" noindex />
       <div className="p-6 lg:p-10 max-w-7xl">
         <h1 className="text-h3 font-medium text-text-primary mb-8">Usage</h1>
 
@@ -381,7 +383,7 @@ function PricingModal({ onClose, currentPlan }: { onClose: () => void; currentPl
         </div>
 
         <p className="text-micro text-text-muted text-center mb-4">
-          All plans include: 5 AI agents, unlimited projects, full pipeline automation, PDF export
+          All plans include: 6 AI agents, unlimited projects, full pipeline automation, PDF export
         </p>
 
         <div className="text-center">

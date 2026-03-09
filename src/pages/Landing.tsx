@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import {
   ArrowRight, Search, GitMerge, FlaskConical, FileText, ClipboardList, Rocket,
   ChevronRight, Check, Plus, Minus, Menu, X, Github
@@ -7,6 +8,7 @@ import {
 import AgentNetworkViz from "@/components/landing/AgentNetworkViz";
 import LandingDemo from "@/components/landing/LandingDemo";
 import SectionReveal from "@/components/landing/SectionReveal";
+import { jsonLd } from "@/lib/jsonLd";
 
 /* ─── Agent data ─── */
 const agentDetails = [
@@ -139,7 +141,7 @@ const pipelineSteps = [
 ];
 
 const individualPlans = [
-  { name: "Free", price: "$0", period: "/month", tokens: "20,000", features: ["5 AI agents", "Unlimited projects", "PDF & DOCX export", "Community support"], cta: "Get started free", ghost: true },
+  { name: "Free", price: "$0", period: "/month", tokens: "20,000", features: ["6 AI agents", "Unlimited projects", "PDF & DOCX export", "Community support"], cta: "Get started free", ghost: true },
   { name: "Starter", price: "$9", period: "/month", tokens: "100,000", features: ["Everything in Free", "Priority agent processing", "Usage analytics", "Email support"], cta: "Upgrade to Starter", ghost: false, recommended: true },
   { name: "Pro", price: "$29", period: "/month", tokens: "500,000", features: ["Everything in Starter", "API access", "Advanced usage reports", "Priority support"], cta: "Upgrade to Pro", ghost: true },
 ];
@@ -158,7 +160,7 @@ const testimonials = [
 
 const faqItems = [
   { q: "Is the AI making up papers?", a: "No. Alberic queries real academic databases including ArXiv, Semantic Scholar, and PubMed. The papers returned are real, indexed publications with real DOIs and citation counts. The relevance analysis and summaries are AI-generated, but the underlying papers are verified sources." },
-  { q: "How are tokens counted?", a: "Each character you send to an agent and each character it returns counts toward your token usage. One token is approximately 4 characters. A typical Alberic run uses 2,000–4,000 tokens. A full 5-agent pipeline typically uses 15,000–25,000 tokens." },
+  { q: "How are tokens counted?", a: "Each character you send to an agent and each character it returns counts toward your token usage. One token is approximately 4 characters. A typical Alberic run uses 2,000–4,000 tokens. A full 6-agent pipeline typically uses 15,000–30,000 tokens." },
   { q: "Can I use ResearchOS without a coding background?", a: "Completely. ResearchOS requires no programming knowledge. You enter a research topic and a research question — the agents handle everything else. Foster generates Python code, but it's provided as a ready-to-run script, not something you write yourself." },
   { q: "How do organization accounts work?", a: "An organization admin creates an org, sets a daily token quota for members, and shares an 8-character join code with their students or colleagues. Members join using that code and immediately get access under the org's quota. Admins can adjust individual member quotas at any time." },
   { q: "Is my research data private?", a: "Yes. All your projects, papers, and agent outputs are private to your account and protected by row-level security. We do not use your research data to train AI models. Your data is stored securely with enterprise-grade PostgreSQL infrastructure." },
@@ -184,6 +186,12 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-bg-base" style={{ scrollBehavior: "smooth" }}>
+      <Helmet>
+        <title>ResearchOS — Agentic AI Research Platform for Academic Researchers</title>
+        <meta name="description" content="6 autonomous AI agents that automate your entire academic research workflow — from literature discovery to publication-ready output. Free plan available." />
+        <link rel="canonical" href="https://researchos.app/" />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
       {/* ─── NAV ─── */}
       <nav className={`fixed top-0 left-0 right-0 z-[100] h-14 flex items-center justify-between px-6 lg:px-12 transition-all duration-200 ${scrolled ? "bg-bg-base/90 backdrop-blur-xl border-b border-border-subtle" : "bg-transparent"}`}>
         <Link to="/" className="text-[15px] font-medium tracking-[-0.02em] text-text-primary">
@@ -307,7 +315,7 @@ export default function Landing() {
         </SectionReveal>
       </section>
 
-      {/* ─── THE FIVE AGENTS ─── */}
+      {/* ─── THE SIX AGENTS ─── */}
       <section id="agents" className="py-30 px-6">
         <div className="max-w-6xl mx-auto">
           <SectionReveal className="mb-16 max-w-[640px]">

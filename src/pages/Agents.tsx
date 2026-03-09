@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/AppShell";
+import { SEOHead } from "@/components/SEOHead";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { AGENTS, DB_TYPE_TO_DISPLAY, DB_TYPE_TO_ROLE_KEY } from "@/lib/agentConfig";
 import { formatDistanceToNow } from "date-fns";
@@ -41,6 +42,7 @@ export default function Agents() {
 
   return (
     <AppShell>
+      <SEOHead title="Agents — ResearchOS" noindex />
       <div className="p-6 lg:p-10 max-w-6xl">
         <h1 className="text-h3 font-medium text-text-primary mb-1">{t("nav.agents")}</h1>
         <p className="text-body text-text-secondary mb-10">Six specialized agents, autonomously orchestrated.</p>

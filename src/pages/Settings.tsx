@@ -8,6 +8,7 @@ import { useUsageTracking } from "@/hooks/useUsageTracking";
 import type { QuotaInfo } from "@/hooks/useUsageTracking";
 import { STRIPE_PLANS, type PlanKey } from "@/lib/stripePlans";
 import { CreditCard, ExternalLink, Key, Copy, Check, RefreshCw, Trash2, Plus, Link2, Unlink, Download, Upload } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
 
 interface ApiKeyInfo {
   id: string;
@@ -278,6 +279,7 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
+      <SEOHead title="Settings — ResearchOS" noindex />
       <div className="p-6 lg:p-10 max-w-2xl">
         <h1 className="text-h3 font-medium text-text-primary mb-8">Settings</h1>
 
@@ -624,6 +626,19 @@ export default function SettingsPage() {
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-body-sm text-text-primary">Run Nova automatically after Tra</p>
+                <p className="text-micro text-text-muted">Automatically assemble the publication package when Tra completes.</p>
+              </div>
+              <button
+                onClick={() => updatePipeline("autoRunNova", pipelineDefaults.autoRunNova !== false ? false : true)}
+                className={`w-10 h-5 rounded-full transition-base relative ${pipelineDefaults.autoRunNova !== false ? "bg-accent" : "bg-bg-overlay border border-border-default"}`}
+              >
+                <div className={`w-4 h-4 rounded-full bg-text-primary absolute top-0.5 transition-base ${pipelineDefaults.autoRunNova !== false ? "left-5" : "left-0.5"}`} />
+              </button>
             </div>
           </div>
         </section>

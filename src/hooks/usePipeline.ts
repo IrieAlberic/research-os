@@ -10,6 +10,7 @@ export type PipelineState =
   | "running_methodcoach"
   | "running_writer"
   | "running_tracker"
+  | "running_nova"
   | "complete"
   | "error"
   | "paused";

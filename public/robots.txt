@@ -1,8 +1,37 @@
 User-agent: Googlebot
 Allow: /
+Allow: /trends
+Allow: /api/docs
+Allow: /docs
+Allow: /guide
+Allow: /about
+Allow: /privacy
+Allow: /terms
+Allow: /contact
+Allow: /status
+Disallow: /dashboard
+Disallow: /project/
+Disallow: /chat
+Disallow: /library
+Disallow: /agents
+Disallow: /usage
+Disallow: /org
+Disallow: /settings
+Disallow: /login
+Disallow: /onboarding
+Disallow: /admin
 
 User-agent: Bingbot
 Allow: /
+Disallow: /dashboard
+Disallow: /project/
+Disallow: /chat
+Disallow: /library
+Disallow: /agents
+Disallow: /usage
+Disallow: /org
+Disallow: /settings
+Disallow: /login
 
 User-agent: Twitterbot
 Allow: /
@@ -12,3 +41,14 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /project/
+Disallow: /chat
+Disallow: /library
+Disallow: /agents
+Disallow: /usage
+Disallow: /org
+Disallow: /settings
+Disallow: /login
+
+Sitemap: https://researchos.app/sitemap.xml

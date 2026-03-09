@@ -137,7 +137,7 @@
     "placeholder": "Envoyez un message aux agents, ou @mentionnez-en un...",
     "emptyHeading": "Votre équipe de recherche est prête.",
     "emptySubheading": "Posez une question, ou @mentionnez un agent pour une tâche précise.",
-    "projectContextBanner": "Contexte de projet actif — Alberic, Irie, Foster, Bi et Tra ont accès aux articles, gaps et brouillons de votre projet.",
+    "projectContextBanner": "Contexte de projet actif — Alberic, Irie, Foster, Bi, Tra et Nova ont accès aux articles, gaps et brouillons de votre projet.",
     "clickToMention": "Cliquer pour @mentionner",
     "quickActions": "ACTIONS RAPIDES",
     "runPipeline": "Lancer le pipeline complet",
@@ -157,9 +157,10 @@
       "@Alberic trouve des articles sur les architectures transformer publiés après 2022",
       "@Irie quels sont les principaux gaps de recherche en apprentissage fédéré ?",
       "@Foster conçois une expérience pour tester la confidentialité différentielle",
-      "@Bi rédige un résumé pour Nature Machine Intelligence, 200 mots"
+      "@Bi rédige un résumé pour Nature Machine Intelligence, 200 mots",
+      "@Nova assemble mon package de publication complet pour IEEE TMI"
     ],
-    "globalSubtitle": "Assistant global · Alberic, Irie, Foster, Bi, Tra disponibles",
+    "globalSubtitle": "Assistant global · Alberic, Irie, Foster, Bi, Tra, Nova disponibles",
     "projectSubtitle": "{{name}} · Contexte de projet actif"
   },
   "pipeline": {
