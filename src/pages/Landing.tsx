@@ -299,7 +299,8 @@ export default function Landing() {
                 {/* Info */}
                 <div className={`${i % 2 === 1 ? "md:order-2" : ""}`} style={{ direction: "ltr" }}>
                   <span className="block font-display text-[64px] leading-none text-text-muted/30">{agent.num}</span>
-                  <h3 className="text-[28px] font-medium text-text-primary mt-2 mb-3">{agent.name}</h3>
+                  <h3 className="text-[28px] font-medium text-text-primary mt-2 mb-1">{agent.name}</h3>
+                  <p className="text-[13px] text-text-muted mb-3">{agent.role}</p>
                   <p className="text-[15px] text-text-secondary leading-[1.7] max-w-[380px] mb-5">{agent.desc}</p>
                   <div className="space-y-2 mb-5">
                     {agent.capabilities.map((cap, j) => (
