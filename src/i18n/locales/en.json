@@ -171,7 +171,7 @@
     "pause": "Pause Pipeline",
     "resume": "Resume Pipeline",
     "startedBy": "triggered by {{name}}",
-    "pipelineDesc": "Alberic → Irie → Foster → Bi → Tra will run automatically in sequence."
+    "pipelineDesc": "Alberic → Irie → Foster → Bi → Tra → Nova will run automatically in sequence."
   },
   "quota": {
     "todayUsage": "TODAY'S USAGE",
