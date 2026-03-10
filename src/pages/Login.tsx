@@ -105,6 +105,10 @@ export default function Login() {
               <p className="text-body-sm text-danger">{error}</p>
             )}
 
+            {!isSignUp && (
+              <ForgotPassword />
+            )}
+
             <button
               type="submit"
               disabled={loading}
