@@ -91,10 +91,7 @@ export function ChatMessageItem({ message }: { message: ChatMessage }) {
       <div className="flex justify-end mb-3">
         <div className="max-w-[85%]">
           <div className="bg-accent-muted border border-border-default rounded-xl rounded-br-sm px-3.5 py-2.5">
-            <div
-              className="text-body-sm text-text-primary leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: renderContent(message.content) }}
-            />
+            <MarkdownContent content={message.content} className="text-body-sm text-text-primary" />
           </div>
           <p className="text-[10px] text-text-muted mt-1 text-right">{formatTime(message.created_at)}</p>
         </div>
