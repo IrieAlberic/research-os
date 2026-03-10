@@ -123,10 +123,7 @@ export function ChatMessageItem({ message }: { message: ChatMessage }) {
               )}
             </div>
           </div>
-          <div
-            className="text-body-sm text-text-secondary leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: renderContent(message.content) }}
-          />
+          <MarkdownContent content={message.content} className="text-body-sm text-text-secondary" />
         </div>
       </div>
     </div>
