@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Search, GitMerge, FlaskConical, FileText, ClipboardList, Bot } from "lucide-react";
+import ReactMarkdown from "react-markdown";
 import { AGENTS, ORCHESTRATOR, agentByDbType, DB_TYPE_TO_DISPLAY } from "@/lib/agentConfig";
 import type { ChatMessage } from "@/hooks/useChat";
 
@@ -22,18 +23,56 @@ function formatTime(dateStr: string) {
   return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
-function renderContent(content: string) {
-  let html = content
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.*?)\*/g, "<em>$1</em>")
-    .replace(/`([^`]+)`/g, '<code class="bg-bg-base px-1 py-0.5 rounded text-micro font-mono">$1</code>')
-    .replace(/@(Alberic|Irie|Foster|Bi|Tra|Scout|Synthesizer|MethodCoach|Writer|Tracker|All)/gi,
-      '<span class="inline-flex items-center bg-accent-muted text-accent text-micro font-medium px-1.5 py-0.5 rounded">@$1</span>')
-    .replace(/\n/g, "<br />");
-  return html;
+function MarkdownContent({ content, className }: { content: string; className?: string }) {
+  return (
+    <div className={className}>
+      <ReactMarkdown
+        components={{
+          h1: ({ children }) => <h1 className="text-lg font-bold text-text-primary mb-2 mt-3">{children}</h1>,
+          h2: ({ children }) => <h2 className="text-base font-semibold text-text-primary mb-1.5 mt-2.5">{children}</h2>,
+          h3: ({ children }) => <h3 className="text-body-sm font-semibold text-text-primary mb-1 mt-2">{children}</h3>,
+          p: ({ children }) => <p className="mb-2 last:mb-0 leading-relaxed">{children}</p>,
+          strong: ({ children }) => <strong className="font-semibold text-text-primary">{children}</strong>,
+          em: ({ children }) => <em>{children}</em>,
+          code: ({ className: codeClass, children, ...props }) => {
+            const isBlock = codeClass?.includes("language-");
+            if (isBlock) {
+              return (
+                <code className="block bg-bg-base rounded-md px-3 py-2 text-micro font-mono overflow-x-auto my-2 whitespace-pre-wrap">
+                  {children}
+                </code>
+              );
+            }
+            return (
+              <code className="bg-bg-base px-1 py-0.5 rounded text-micro font-mono">{children}</code>
+            );
+          },
+          pre: ({ children }) => <pre className="my-2">{children}</pre>,
+          ul: ({ children }) => <ul className="list-disc pl-5 mb-2 space-y-0.5">{children}</ul>,
+          ol: ({ children }) => <ol className="list-decimal pl-5 mb-2 space-y-0.5">{children}</ol>,
+          li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+          a: ({ href, children }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-hover underline">
+              {children}
+            </a>
+          ),
+          blockquote: ({ children }) => (
+            <blockquote className="border-l-2 border-border-strong pl-3 my-2 text-text-muted italic">{children}</blockquote>
+          ),
+          hr: () => <hr className="border-border-subtle my-3" />,
+          table: ({ children }) => (
+            <div className="overflow-x-auto my-2">
+              <table className="min-w-full text-body-sm border border-border-default rounded">{children}</table>
+            </div>
+          ),
+          th: ({ children }) => <th className="px-2 py-1 bg-bg-overlay text-left font-medium border-b border-border-default">{children}</th>,
+          td: ({ children }) => <td className="px-2 py-1 border-b border-border-subtle">{children}</td>,
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
 }
 
 export function ChatMessageItem({ message }: { message: ChatMessage }) {
