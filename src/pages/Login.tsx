@@ -1,8 +1,55 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { useEffect } from "react";
+
+function ForgotPassword() {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setSent(true);
+    setLoading(false);
+  };
+
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="text-body-sm text-text-muted hover:text-accent transition-base">
+        Mot de passe oublié ?
+      </button>
+    );
+  }
+
+  if (sent) {
+    return (
+      <p className="text-body-sm text-text-secondary">
+        ✓ Un email de réinitialisation a été envoyé. Vérifiez votre boîte de réception.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Entrez votre email"
+        className="w-full h-10 px-3 bg-bg-surface border border-border-default rounded-md text-body-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none transition-base"
+      />
+      <button type="button" onClick={handleReset} disabled={loading || !email} className="w-full h-10 bg-bg-elevated border border-border-default rounded-md text-body-sm text-text-primary hover:bg-bg-surface transition-base disabled:opacity-50">
+        {loading ? "..." : "Envoyer le lien de réinitialisation"}
+      </button>
+    </div>
+  );
+}
 
 export default function Login() {
   const { user } = useAuth();
