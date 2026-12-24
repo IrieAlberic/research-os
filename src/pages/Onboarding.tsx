@@ -78,6 +78,7 @@ export default function OnboardingPage() {
       .insert({
         name: orgName.trim(),
         slug,
+        owner_user_id: user.id,
       })
       .select()
       .single();

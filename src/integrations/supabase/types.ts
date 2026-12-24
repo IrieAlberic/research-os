@@ -412,6 +412,7 @@ export type Database = {
           id: string
           max_members: number | null
           name: string
+          owner_user_id: string | null
           per_user_daily_quota: number | null
           plan: string | null
           slug: string
@@ -425,6 +426,7 @@ export type Database = {
           id?: string
           max_members?: number | null
           name: string
+          owner_user_id?: string | null
           per_user_daily_quota?: number | null
           plan?: string | null
           slug: string
@@ -437,6 +439,7 @@ export type Database = {
           id?: string
           max_members?: number | null
           name?: string
+          owner_user_id?: string | null
           per_user_daily_quota?: number | null
           plan?: string | null
           slug?: string
